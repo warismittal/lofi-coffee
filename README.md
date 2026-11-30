@@ -13,10 +13,26 @@ Underneath, a **contextual-bandit brain** learns from every play, skip and like 
 | 👂 **DSP** | Upload a song → tempo, key, loudness, texture; it gets "burned" to CD on your shelf. | `dsp.py` · `ears.ts` |
 | 🎻 **the band** | Synthesised violin (bowed, vibrato), nylon guitar (Karplus-Strong), upright piano, Rhodes, flute, glass bells, pads, bass, brushed drums — in both the WebAudio player and the numpy renderer. | `player.ts` · `synth.py` |
 
-**Palettes** — sampled from four Pantone moodboards; until you pick one, the site follows the hour:
+**The theatre** — the site opens with the cup putting its headphones on, plugging in and waking up, then the velvet curtains part. The cover is a stage (drapes, spotlights, a marquee); the page flows as one continuous ombre.
+
+**Headliners** — a 3D carousel of real artists who built lofi (Nujabes, J Dilla, Lofi Girl, Idealism, Kupla, Tomppabeats, potsu, Jinsang). Their recordings are copyrighted, so they're never streamed here: each track links out to Spotify and YouTube, and "an episode inspired by…" writes a story in their spirit with lofi coffee's own songs.
+
+**Your real songs** — drop mp3 / m4a / wav / ogg / flac files on the site (they're kept in the browser's IndexedDB), or put them in `api/music/` and the backend serves them; either way the browser decodes them, the DSP ears measure them, and they play on the deck like everything else. Name files `Artist - Title.mp3` for proper credits. `api/music/` is git-ignored.
+
+**Palettes** — until you pick one, the site follows the hour:
 
 | palette | colours | default for |
 |---|---|---|
+| coffee house | #291C0E · #6E473B · #A78D78 · #BEB5A9 · #E1D4C2 · #F4E6D2 | day (5am–5pm) |
+| opening night | #2C0107 · #550416 · #C42759 · #D8D6D7 · #C3C3C3 · #ABABAB · #797878 | night |
+| velvet hour | Teal Blue 19-4524 · Magenta Purple 19-2428 | — |
+| rue madame | Classic Blue 19-4052 · Adobe 17-1340 | — |
+| blueberry lemon | Pageant Blue 19-4111 · Blue Frost 14-4130 · lemon 938 C | — |
+| begonia | Navy Blazer 19-4023 · Begonia Pink 15-2216 | — |
+
+Headliner facts: [Music Finland](https://musicfinland.com/en/news/tomppabeats-kupla-and-idealism-superstars-of-low-fidelity-and-low-profile), [Cornell Daily Sun](https://cornellsun.com/article/2025/03/nujabes-artistry-a-musical-snapshot-of-his-seminal-tracks), [Hypebot](https://www.hypebot.com/an-intro-to-lofi-music-and-lofi-girl/), [Time Out](https://timeout.com/music/the-five-best-j-dilla-tracks), [EDM Sauce](https://www.edmsauce.com/2022/12/21/some-of-the-best-lofi-songs-ever-timeless-lofi-music-anthems/).
+
+---|---|---|
 | blueberry lemon | Pageant Blue 19-4111 · Blue Frost 14-4130 · lemon 938 C | morning |
 | rue madame | Classic Blue 19-4052 · Adobe 17-1340 | afternoon |
 | begonia | Navy Blazer 19-4023 · Begonia Pink 15-2216 | evening |
@@ -64,7 +80,7 @@ Everything (code, styles, logo) is inlined into one HTML file that runs offline 
 ### Tests
 
 ```bash
-cd api && pip install -r requirements-dev.txt && pytest -q    # 24 tests: engine, stories + API
+cd api && pip install -r requirements-dev.txt && pytest -q    # 25 tests: engine, stories, music folder + API
 cd web && npm run typecheck
 ```
 

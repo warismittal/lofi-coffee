@@ -1,10 +1,11 @@
-import { Component, useEffect, type ReactNode } from 'react'
+import { Component, useEffect, useState, type ReactNode } from 'react'
 import * as A from './state/actions'
 import { useStore } from './state/store'
 import { Focus, ReportPage, TasteMap } from './pages/more'
 import { EarsPage, VibePage, VisionPage } from './pages/senses'
 import { ArtistPage, Colophon, EpisodePage, Home, Library, Liked, PlaylistPage, Radio, Search } from './pages/story'
 import { NowBrewing } from './ui/now'
+import { PowerOn } from './ui/stage'
 import { Contents, Masthead, MARK, Onboarding, PlayerDeck, Rail, Toasts } from './ui/shell'
 
 class Guard extends Component<{ children: ReactNode; k: string }, { err: string | null }> {
@@ -42,8 +43,10 @@ function Page({ route }: { route: string }) {
 export default function App() {
   const { ready, route, nowOpen, onboarding, panel } = useStore((s) => ({ ready: s.ready, route: s.route, nowOpen: s.nowOpen, onboarding: s.showOnboarding, panel: s.panel }))
   useEffect(() => { void A.init() }, [])
+  const [powered, setPowered] = useState(false)
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }) }, [route])
-  if (!ready) return <div className="splash"><div><img src={MARK} alt="" /><p className="hand">warming up the tape deck…</p></div></div>
+  const intro = !powered && <PowerOn onDone={() => setPowered(true)} />
+  if (!ready) return <><div className="splash"><div><img src={MARK} alt="" /><p className="hand">warming up the tape deck…</p></div></div>{intro}</>
   return (
     <div className={'site' + (panel ? ' with-rail' : '')}>
       <Masthead />
@@ -54,8 +57,9 @@ export default function App() {
       <PlayerDeck />
       {nowOpen && <Guard k="now"><NowBrewing /></Guard>}
       <Contents />
-      {onboarding && <Onboarding />}
+      {onboarding && powered && <Onboarding />}
       <Toasts />
+      {intro}
     </div>
   )
 }

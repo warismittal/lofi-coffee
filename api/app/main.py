@@ -10,6 +10,7 @@ import secrets
 import sys
 import time
 from pathlib import Path
+from urllib.parse import quote
 from typing import Optional
 
 import jwt
@@ -283,6 +284,31 @@ def story(body: StoryIn, uid: str = Depends(current_user)):
         picked = [by[r["track_id"]] for r in recs]
     seed = stories.episode_seed(body.kind, plan["key"], [t["id"] for t in picked])
     return stories.compose(picked, plan["setting"], seed, body.kind, body.artist_id, body.prompt[:300])
+
+
+
+# ---------------------------------------------------------------- your real music --
+# Drop your own songs (mp3, m4a, wav, ogg, flac) into api/music/ — or point LOFI_MUSIC
+# at a folder. The browser fetches each file, decodes it, runs the DSP ears over it and
+# shelves it next to the generated catalogue, so the brain learns from real tracks too.
+MUSIC_DIR = Path(os.environ.get("LOFI_MUSIC", Path(__file__).resolve().parent.parent / "music"))
+AUDIO_EXT = {".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".aac": "audio/aac", ".wav": "audio/wav", ".ogg": "audio/ogg", ".flac": "audio/flac", ".opus": "audio/ogg"}
+
+
+@app.get("/api/music")
+def music_list():
+    if not MUSIC_DIR.is_dir():
+        return {"files": [], "folder": str(MUSIC_DIR)}
+    files = sorted(p for p in MUSIC_DIR.iterdir() if p.is_file() and p.suffix.lower() in AUDIO_EXT)
+    return {"folder": str(MUSIC_DIR), "files": [{"name": p.name, "url": f"./api/music/{quote(p.name)}", "bytes": p.stat().st_size} for p in files]}
+
+
+@app.get("/api/music/{name}")
+def music_file(name: str):
+    path = (MUSIC_DIR / name).resolve()
+    if path.parent != MUSIC_DIR.resolve() or not path.is_file() or path.suffix.lower() not in AUDIO_EXT:
+        raise HTTPException(404, "no such song in your music folder")
+    return FileResponse(path, media_type=AUDIO_EXT[path.suffix.lower()])
 
 
 @app.get("/api/me/report")

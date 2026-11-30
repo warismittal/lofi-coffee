@@ -99,3 +99,19 @@ def test_story_episode():
     assert liner["title"] == "liner notes: forest floor" and liner["setting"] == "cabin"
     tonight = client.post("/api/story", json={"kind": "tonight", "hour": 2}, headers=auth).json()
     assert tonight["kind"] == "tonight" and len(tonight["tracks"]) == 4
+
+
+def test_music_folder(tmp_path, monkeypatch):
+    import wave
+    from app import main
+    monkeypatch.setattr(main, "MUSIC_DIR", tmp_path)
+    with wave.open(str(tmp_path / "Someone - A Song.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(b"\x00\x00" * 800)
+    (tmp_path / "notes.txt").write_text("not audio")
+    from fastapi.testclient import TestClient
+    c = TestClient(main.app)
+    files = c.get("/api/music").json()["files"]
+    assert [f["name"] for f in files] == ["Someone - A Song.wav"]
+    assert c.get("/api/music/Someone%20-%20A%20Song.wav").status_code == 200
+    assert c.get("/api/music/notes.txt").status_code == 404
+    assert c.get("/api/music/..%2Fsecret.key").status_code == 404

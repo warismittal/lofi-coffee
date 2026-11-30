@@ -4,6 +4,7 @@ import { DIMS, Dim, Playlist, Rec, Track, VibeResult, Vec } from '../brain/types
 import { Engine, pickEngine, StoryRequest } from '../engine/engine'
 import type { Episode } from '../brain/stories'
 import { LEGACY, THEMES } from '../ui/themes'
+import * as vault from './vault'
 import * as radio from './radio'
 import { coverURL } from '../ui/cover'
 import { byId, getState, Panel, setState, Theme } from './store'
@@ -29,9 +30,9 @@ export function toast(text: string) {
 
 // ------------------------------------------------------------------ boot --
 export async function init() {
-  // until you pick a palette, it follows the hour: lemon mornings, café afternoons, begonia evenings, velvet nights
+  // until you pick a palette, it follows the hour: coffee house by day, opening night after five
   const h = new Date().getHours()
-  const auto: Theme = h >= 5 && h < 12 ? 'blueberry' : h >= 12 && h < 17 ? 'rue' : h >= 17 && h < 22 ? 'begonia' : 'velvet'
+  const auto: Theme = h >= 5 && h < 17 ? 'creme' : 'crimson'
   const saved = safe.get('lofi.theme')
   const theme = (saved && THEMES.some((t) => t.id === saved) ? saved : (saved && LEGACY[saved]) || auto) as Theme
   applyTheme(theme, false)
@@ -58,6 +59,36 @@ export async function init() {
   setupMediaSession()
   await refreshRecs()
   void loadTonight()
+  void restoreUploads().then(() => importMusicFolder())
+}
+
+/** Put your real songs back on the shelf after a reload (audio lives in IndexedDB). */
+async function restoreUploads() {
+  const ups = getState().tracks.filter((t) => t.upload && !player.uploads.has(t.id))
+  if (!ups.length) return
+  let ctx: AudioContext
+  try { ctx = player.ensure() } catch { return }
+  let n = 0
+  for (const t of ups) {
+    const blob = await vault.fetchBlob(t.id)
+    if (!blob) continue
+    try { player.uploads.set(t.id, await ctx.decodeAudioData(await blob.arrayBuffer())); n++ } catch { /* corrupt */ }
+  }
+  if (n) setState((s) => ({ tracks: s.tracks.map((t) => (player.uploads.has(t.id) ? { ...t, objectUrl: 'session' } : t)) }))
+}
+
+/** With the backend running, anything in api/music/ is imported, measured by the ears, and shelved. */
+export async function importMusicFolder() {
+  if (getState().engineKind !== 'server') return
+  let files: { name: string; url: string }[] = []
+  try { const r = await fetch('./api/music'); if (!r.ok) return; files = (await r.json()).files || [] } catch { return }
+  const have = new Set(getState().tracks.filter((t) => t.upload).map((t) => `${t.artist} - ${t.title}`.toLowerCase()))
+  const fresh = files.filter((f) => !have.has(f.name.replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ').toLowerCase()) && !getState().tracks.some((t) => t.upload && t.title.toLowerCase() === f.name.replace(/\.[a-z0-9]+$/i, '').toLowerCase()))
+  let n = 0
+  for (const f of fresh.slice(0, 40)) {
+    try { const blob = await (await fetch(f.url)).blob(); await addUpload(blob, f.name); n++ } catch { /* skip unreadable */ }
+  }
+  if (n) toast(`${n} song${n === 1 ? '' : 's'} from your music folder are on the shelf`)
 }
 
 export function routeFromHash() { return (location.hash || '#home').slice(1) || 'home' }
@@ -396,13 +427,16 @@ export async function deletePlaylist(pid: string) {
 }
 
 // ------------------------------------------------------------ senses ----
-export async function addUpload(file: File) {
+export async function addUpload(file: File | Blob, fileName = (file as File).name || 'untitled') {
   const ctx = player.ensure()
   const buf = await ctx.decodeAudioData(await file.arrayBuffer())
-  const name = file.name.replace(/\.[a-z0-9]+$/i, '')
+  const name = fileName.replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ').trim()
   const res = await engine.ears(buf, name)
-  const t: Track = { ...res.track, objectUrl: 'session' }
+  // "Artist - Title.mp3" → a real artist credit on the shelf
+  const m = name.match(/^(.+?)\s+[-–—]\s+(.+)$/)
+  const t: Track = { ...res.track, objectUrl: 'session', ...(m ? { artist: m[1].trim(), title: m[2].trim() } : {}), format: 'cd' }
   player.uploads.set(t.id, buf)
+  void vault.keep(t.id, file)
   const lib = engine.library()
   lib.uploads = [t, ...lib.uploads.filter((u) => u.id !== t.id)]
   setState({ tracks: engine.tracks().map((x) => (x.id === t.id ? t : x)) })

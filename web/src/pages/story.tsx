@@ -15,6 +15,7 @@ import { INSTRUMENT_ART, INSTRUMENT_LINES, INSTRUMENT_NAMES } from '../ui/instru
 import { coverURL } from '../ui/cover'
 import { Cassette, Disc, FORMAT_LABEL, formatOf, MediaCard, Mixtape } from '../ui/media'
 import { NextChapter, ThemePicker } from '../ui/shell'
+import { Curtains, HeadlinerStage, YourRecords } from '../ui/stage'
 import { currentTheme } from '../ui/themes'
 
 // ------------------------------------------------------------- helpers --
@@ -198,8 +199,9 @@ export function Home() {
     <div className="issue">
       {/* cover */}
       <section className="band ink cover">
+        <Curtains />
         <div className="cover-copy">
-          <p className="kicker">lofi coffee radio · {today()}{ctx && ` · ${ctx}`}</p>
+          <p className="marquee"><span>now showing</span> lofi coffee radio · {today()}{ctx && ` · ${ctx}`}</p>
           <p className="hello">{hello()}</p>
           <h1 className="display">{ep ? <>{ep.title.split(' ').slice(0, -1).join(' ')} <i>{ep.title.split(' ').slice(-1)}</i></> : <>tonight's <i>episode</i></>}</h1>
           <p className="dek">{ep ? ep.summary : 'your host is picking the songs and writing the story…'}</p>
@@ -263,10 +265,30 @@ export function Home() {
         </div>
       </section>
 
+      {/* headliners */}
+      <section className="band ink stage-band" id="headliners">
+        <div className="wide">
+          <ChapterMark no="iv." label="headlining tonight" />
+          <h2 className="display">the artists who <i>built the sound</i></h2>
+          <p className="muted">the real names behind lofi — Nujabes, J Dilla, Lofi Girl and the Finnish trio who own the playlists. turn the stage, open a programme, follow their songs out to Spotify or YouTube.</p>
+          <HeadlinerStage />
+        </div>
+      </section>
+
+      {/* your real songs */}
+      <section className="band paper" id="records">
+        <div className="wide">
+          <ChapterMark no="v." label="bring the real ones" />
+          <h2 className="display">your records, <i>on our deck</i></h2>
+          <p className="muted">drop in songs you own and they play here like everything else: on a cd, in your episodes, measured by the ears and learned from by the brain.</p>
+          <YourRecords />
+        </div>
+      </section>
+
       {/* the band */}
       <section className="band ink">
         <div className="wide">
-          <ChapterMark no="iv." label="the band" />
+          <ChapterMark no="vi." label="the band" />
           <h2 className="display">who's playing <i>in the back room</i></h2>
           <p className="muted">every song is written live by a little synthesised band: bowed violin, nylon guitar, an old upright, flute and brushed drums. tap one to hear it{s.current ? ' — the lit ones are on the song playing now' : ''}.</p>
           <TheBand />
@@ -276,7 +298,7 @@ export function Home() {
       {/* liner notes */}
       <section className="band paper">
         <div className="wide">
-          <ChapterMark no="v." label="liner notes" />
+          <ChapterMark no="vii." label="liner notes" />
           <h2 className="display">the artists, <i>in their own rooms</i></h2>
           <div className="artist-wall">
             {artists.map((a) => <ArtistSpine key={a.id} a={a} />)}
