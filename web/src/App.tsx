@@ -41,7 +41,7 @@ function Page({ route }: { route: string }) {
 }
 
 export default function App() {
-  const { ready, route, nowOpen, onboarding, panel } = useStore((s) => ({ ready: s.ready, route: s.route, nowOpen: s.nowOpen, onboarding: s.showOnboarding, panel: s.panel }))
+  const { ready, route, nowOpen, onboarding, panel, theme } = useStore((s) => ({ ready: s.ready, route: s.route, nowOpen: s.nowOpen, onboarding: s.showOnboarding, panel: s.panel, theme: s.theme }))
   useEffect(() => { void A.init() }, [])
   const [powered, setPowered] = useState(false)
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }) }, [route])
@@ -50,12 +50,12 @@ export default function App() {
   return (
     <div className={'site' + (panel ? ' with-rail' : '')}>
       <Masthead />
-      <main className="main" key={route}>
+      <main className="main" key={route + theme}>
         <Guard k={route}><Page route={route} /></Guard>
       </main>
       <Guard k="rail"><Rail /></Guard>
-      <PlayerDeck />
-      {nowOpen && <Guard k="now"><NowBrewing /></Guard>}
+      <PlayerDeck key={theme} />
+      {nowOpen && <Guard k="now"><NowBrewing key={theme} /></Guard>}
       <Contents />
       {onboarding && powered && <Onboarding />}
       <Toasts />

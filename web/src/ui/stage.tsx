@@ -8,12 +8,30 @@ import { HEADLINERS, spotifyURL, youtubeURL } from '../brain/headliners'
 import * as A from '../state/actions'
 import { useStore } from '../state/store'
 import { MediaCard } from './media'
+import { MoodSwitch } from './shell'
 import { currentTheme } from './themes'
 
 // =============================================================== power on ==
-type Phase = 'idle' | 'phones' | 'plug' | 'on' | 'open'
+type Phase = 'idle' | 'phones' | 'plug' | 'linked' | 'on' | 'open'
+const T = { phones: 0, plug: 720, linked: 1320, on: 2050, open: 3250, done: 4650 }
 
-/** The opening: a sleepy cup, a pair of headphones, a cable — and the curtain rises. */
+/** A real "click": a short filtered noise burst, so the jack sounds like it went in. */
+function clickSound() {
+  try {
+    const ctx = player.ensure()
+    const n = Math.floor(ctx.sampleRate * 0.03)
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate)
+    const d = buf.getChannelData(0)
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.18))
+    const src = ctx.createBufferSource(); src.buffer = buf
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800
+    const g = ctx.createGain(); g.gain.value = 0.5
+    src.connect(hp).connect(g).connect(ctx.destination)
+    src.start()
+  } catch { /* silent */ }
+}
+
+/** The opening: pick pink or brown, put the headphones on, plug in — and the curtain rises. */
 export function PowerOn({ onDone }: { onDone: () => void }) {
   const [phase, setPhase] = useState<Phase>('idle')
   const timers = useRef<number[]>([])
@@ -24,26 +42,29 @@ export function PowerOn({ onDone }: { onDone: () => void }) {
     if (phase !== 'idle') return
     try { void player.ensure().resume() } catch { /* no audio here */ }
     setPhase('phones')
-    later(760, () => setPhase('plug'))
-    later(1380, () => { setPhase('on'); player.preview('bell'); later(240, () => player.preview('rhodes')) })
-    later(2500, () => { setPhase('open'); document.documentElement.classList.add('lit') })
-    later(3900, finish)
+    later(T.plug, () => setPhase('plug'))
+    later(T.linked, () => { setPhase('linked'); clickSound() })
+    later(T.on, () => { setPhase('on'); player.preview('bell'); later(220, () => player.preview('rhodes')) })
+    later(T.open, () => { setPhase('open'); document.documentElement.classList.add('lit') })
+    later(T.done, finish)
   }
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } if (e.key === 'Escape') finish() }
+    const k = (e: KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); go() } if (e.key === 'Escape') finish() }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   })
+  const label = { idle: 'put the headphones on', phones: 'headphones on…', plug: 'plugging in…', linked: 'connected', on: 'on air', open: 'on air' }[phase]
   return (
     <div className={'power ' + phase} role="dialog" aria-modal="true" aria-label="lofi coffee — put the headphones on">
       <div className="drape l" aria-hidden /><div className="drape r" aria-hidden />
       <div className="valance" aria-hidden />
       <div className="power-scene">
         <p className="kicker">lofi coffee radio presents</p>
-        <CupScene />
+        <CupScene phase={phase} />
         <h1 className="display">lofi <i>coffee</i></h1>
+        <div className="pick-mood"><span className="mono">pick your mood</span><MoodSwitch big /></div>
         <button className="btn primary lg go" onClick={go} disabled={phase !== 'idle'}>
-          <LuHeadphones />{phase === 'idle' ? 'put the headphones on' : phase === 'phones' ? 'headphones on…' : phase === 'plug' ? 'plugging in…' : 'on air'}
+          <LuHeadphones />{label}
         </button>
         <p className="hint">best with headphones · the sound starts when you press</p>
         <button className="skip" onClick={finish}>skip the intro</button>
@@ -52,12 +73,65 @@ export function PowerOn({ onDone }: { onDone: () => void }) {
   )
 }
 
-function CupScene() {
+const ease = { out: (x: number) => 1 - (1 - x) ** 3, back: (x: number) => 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2, inOut: (x: number) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2) }
+const SOCKET = { x: 366, y: 334 }
+
+/** The cup, its headphones, a cable with a real jack, and a little radio — the cable is drawn live. */
+function CupScene({ phase }: { phase: Phase }) {
+  const cable = useRef<SVGPathElement>(null)
+  const pulse = useRef<SVGPathElement>(null)
+  const jack = useRef<SVGGElement>(null)
+  const hp = useRef<SVGGElement>(null)
+  const since = useRef(performance.now())
+  const ph = useRef<Phase>(phase)
+  useEffect(() => { ph.current = phase; since.current = performance.now() }, [phase])
+  useEffect(() => {
+    let raf = 0
+    const draw = (now: number) => {
+      raf = requestAnimationFrame(draw)
+      const p = ph.current, dt = now - since.current
+      // headphones: hovering and bobbing, then dropping onto the cup with a little bounce
+      let hy = -84 + Math.sin(now / 420) * 6
+      if (p === 'phones') hy = -84 + 84 * ease.back(Math.min(1, dt / 650))
+      else if (p !== 'idle') hy = 0
+      hp.current?.setAttribute('transform', `translate(0 ${hy.toFixed(2)})`)
+      // the cable leaves the right ear cup…
+      const ax = 321, ay = 270 + hy
+      // …and its jack either dangles (swinging), travels to the socket, or sits plugged in
+      const dangle = { x: ax + 18 + Math.sin(now / 520) * 10, y: ay + 74 }
+      let jx = dangle.x, jy = dangle.y, rot = 90 + Math.sin(now / 520) * 12
+      if (p === 'phones') { jx = ax + 18; jy = ay + 74; rot = 90 }
+      if (p === 'plug') {
+        const k = ease.inOut(Math.min(1, dt / 560))
+        const from = { x: ax + 18, y: ay + 74 }
+        jx = from.x + (SOCKET.x - 12 - from.x) * k + Math.sin(k * Math.PI) * -18
+        jy = from.y + (SOCKET.y - from.y) * k - Math.sin(k * Math.PI) * 26
+        rot = 90 - 90 * k
+      }
+      if (p === 'linked' || p === 'on' || p === 'open') {
+        const push = p === 'linked' ? Math.min(1, dt / 90) : 1
+        jx = SOCKET.x - 12 + 9 * push; jy = SOCKET.y; rot = 0
+      }
+      jack.current?.setAttribute('transform', `translate(${jx.toFixed(2)} ${jy.toFixed(2)}) rotate(${rot.toFixed(1)})`)
+      // the cable: leaves the ear cup downward, sags with gravity, enters the jack along its axis
+      const r = (rot * Math.PI) / 180
+      const tail = { x: jx - Math.cos(r) * 14, y: jy - Math.sin(r) * 14 }
+      const c2 = { x: tail.x - Math.cos(r) * 34, y: tail.y - Math.sin(r) * 34 + 18 }
+      const sag = Math.max(30, (tail.y - ay) * 0.6 + 34)
+      const d = `M${ax} ${ay.toFixed(1)} C${ax + 4} ${(ay + sag).toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${tail.x.toFixed(1)} ${tail.y.toFixed(1)}`
+      cable.current?.setAttribute('d', d)
+      pulse.current?.setAttribute('d', d)
+    }
+    raf = requestAnimationFrame(draw)
+    return () => cancelAnimationFrame(raf)
+  }, [])
   return (
-    <svg className="cupsvg" viewBox="0 0 420 420" aria-hidden>
+    <svg className="cupsvg" viewBox="0 0 470 420" aria-hidden>
       <defs>
         <radialGradient id="pw-glow"><stop offset="0" stopColor="#FFE9C8" stopOpacity=".55" /><stop offset="1" stopColor="#FFE9C8" stopOpacity="0" /></radialGradient>
         <linearGradient id="pw-body" x1="0" x2="1"><stop offset="0" stopColor="#FBF1E2" /><stop offset=".65" stopColor="#F4E6D2" /><stop offset="1" stopColor="#D9C6AE" /></linearGradient>
+        <linearGradient id="pw-radio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3A2A22" /><stop offset="1" stopColor="#1A120E" /></linearGradient>
+        <linearGradient id="pw-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F1EDE6" /><stop offset=".5" stopColor="#A9A39A" /><stop offset="1" stopColor="#E0DBD2" /></linearGradient>
       </defs>
       <ellipse className="pw-halo" cx="210" cy="250" rx="185" ry="165" fill="url(#pw-glow)" />
       <g className="steam" fill="none" stroke="#F4E6D2" strokeWidth="6" strokeLinecap="round">
@@ -66,8 +140,25 @@ function CupScene() {
         <path d="M244 150 c-14 -18 14 -30 0 -50 c-12 -16 8 -26 2 -40" />
       </g>
       <g className="zz" fill="#F4E6D2" fontFamily="Caveat, cursive" fontWeight="700">
-        <text x="268" y="132" fontSize="26">z</text><text x="290" y="108" fontSize="20">z</text><text x="306" y="88" fontSize="15">z</text>
+        <text x="252" y="150" fontSize="26">z</text><text x="272" y="128" fontSize="20">z</text><text x="288" y="110" fontSize="15">z</text>
       </g>
+      {/* the radio */}
+      <g className="radio">
+        <rect x="370" y="290" width="92" height="76" rx="12" fill="url(#pw-radio)" />
+        <rect x="370" y="290" width="92" height="76" rx="12" fill="none" stroke="#fff" strokeOpacity=".1" />
+        <path d="M384 290 L404 262" stroke="#8F877C" strokeWidth="3" strokeLinecap="round" />
+        <rect x="380" y="299" width="72" height="18" rx="4" fill="#0E1A14" />
+        <text className="lcd" x="416" y="312" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700">lofi fm 88.5</text>
+        <g fill="#6E473B">{[0, 1, 2, 3, 4].map((i) => [0, 1, 2].map((j) => <circle key={`${i}${j}`} cx={386 + i * 8} cy={331 + j * 9} r="2.4" />))}</g>
+        <circle cx="440" cy="341" r="12" fill="#2A1E18" stroke="#8F877C" strokeWidth="2" />
+        <path className="dial" d="M440 341 L440 331" stroke="#E9DCC8" strokeWidth="2.4" strokeLinecap="round" />
+        <g className="eq">{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={386 + i * 8} y="352" width="4" height="8" rx="1" />)}</g>
+        <circle className="led2" cx="452" cy="303" r="3.2" />
+        {/* the socket */}
+        <rect x="362" y="327" width="12" height="14" rx="3" fill="#120C09" stroke="#8F877C" strokeWidth="1.4" />
+        <circle cx="368" cy="334" r="3" fill="#000" />
+      </g>
+      <circle className="burst" cx={SOCKET.x} cy={SOCKET.y} r="10" fill="none" stroke="#FFE3B0" strokeWidth="3" />
       <ellipse cx="210" cy="356" rx="142" ry="24" fill="#E1D4C2" />
       <ellipse cx="210" cy="350" rx="98" ry="14" fill="#CDBFAC" />
       <path d="M298 214 c56 -6 62 76 2 82" fill="none" stroke="#EADBC5" strokeWidth="18" strokeLinecap="round" />
@@ -83,14 +174,16 @@ function CupScene() {
         </g>
       </g>
       <circle cx="156" cy="262" r="11" fill="#E8A0A8" opacity=".75" /><circle cx="264" cy="262" r="11" fill="#E8A0A8" opacity=".75" />
-      <path className="cable" d="M321 268 C 330 320, 300 346, 342 357" fill="none" stroke="#1d1410" strokeWidth="5" strokeLinecap="round" pathLength="1" />
-      <g className="radio">
-        <rect x="340" y="336" width="66" height="44" rx="9" fill="#1d1410" />
-        <g fill="#6E473B">{[0, 1, 2, 3].map((i) => [0, 1, 2].map((j) => <circle key={`${i}${j}`} cx={352 + i * 9} cy={350 + j * 9} r="2.4" />))}</g>
-        <circle className="led2" cx="394" cy="350" r="4.5" />
-        <rect x="386" y="361" width="15" height="8" rx="2" fill="#6E473B" />
+      {/* cable + the light that runs along it once connected */}
+      <path ref={cable} className="cable" fill="none" stroke="#1D1410" strokeWidth="5" strokeLinecap="round" />
+      <path ref={pulse} className="pulse" fill="none" stroke="#FFE3B0" strokeWidth="5" strokeLinecap="round" pathLength="1" />
+      <g ref={jack} className="jack">
+        <rect x="-14" y="-4.5" width="14" height="9" rx="2.5" fill="var(--hp, #C42759)" />
+        <rect x="-1" y="-3" width="6" height="6" rx="1" fill="url(#pw-metal)" />
+        <rect x="5" y="-1.8" width="7" height="3.6" rx="1.8" fill="url(#pw-metal)" />
+        <rect x="8" y="-1.9" width="1" height="3.8" fill="#4A443C" />
       </g>
-      <g className="hp">
+      <g ref={hp} className="hp">
         <path d="M100 226 C 94 64, 326 64, 320 226" fill="none" stroke="var(--hp, #C42759)" strokeWidth="17" strokeLinecap="round" />
         <path d="M112 150 C 130 92, 290 92, 308 150" fill="none" stroke="rgba(255,255,255,.25)" strokeWidth="4" strokeLinecap="round" />
         <rect x="80" y="196" width="40" height="74" rx="17" fill="var(--hp, #C42759)" />
@@ -98,6 +191,10 @@ function CupScene() {
         <rect x="300" y="196" width="40" height="74" rx="17" fill="var(--hp, #C42759)" />
         <rect x="298" y="206" width="16" height="54" rx="7" fill="var(--hp-2, #550416)" />
         <circle className="led" cx="322" cy="214" r="4.5" />
+        <g className="waves" fill="none" stroke="#FFE3B0" strokeWidth="3" strokeLinecap="round">
+          <path d="M70 214 q-14 19 0 38" /><path d="M58 204 q-22 29 0 58" />
+          <path d="M350 214 q14 19 0 38" /><path d="M362 204 q22 29 0 58" />
+        </g>
       </g>
       <g className="spark" fill="#FFE3B0"><path d="M268 216 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z" /></g>
     </svg>

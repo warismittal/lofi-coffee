@@ -29,7 +29,7 @@
   --ink: #291C0E; --ink-2: #1B1208; --on-ink: #F4E6D2; --acc-ink: #CDAE93; --acc-ink-on: #291C0E;
   --paper: #F4E6D2; --on-paper: #291C0E; --acc-paper: #6E473B; --acc-paper-on: #F4E6D2;
   --deep: #6E473B; --on-deep: #F7EBDA; --acc-deep: #E1D4C2; --acc-deep-on: #291C0E;
-  --warn: #E8A56A; --curtain: #6E473B; --curtain-2: #3A251A;
+  --warn: #E8A56A; --curtain: #6E473B; --curtain-2: #3A251A; --hp-c: #4A2E24; --hp-c2: #A78D78;
 }
 :root[data-lc="rue"] { /* rue madame — Classic Blue 19-4052 × Adobe 17-1340 */
   --ink: #132F54; --ink-2: #0B1C33; --on-ink: #F3E9DA; --acc-ink: #EE8148; --acc-ink-on: #1A0C05;
@@ -757,7 +757,7 @@ html:not(.lit) .curtains .side { transform: scaleX(7.5) }
 @keyframes chase { to { background-position: 12px 0 } }
 
 /* ================================================================ power on == */
-.power { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; color: #F4E6D2; --hp: var(--acc-ink); --hp-2: var(--deep) }
+.power { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; color: #F4E6D2; --hp: var(--hp-c, var(--acc-ink)); --hp-2: var(--hp-c2, var(--deep)) }
 .power .drape { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 0; transition: transform 1.5s cubic-bezier(.7, 0, .2, 1);
   background: linear-gradient(90deg, rgba(0, 0, 0, .4), transparent 35%, rgba(255, 255, 255, .07) 55%, rgba(0, 0, 0, .35)) 0 0 / 46px 100%, radial-gradient(120% 80% at 50% 40%, var(--curtain), var(--curtain-2)) }
 .power .drape.l { left: 0; box-shadow: inset -30px 0 60px rgba(0, 0, 0, .5) }
@@ -776,15 +776,11 @@ html:not(.lit) .curtains .side { transform: scaleX(7.5) }
 .power .skip { font: 600 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(244, 230, 210, .55); padding: 8px }
 .power .skip:hover { color: #F4E6D2 }
 .cupsvg { width: min(340px, 72vw); height: auto; overflow: visible }
-.cupsvg .hp { transform: translateY(-62px); transition: transform .75s cubic-bezier(.34, 1.56, .64, 1); animation: bob 2.6s ease-in-out infinite }
-.cupsvg .cable { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .55s ease }
 .cupsvg .led, .cupsvg .led2 { fill: #3a2a22; transition: fill .3s }
 .cupsvg .awake, .cupsvg .steam, .cupsvg .spark { opacity: 0; transition: opacity .4s }
 .cupsvg .zz { animation: zz 2.4s ease-in-out infinite }
 .cupsvg .pw-halo { opacity: .35; transition: opacity .6s }
-.power:not(.idle) .cupsvg .hp { transform: none; animation: none }
-.power.plug .cupsvg .cable, .power.on .cupsvg .cable, .power.open .cupsvg .cable { stroke-dashoffset: 0 }
-.power.on .cupsvg .led, .power.open .cupsvg .led, .power.on .cupsvg .led2, .power.open .cupsvg .led2 { fill: #7CFFB2; filter: drop-shadow(0 0 6px #7CFFB2) }
+.power.linked .cupsvg .led, .power.on .cupsvg .led, .power.open .cupsvg .led, .power.linked .cupsvg .led2, .power.on .cupsvg .led2, .power.open .cupsvg .led2 { fill: #7CFFB2; filter: drop-shadow(0 0 6px #7CFFB2) }
 .power.on .cupsvg .awake, .power.open .cupsvg .awake, .power.on .cupsvg .steam, .power.open .cupsvg .steam, .power.on .cupsvg .spark { opacity: 1 }
 .power.on .cupsvg .sleep, .power.open .cupsvg .sleep, .power:not(.idle) .cupsvg .zz { opacity: 0 }
 .power.on .cupsvg .pw-halo { opacity: 1; animation: breathe 1.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box }
@@ -887,5 +883,83 @@ html:not(.lit) .curtains .side { transform: scaleX(7.5) }
   .marquee { font-size: 9.5px; padding: 8px 12px }
   .curtains .side { width: 14px }
 }
+
+
+
+/* ============================================================== nav bar == */
+.masthead { gap: 4px; transition: background .3s, box-shadow .3s }
+.masthead.scrolled { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .6) }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: 18px; min-width: 0 }
+.nav a, .nav .explore > button { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 99px; text-decoration: none;
+  font-size: 14px; font-weight: 600; color: var(--text-2); white-space: nowrap; transition: color .2s, background .2s }
+.nav a:hover, .nav .explore > button:hover { color: var(--text); background: var(--surface-2) }
+.nav a.on, .nav .explore > button.on { color: var(--text) }
+.nav a.on::after, .nav .explore > button.on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--accent); animation: grow .3s var(--ease) }
+@keyframes grow { from { transform: scaleX(0) } }
+.caret { font-size: 10px; opacity: .7 }
+.explore { position: relative }
+.explore-menu { position: absolute; top: calc(100% + 10px); left: -10px; width: 300px; padding: 8px; border-radius: 16px; background: var(--ink-2); border: 1px solid var(--line-2);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); display: flex; flex-direction: column; animation: fade .2s var(--ease); z-index: 5 }
+.explore-menu a { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none }
+.explore-menu a:hover, .explore-menu a.on { background: var(--surface-2) }
+.explore-menu b { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.1 }
+.explore-menu b em { font: 700 9px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-style: normal; vertical-align: super; margin-left: 6px }
+.explore-menu small { color: var(--text-3); font-size: 12.5px }
+.nav-strip { display: none }
+
+/* pink / brown */
+.mood-switch { display: inline-flex; padding: 3px; gap: 2px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); margin-right: 6px }
+.mood-switch button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 6px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: var(--text-2); transition: background .25s, color .25s }
+.mood-switch button.on { background: var(--accent); color: var(--accent-ink) }
+.mood-switch .sw { display: inline-flex }
+.mood-switch .sw i { width: 12px; height: 12px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55) }
+.mood-switch .sw i:first-child { margin-left: 0 }
+.mood-switch.big { padding: 4px } .mood-switch.big button { height: 38px; padding: 0 16px 0 10px; font-size: 14px } .mood-switch.big .sw i { width: 15px; height: 15px }
+
+@media (max-width: 1180px) { .nav a:nth-child(4) { display: none } }
+@media (max-width: 1020px) {
+  :root { --mast: 106px }
+  .nav { display: none }
+  .masthead { flex-wrap: wrap; height: auto; padding-top: 10px; row-gap: 0 }
+  .nav-strip { display: flex; order: 10; flex-basis: calc(100% + 32px); margin: 8px -16px 0; padding: 0 12px; gap: 2px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line) }
+  .nav-strip::-webkit-scrollbar { display: none }
+  .nav-strip a { position: relative; flex: none; padding: 11px 10px 12px; font-size: 13.5px; font-weight: 600; color: var(--text-2); text-decoration: none; white-space: nowrap }
+  .nav-strip a.on { color: var(--text) }
+  .nav-strip a.on::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--accent) }
+  html { scroll-padding-top: 120px }
+}
+@media (max-width: 600px) {
+  .masthead .mood-switch button span:last-child { display: none }
+  .masthead .mood-switch button { padding: 0 7px }
+  .masthead .icon-btn[aria-label="ask the barista"] { display: none }
+}
+
+/* ===================================================== intro: connection == */
+.pick-mood { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: -2px }
+.pick-mood .mono { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244, 230, 210, .6) }
+.power .mood-switch { background: rgba(0, 0, 0, .25); border-color: rgba(255, 255, 255, .15); --accent: var(--acc-ink); --accent-ink: var(--acc-ink-on); --text-2: rgba(244, 230, 210, .8) }
+.power:not(.idle) .pick-mood { opacity: .35; pointer-events: none; transition: opacity .4s }
+.power .drape, .power .valance { transition: transform 1.5s cubic-bezier(.7, 0, .2, 1), background .6s }
+.cupsvg { width: min(400px, 80vw) }
+.cupsvg .pulse { stroke-dasharray: .07 1.2; stroke-dashoffset: 1.1; opacity: 0; filter: drop-shadow(0 0 5px #FFC98A) }
+.power.linked .cupsvg .pulse, .power.on .cupsvg .pulse { opacity: 1; animation: pulse-run .7s linear infinite }
+@keyframes pulse-run { from { stroke-dashoffset: 1.1 } to { stroke-dashoffset: -.1 } }
+.cupsvg .burst { opacity: 0; transform-box: fill-box; transform-origin: center }
+.power.linked .cupsvg .burst { animation: burst .55s ease-out 1 }
+@keyframes burst { 0% { opacity: 1; transform: scale(.4) } 100% { opacity: 0; transform: scale(3.2) } }
+.cupsvg .waves path { opacity: 0 }
+.power.on .cupsvg .waves path { animation: wave 1.3s ease-out infinite }
+.power.on .cupsvg .waves path:nth-child(2), .power.on .cupsvg .waves path:nth-child(4) { animation-delay: .35s }
+@keyframes wave { 0% { opacity: 0 } 30% { opacity: .9 } 100% { opacity: 0 } }
+.cupsvg .lcd { fill: #2B4A3A; transition: fill .3s }
+.power.linked .cupsvg .lcd, .power.on .cupsvg .lcd, .power.open .cupsvg .lcd { fill: #7CFFB2; filter: drop-shadow(0 0 3px #7CFFB2) }
+.cupsvg .eq rect { fill: #4A3A30; transform-box: fill-box; transform-origin: bottom }
+.power.on .cupsvg .eq rect, .power.open .cupsvg .eq rect { fill: var(--acc-ink); animation: eq .5s ease-in-out infinite alternate }
+.power.on .cupsvg .eq rect:nth-child(2) { animation-delay: .15s } .power.on .cupsvg .eq rect:nth-child(3) { animation-delay: .3s } .power.on .cupsvg .eq rect:nth-child(4) { animation-delay: .1s } .power.on .cupsvg .eq rect:nth-child(5) { animation-delay: .25s }
+@keyframes eq { from { transform: scaleY(.3) } to { transform: scaleY(1.4) } }
+.cupsvg .dial { transform-box: view-box; transform-origin: 440px 341px; transition: transform .9s var(--ease) }
+.power.linked .cupsvg .dial, .power.on .cupsvg .dial, .power.open .cupsvg .dial { transform: rotate(118deg) }
+.power.on .cupsvg .awake, .power.open .cupsvg .awake { opacity: 1 }
+.power.linked .cupsvg .zz, .power.plug .cupsvg .zz { opacity: 0 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important } }

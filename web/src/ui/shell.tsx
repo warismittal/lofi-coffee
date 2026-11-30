@@ -30,20 +30,103 @@ const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi'
 export const roman = (i: number) => ROMAN[i] || String(i + 1)
 
 // ------------------------------------------------------------ masthead ---
-export function Masthead() {
-  const { panel, onAir, ep, talking } = useStore((s) => ({ panel: s.panel, onAir: s.onAir, ep: s.episode, talking: s.talking }))
+/** Sections of the front page you can jump to from the nav. */
+const HOME_SECTIONS = [
+  { id: 'headliners', label: 'artists' },
+  { id: 'records', label: 'your records' },
+]
+const EXPLORE = CHAPTERS.filter((c) => ['vibe', 'vision', 'ears', 'focus', 'map', 'report'].includes(c.id))
+
+/** Jump to a front-page section, from anywhere. */
+export function jumpTo(id: string) {
+  const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (getState().route !== 'home') { A.go('home'); window.setTimeout(scroll, 120) } else scroll()
+}
+
+/** Pink (opening night) or brown (coffee house): the two headline looks, one tap apart. */
+export function MoodSwitch({ big }: { big?: boolean }) {
+  const theme = useStore((s) => s.theme)
+  const opts = [
+    { id: 'crimson' as const, label: 'pink', sw: ['#2C0107', '#C42759', '#D8D6D7'] },
+    { id: 'creme' as const, label: 'brown', sw: ['#291C0E', '#6E473B', '#F4E6D2'] },
+  ]
   return (
-    <header className="masthead">
-      <a className="brand" href="#home" aria-label="lofi coffee, home">
+    <div className={'mood-switch' + (big ? ' big' : '')} role="radiogroup" aria-label="colour mood">
+      {opts.map((o) => (
+        <button key={o.id} role="radio" aria-checked={theme === o.id} className={theme === o.id ? 'on' : ''} onClick={() => A.applyTheme(o.id)}>
+          <span className="sw">{o.sw.map((c) => <i key={c} style={{ background: c }} />)}</span>
+          <span>{o.label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function Masthead() {
+  const { panel, onAir, ep, talking, route } = useStore((s) => ({ panel: s.panel, onAir: s.onAir, ep: s.episode, talking: s.talking, route: s.route }))
+  const [spy, setSpy] = useState<string | null>(null)
+  const [explore, setExplore] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const exploreRef = useRef<HTMLDivElement>(null)
+  // scroll-spy for the front page sections
+  useEffect(() => {
+    const on = () => {
+      setScrolled(window.scrollY > 8)
+      if (getState().route !== 'home') { setSpy(null); return }
+      let cur: string | null = null
+      for (const h of HOME_SECTIONS) { const el = document.getElementById(h.id); if (el && el.getBoundingClientRect().top < 140) cur = h.id }
+      setSpy(cur)
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [route])
+  useEffect(() => {
+    if (!explore) return
+    const close = (e: MouseEvent) => { if (!exploreRef.current?.contains(e.target as Node)) setExplore(false) }
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setExplore(false)
+    window.addEventListener('pointerdown', close); window.addEventListener('keydown', key)
+    return () => { window.removeEventListener('pointerdown', close); window.removeEventListener('keydown', key) }
+  }, [explore])
+  const is = (r: string) => route === r || (r === 'library' && (route === 'liked' || route.startsWith('playlist-'))) || (r === 'radio' && route === 'episode')
+  const exploring = EXPLORE.some((c) => c.id === route)
+  const links = (
+    <>
+      <a href="#home" className={route === 'home' && !spy ? 'on' : ''} onClick={(e) => { e.preventDefault(); A.go('home') }}>tonight</a>
+      <a href="#radio" className={is('radio') ? 'on' : ''}>radio</a>
+      {HOME_SECTIONS.map((h) => <a key={h.id} href={`#${h.id}`} className={spy === h.id ? 'on' : ''} onClick={(e) => { e.preventDefault(); jumpTo(h.id) }}>{h.label}</a>)}
+      <a href="#library" className={is('library') ? 'on' : ''}>mixtapes</a>
+    </>
+  )
+  return (
+    <header className={'masthead' + (scrolled ? ' scrolled' : '')}>
+      <a className="brand" href="#home" aria-label="lofi coffee, home" onClick={(e) => { e.preventDefault(); A.go('home') }}>
         <span className="mark"><img src={MARK} alt="" /></span>
         <span className="word"><b>lofi coffee</b><small>radio · stories · mixtapes</small></span>
       </a>
       {onAir && ep && <a className="onair-pill" href="#episode"><i />{talking ? 'on air · talking' : 'on air'}<span>{ep.title}</span></a>}
+      <nav className="nav" aria-label="main">
+        {links}
+        <div className="explore" ref={exploreRef}>
+          <button className={exploring || explore ? 'on' : ''} aria-expanded={explore} aria-haspopup="menu" onClick={() => setExplore((x) => !x)}>explore <span className="caret">▾</span></button>
+          {explore && (
+            <div className="explore-menu" role="menu">
+              {EXPLORE.map((c) => (
+                <a key={c.id} role="menuitem" href={`#${c.id}`} className={route === c.id ? 'on' : ''} onClick={() => setExplore(false)}>
+                  <b>{c.title}{c.tag && <em>{c.tag}</em>}</b><small>{c.dek}</small>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </nav>
       <span className="spacer" />
+      <MoodSwitch />
       <button className="icon-btn" aria-label="search" onClick={() => A.go('search')}><LuSearch /></button>
       <button className={'icon-btn' + (panel === 'chat' ? ' on' : '')} aria-label="ask the barista" onClick={() => A.openPanel('chat')}><LuMessageCircle /></button>
       <button className={'icon-btn' + (panel === 'brain' ? ' on' : '')} aria-label="open the brain" onClick={() => A.openPanel('brain')}><LuBrain /></button>
       <button className="contents-btn" onClick={() => A.openContents(true)} aria-haspopup="dialog"><LuBookOpen /><span>contents</span></button>
+      <nav className="nav-strip" aria-label="sections">{links}{EXPLORE.map((c) => <a key={c.id} href={`#${c.id}`} className={route === c.id ? 'on' : ''}>{c.title}</a>)}</nav>
     </header>
   )
 }
