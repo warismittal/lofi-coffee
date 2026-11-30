@@ -1,0 +1,3693 @@
+{
+ "version": 1,
+ "dims": [
+  "energy",
+  "valence",
+  "tempo",
+  "warmth",
+  "density",
+  "dust"
+ ],
+ "tracks": [
+  {
+   "id": "t01",
+   "title": "oat milk mornings",
+   "artist": "sleepy barista",
+   "artistId": "a01",
+   "album": "second cup",
+   "duration": 170.13,
+   "key": "C dorian",
+   "recipe": {
+    "seed": 3405678790,
+    "bpm": 79,
+    "root": 48,
+    "mode": "dorian",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "rhodes",
+    "lead": "flute",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.353,
+    "drums": 0.709,
+    "hatDensity": 0.256,
+    "melDensity": 0.327,
+    "swing": 0.376,
+    "cutoff": 2213,
+    "vinyl": 0.195,
+    "wobble": 6.83,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.3,
+    "valence": 0.439,
+    "tempo": 0.423,
+    "warmth": 0.734,
+    "density": 0.299,
+    "dust": 0.442
+   },
+   "intended": {
+    "energy": 0.353,
+    "valence": 0.506,
+    "tempo": 0.427,
+    "warmth": 0.745,
+    "density": 0.351,
+    "dust": 0.483
+   },
+   "measured": {
+    "loudness": 0.1068,
+    "centroid_hz": 1421.3,
+    "flatness": 0.3769,
+    "onset_rate": 0.867,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.128,
+    "key": "G minor",
+    "key_confidence": 0.588,
+    "duration_s": 49.6
+   },
+   "tags": [
+    "cafe",
+    "cozy",
+    "morning"
+   ],
+   "motif": "cup",
+   "format": "cassette",
+   "palette": [
+    "#2b1d16",
+    "#8a5a3b",
+    "#e9d6bf"
+   ]
+  },
+  {
+   "id": "t02",
+   "title": "second cup",
+   "artist": "sleepy barista",
+   "artistId": "a01",
+   "album": "second cup",
+   "duration": 168.0,
+   "key": "Eb major",
+   "recipe": {
+    "seed": 775650550,
+    "bpm": 80,
+    "root": 51,
+    "mode": "major",
+    "prog": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "rhodes",
+    "lead": "flute",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.363,
+    "drums": 0.714,
+    "hatDensity": 0.301,
+    "melDensity": 0.366,
+    "swing": 0.373,
+    "cutoff": 2069,
+    "vinyl": 0.215,
+    "wobble": 7.51,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.302,
+    "valence": 0.621,
+    "tempo": 0.442,
+    "warmth": 0.765,
+    "density": 0.351,
+    "dust": 0.496
+   },
+   "intended": {
+    "energy": 0.363,
+    "valence": 0.642,
+    "tempo": 0.456,
+    "warmth": 0.797,
+    "density": 0.442,
+    "dust": 0.551
+   },
+   "measured": {
+    "loudness": 0.1068,
+    "centroid_hz": 1441.6,
+    "flatness": 0.3904,
+    "onset_rate": 0.796,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.175,
+    "key": "Eb major",
+    "key_confidence": 0.662,
+    "duration_s": 49.0
+   },
+   "tags": [
+    "cafe",
+    "cozy",
+    "morning"
+   ],
+   "motif": "cup",
+   "format": "cassette",
+   "palette": [
+    "#2b1d16",
+    "#8a5a3b",
+    "#e9d6bf"
+   ]
+  },
+  {
+   "id": "t03",
+   "title": "steam on the window",
+   "artist": "sleepy barista",
+   "artistId": "a01",
+   "album": "second cup",
+   "duration": 180.0,
+   "key": "G dorian",
+   "recipe": {
+    "seed": 2676635088,
+    "bpm": 80,
+    "root": 55,
+    "mode": "dorian",
+    "prog": [
+     0,
+     2,
+     5,
+     3
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "rhodes",
+    "lead": "flute",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.38,
+    "drums": 0.721,
+    "hatDensity": 0.264,
+    "melDensity": 0.335,
+    "swing": 0.367,
+    "cutoff": 1819,
+    "vinyl": 0.219,
+    "wobble": 7.65,
+    "rain": 0.0,
+    "bars": 60
+   },
+   "features": {
+    "energy": 0.317,
+    "valence": 0.544,
+    "tempo": 0.438,
+    "warmth": 0.82,
+    "density": 0.309,
+    "dust": 0.512
+   },
+   "intended": {
+    "energy": 0.38,
+    "valence": 0.529,
+    "tempo": 0.45,
+    "warmth": 0.886,
+    "density": 0.368,
+    "dust": 0.565
+   },
+   "measured": {
+    "loudness": 0.1063,
+    "centroid_hz": 1475.7,
+    "flatness": 0.3997,
+    "onset_rate": 0.857,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.223,
+    "key": "F major",
+    "key_confidence": 0.68,
+    "duration_s": 49.0
+   },
+   "tags": [
+    "cafe",
+    "cozy",
+    "morning"
+   ],
+   "motif": "cup",
+   "format": "cassette",
+   "palette": [
+    "#2b1d16",
+    "#8a5a3b",
+    "#e9d6bf"
+   ]
+  },
+  {
+   "id": "t04",
+   "title": "tip jar lullaby",
+   "artist": "sleepy barista",
+   "artistId": "a01",
+   "album": "second cup",
+   "duration": 160.0,
+   "key": "C# major",
+   "recipe": {
+    "seed": 1733156337,
+    "bpm": 78,
+    "root": 49,
+    "mode": "major",
+    "prog": [
+     1,
+     4,
+     0,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "rhodes",
+    "lead": "flute",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.336,
+    "drums": 0.701,
+    "hatDensity": 0.29,
+    "melDensity": 0.357,
+    "swing": 0.382,
+    "cutoff": 1887,
+    "vinyl": 0.215,
+    "wobble": 7.49,
+    "rain": 0.0,
+    "bars": 52
+   },
+   "features": {
+    "energy": 0.296,
+    "valence": 0.603,
+    "tempo": 0.371,
+    "warmth": 0.853,
+    "density": 0.339,
+    "dust": 0.447
+   },
+   "intended": {
+    "energy": 0.336,
+    "valence": 0.621,
+    "tempo": 0.395,
+    "warmth": 0.862,
+    "density": 0.42,
+    "dust": 0.549
+   },
+   "measured": {
+    "loudness": 0.1198,
+    "centroid_hz": 1199.3,
+    "flatness": 0.3147,
+    "onset_rate": 0.816,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.073,
+    "key": "C# major",
+    "key_confidence": 0.817,
+    "duration_s": 50.2
+   },
+   "tags": [
+    "cafe",
+    "cozy",
+    "morning"
+   ],
+   "motif": "cup",
+   "format": "cassette",
+   "palette": [
+    "#2b1d16",
+    "#8a5a3b",
+    "#e9d6bf"
+   ]
+  },
+  {
+   "id": "t05",
+   "title": "puddle diary",
+   "artist": "rain on tin",
+   "artistId": "a02",
+   "album": "gray sundays",
+   "duration": 170.96,
+   "key": "C# minor",
+   "recipe": {
+    "seed": 1057636279,
+    "bpm": 73,
+    "root": 49,
+    "mode": "minor",
+    "prog": [
+     0,
+     2,
+     5,
+     3
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "piano",
+    "lead": "violin",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.305,
+    "drums": 0.687,
+    "hatDensity": 0.264,
+    "melDensity": 0.334,
+    "swing": 0.393,
+    "cutoff": 2770,
+    "vinyl": 0.268,
+    "wobble": 9.26,
+    "rain": 0.55,
+    "bars": 52
+   },
+   "features": {
+    "energy": 0.282,
+    "valence": 0.394,
+    "tempo": 0.25,
+    "warmth": 0.472,
+    "density": 0.335,
+    "dust": 0.784
+   },
+   "intended": {
+    "energy": 0.305,
+    "valence": 0.319,
+    "tempo": 0.257,
+    "warmth": 0.546,
+    "density": 0.367,
+    "dust": 0.726
+   },
+   "measured": {
+    "loudness": 0.1116,
+    "centroid_hz": 2134.5,
+    "flatness": 0.6538,
+    "onset_rate": 1.063,
+    "tempo_bpm": 71.8,
+    "tempo_confidence": 0.131,
+    "key": "E major",
+    "key_confidence": 0.727,
+    "duration_s": 53.6
+   },
+   "tags": [
+    "rainy",
+    "sad",
+    "cozy"
+   ],
+   "motif": "rain",
+   "format": "cassette",
+   "palette": [
+    "#1c2330",
+    "#4d5b70",
+    "#a9c4e8"
+   ]
+  },
+  {
+   "id": "t06",
+   "title": "umbrella for one",
+   "artist": "rain on tin",
+   "artistId": "a02",
+   "album": "gray sundays",
+   "duration": 184.11,
+   "key": "E minor",
+   "recipe": {
+    "seed": 2785213115,
+    "bpm": 73,
+    "root": 52,
+    "mode": "minor",
+    "prog": [
+     0,
+     2,
+     5,
+     3
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "piano",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.201,
+    "drums": 0.641,
+    "hatDensity": 0.201,
+    "melDensity": 0.282,
+    "swing": 0.43,
+    "cutoff": 2982,
+    "vinyl": 0.279,
+    "wobble": 9.64,
+    "rain": 0.55,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.175,
+    "valence": 0.262,
+    "tempo": 0.25,
+    "warmth": 0.375,
+    "density": 0.197,
+    "dust": 0.839
+   },
+   "intended": {
+    "energy": 0.201,
+    "valence": 0.261,
+    "tempo": 0.257,
+    "warmth": 0.471,
+    "density": 0.242,
+    "dust": 0.764
+   },
+   "measured": {
+    "loudness": 0.097,
+    "centroid_hz": 2393.0,
+    "flatness": 0.7016,
+    "onset_rate": 0.653,
+    "tempo_bpm": 71.8,
+    "tempo_confidence": 0.001,
+    "key": "E minor",
+    "key_confidence": 0.687,
+    "duration_s": 53.6
+   },
+   "tags": [
+    "rainy",
+    "sad",
+    "cozy"
+   ],
+   "motif": "rain",
+   "format": "cassette",
+   "palette": [
+    "#1c2330",
+    "#4d5b70",
+    "#a9c4e8"
+   ]
+  },
+  {
+   "id": "t07",
+   "title": "gray sunday",
+   "artist": "rain on tin",
+   "artistId": "a02",
+   "album": "gray sundays",
+   "duration": 166.4,
+   "key": "F# minor",
+   "recipe": {
+    "seed": 3292525865,
+    "bpm": 75,
+    "root": 54,
+    "mode": "minor",
+    "prog": [
+     3,
+     4,
+     0,
+     0
+    ],
+    "chordBars": 2,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "piano",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.292,
+    "drums": 0.682,
+    "hatDensity": 0.253,
+    "melDensity": 0.325,
+    "swing": 0.398,
+    "cutoff": 3089,
+    "vinyl": 0.29,
+    "wobble": 10.0,
+    "rain": 0.55,
+    "bars": 52
+   },
+   "features": {
+    "energy": 0.273,
+    "valence": 0.333,
+    "tempo": 0.304,
+    "warmth": 0.385,
+    "density": 0.331,
+    "dust": 0.839
+   },
+   "intended": {
+    "energy": 0.292,
+    "valence": 0.356,
+    "tempo": 0.297,
+    "warmth": 0.432,
+    "density": 0.346,
+    "dust": 0.8
+   },
+   "measured": {
+    "loudness": 0.1052,
+    "centroid_hz": 2188.1,
+    "flatness": 0.6616,
+    "onset_rate": 1.149,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.034,
+    "key": "F# minor",
+    "key_confidence": 0.897,
+    "duration_s": 52.2
+   },
+   "tags": [
+    "rainy",
+    "sad",
+    "cozy"
+   ],
+   "motif": "rain",
+   "format": "cassette",
+   "palette": [
+    "#1c2330",
+    "#4d5b70",
+    "#a9c4e8"
+   ]
+  },
+  {
+   "id": "t08",
+   "title": "drizzle & dial tone",
+   "artist": "rain on tin",
+   "artistId": "a02",
+   "album": "gray sundays",
+   "duration": 181.62,
+   "key": "D minor",
+   "recipe": {
+    "seed": 168209418,
+    "bpm": 74,
+    "root": 50,
+    "mode": "minor",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "piano",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.244,
+    "drums": 0.66,
+    "hatDensity": 0.269,
+    "melDensity": 0.338,
+    "swing": 0.415,
+    "cutoff": 2811,
+    "vinyl": 0.287,
+    "wobble": 9.92,
+    "rain": 0.55,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.233,
+    "valence": 0.26,
+    "tempo": 0.256,
+    "warmth": 0.462,
+    "density": 0.336,
+    "dust": 0.829
+   },
+   "intended": {
+    "energy": 0.244,
+    "valence": 0.254,
+    "tempo": 0.265,
+    "warmth": 0.532,
+    "density": 0.377,
+    "dust": 0.792
+   },
+   "measured": {
+    "loudness": 0.1054,
+    "centroid_hz": 2133.3,
+    "flatness": 0.6539,
+    "onset_rate": 1.021,
+    "tempo_bpm": 71.8,
+    "tempo_confidence": 0.007,
+    "key": "D minor",
+    "key_confidence": 0.732,
+    "duration_s": 52.9
+   },
+   "tags": [
+    "rainy",
+    "sad",
+    "cozy"
+   ],
+   "motif": "rain",
+   "format": "cassette",
+   "palette": [
+    "#1c2330",
+    "#4d5b70",
+    "#a9c4e8"
+   ]
+  },
+  {
+   "id": "t09",
+   "title": "last train home",
+   "artist": "tokyo 2am",
+   "artistId": "a03",
+   "album": "konbini glow",
+   "duration": 144.0,
+   "key": "Eb minor",
+   "recipe": {
+    "seed": 79073239,
+    "bpm": 80,
+    "root": 51,
+    "mode": "minor",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "arp",
+    "keys": "pad",
+    "lead": "bell",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.367,
+    "drums": 0.715,
+    "hatDensity": 0.323,
+    "melDensity": 0.384,
+    "swing": 0.371,
+    "cutoff": 3454,
+    "vinyl": 0.18,
+    "wobble": 6.33,
+    "rain": 0.0,
+    "bars": 48
+   },
+   "features": {
+    "energy": 0.319,
+    "valence": 0.301,
+    "tempo": 0.429,
+    "warmth": 0.432,
+    "density": 0.408,
+    "dust": 0.383
+   },
+   "intended": {
+    "energy": 0.367,
+    "valence": 0.302,
+    "tempo": 0.436,
+    "warmth": 0.302,
+    "density": 0.487,
+    "dust": 0.433
+   },
+   "measured": {
+    "loudness": 0.1089,
+    "centroid_hz": 1426.1,
+    "flatness": 0.3378,
+    "onset_rate": 1.0,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.293,
+    "key": "Eb minor",
+    "key_confidence": 0.69,
+    "duration_s": 49.0
+   },
+   "tags": [
+    "night",
+    "city"
+   ],
+   "motif": "city",
+   "format": "cd",
+   "palette": [
+    "#16131f",
+    "#4a3f4b",
+    "#e7b6cb"
+   ]
+  },
+  {
+   "id": "t10",
+   "title": "konbini glow",
+   "artist": "tokyo 2am",
+   "artistId": "a03",
+   "album": "konbini glow",
+   "duration": 165.93,
+   "key": "Eb minor",
+   "recipe": {
+    "seed": 2798125287,
+    "bpm": 81,
+    "root": 51,
+    "mode": "minor",
+    "prog": [
+     3,
+     4,
+     0,
+     0
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "arp",
+    "keys": "pad",
+    "lead": "bell",
+    "bass": true,
+    "groove": 0,
+    "energy": 0.365,
+    "drums": 0.714,
+    "hatDensity": 0.379,
+    "melDensity": 0.431,
+    "swing": 0.372,
+    "cutoff": 3585,
+    "vinyl": 0.181,
+    "wobble": 6.36,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.309,
+    "valence": 0.359,
+    "tempo": 0.453,
+    "warmth": 0.398,
+    "density": 0.471,
+    "dust": 0.387
+   },
+   "intended": {
+    "energy": 0.365,
+    "valence": 0.389,
+    "tempo": 0.472,
+    "warmth": 0.255,
+    "density": 0.598,
+    "dust": 0.436
+   },
+   "measured": {
+    "loudness": 0.1058,
+    "centroid_hz": 1439.2,
+    "flatness": 0.342,
+    "onset_rate": 0.909,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.247,
+    "key": "Eb minor",
+    "key_confidence": 0.595,
+    "duration_s": 48.4
+   },
+   "tags": [
+    "night",
+    "city"
+   ],
+   "motif": "city",
+   "format": "cd",
+   "palette": [
+    "#16131f",
+    "#4a3f4b",
+    "#e7b6cb"
+   ]
+  },
+  {
+   "id": "t11",
+   "title": "neon puddles",
+   "artist": "tokyo 2am",
+   "artistId": "a03",
+   "album": "konbini glow",
+   "duration": 168.0,
+   "key": "E minor",
+   "recipe": {
+    "seed": 2860619535,
+    "bpm": 80,
+    "root": 52,
+    "mode": "minor",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "arp",
+    "keys": "pad",
+    "lead": "bell",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.387,
+    "drums": 0.724,
+    "hatDensity": 0.322,
+    "melDensity": 0.383,
+    "swing": 0.365,
+    "cutoff": 3803,
+    "vinyl": 0.161,
+    "wobble": 5.71,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.335,
+    "valence": 0.363,
+    "tempo": 0.434,
+    "warmth": 0.347,
+    "density": 0.414,
+    "dust": 0.334
+   },
+   "intended": {
+    "energy": 0.387,
+    "valence": 0.393,
+    "tempo": 0.444,
+    "warmth": 0.177,
+    "density": 0.484,
+    "dust": 0.371
+   },
+   "measured": {
+    "loudness": 0.1085,
+    "centroid_hz": 1427.1,
+    "flatness": 0.3283,
+    "onset_rate": 1.061,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.282,
+    "key": "E minor",
+    "key_confidence": 0.824,
+    "duration_s": 49.0
+   },
+   "tags": [
+    "night",
+    "city"
+   ],
+   "motif": "city",
+   "format": "cd",
+   "palette": [
+    "#16131f",
+    "#4a3f4b",
+    "#e7b6cb"
+   ]
+  },
+  {
+   "id": "t12",
+   "title": "shibuya after hours",
+   "artist": "tokyo 2am",
+   "artistId": "a03",
+   "album": "konbini glow",
+   "duration": 182.28,
+   "key": "Eb minor",
+   "recipe": {
+    "seed": 2036977822,
+    "bpm": 79,
+    "root": 51,
+    "mode": "minor",
+    "prog": [
+     0,
+     3,
+     6,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "arp",
+    "keys": "pad",
+    "lead": "bell",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.48,
+    "drums": 0.766,
+    "hatDensity": 0.333,
+    "melDensity": 0.392,
+    "swing": 0.332,
+    "cutoff": 3584,
+    "vinyl": 0.161,
+    "wobble": 5.7,
+    "rain": 0.0,
+    "bars": 60
+   },
+   "features": {
+    "energy": 0.393,
+    "valence": 0.328,
+    "tempo": 0.416,
+    "warmth": 0.397,
+    "density": 0.419,
+    "dust": 0.328
+   },
+   "intended": {
+    "energy": 0.48,
+    "valence": 0.343,
+    "tempo": 0.416,
+    "warmth": 0.255,
+    "density": 0.505,
+    "dust": 0.37
+   },
+   "measured": {
+    "loudness": 0.1072,
+    "centroid_hz": 1441.8,
+    "flatness": 0.3199,
+    "onset_rate": 0.988,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.17,
+    "key": "Ab minor",
+    "key_confidence": 0.623,
+    "duration_s": 49.6
+   },
+   "tags": [
+    "night",
+    "city"
+   ],
+   "motif": "city",
+   "format": "cd",
+   "palette": [
+    "#16131f",
+    "#4a3f4b",
+    "#e7b6cb"
+   ]
+  },
+  {
+   "id": "t13",
+   "title": "flashcards & fog",
+   "artist": "matcha minds",
+   "artistId": "a04",
+   "album": "deep work drip",
+   "duration": 138.8,
+   "key": "Eb major",
+   "recipe": {
+    "seed": 3564470274,
+    "bpm": 83,
+    "root": 51,
+    "mode": "major",
+    "prog": [
+     3,
+     4,
+     2,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "piano",
+    "lead": "bell",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.267,
+    "drums": 0.67,
+    "hatDensity": 0.2,
+    "melDensity": 0.281,
+    "swing": 0.407,
+    "cutoff": 2896,
+    "vinyl": 0.144,
+    "wobble": 5.14,
+    "rain": 0.0,
+    "bars": 48
+   },
+   "features": {
+    "energy": 0.23,
+    "valence": 0.513,
+    "tempo": 0.494,
+    "warmth": 0.6,
+    "density": 0.223,
+    "dust": 0.322
+   },
+   "intended": {
+    "energy": 0.267,
+    "valence": 0.616,
+    "tempo": 0.531,
+    "warmth": 0.501,
+    "density": 0.24,
+    "dust": 0.314
+   },
+   "measured": {
+    "loudness": 0.0952,
+    "centroid_hz": 1244.0,
+    "flatness": 0.37,
+    "onset_rate": 0.867,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.121,
+    "key": "C minor",
+    "key_confidence": 0.587,
+    "duration_s": 47.3
+   },
+   "tags": [
+    "study",
+    "focus"
+   ],
+   "motif": "leaf",
+   "format": "cd",
+   "palette": [
+    "#0f1c16",
+    "#2e6b4a",
+    "#cfe3c8"
+   ]
+  },
+  {
+   "id": "t14",
+   "title": "library hum",
+   "artist": "matcha minds",
+   "artistId": "a04",
+   "album": "deep work drip",
+   "duration": 161.93,
+   "key": "E dorian",
+   "recipe": {
+    "seed": 3422256130,
+    "bpm": 83,
+    "root": 52,
+    "mode": "dorian",
+    "prog": [
+     0,
+     2,
+     5,
+     3
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "piano",
+    "lead": "bell",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.367,
+    "drums": 0.715,
+    "hatDensity": 0.14,
+    "melDensity": 0.23,
+    "swing": 0.371,
+    "cutoff": 2989,
+    "vinyl": 0.119,
+    "wobble": 4.32,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.315,
+    "valence": 0.567,
+    "tempo": 0.483,
+    "warmth": 0.53,
+    "density": 0.168,
+    "dust": 0.298
+   },
+   "intended": {
+    "energy": 0.367,
+    "valence": 0.562,
+    "tempo": 0.515,
+    "warmth": 0.468,
+    "density": 0.12,
+    "dust": 0.232
+   },
+   "measured": {
+    "loudness": 0.1,
+    "centroid_hz": 1510.5,
+    "flatness": 0.419,
+    "onset_rate": 1.079,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.149,
+    "key": "D major",
+    "key_confidence": 0.644,
+    "duration_s": 47.3
+   },
+   "tags": [
+    "study",
+    "focus"
+   ],
+   "motif": "leaf",
+   "format": "cd",
+   "palette": [
+    "#0f1c16",
+    "#2e6b4a",
+    "#cfe3c8"
+   ]
+  },
+  {
+   "id": "t15",
+   "title": "highlighter haze",
+   "artist": "matcha minds",
+   "artistId": "a04",
+   "album": "deep work drip",
+   "duration": 171.43,
+   "key": "C# dorian",
+   "recipe": {
+    "seed": 1675934162,
+    "bpm": 84,
+    "root": 49,
+    "mode": "dorian",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "piano",
+    "lead": "bell",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.268,
+    "drums": 0.67,
+    "hatDensity": 0.182,
+    "melDensity": 0.266,
+    "swing": 0.406,
+    "cutoff": 3041,
+    "vinyl": 0.11,
+    "wobble": 4.02,
+    "rain": 0.0,
+    "bars": 60
+   },
+   "features": {
+    "energy": 0.245,
+    "valence": 0.427,
+    "tempo": 0.549,
+    "warmth": 0.57,
+    "density": 0.216,
+    "dust": 0.208
+   },
+   "intended": {
+    "energy": 0.268,
+    "valence": 0.481,
+    "tempo": 0.562,
+    "warmth": 0.449,
+    "density": 0.204,
+    "dust": 0.202
+   },
+   "measured": {
+    "loudness": 0.1024,
+    "centroid_hz": 1210.8,
+    "flatness": 0.3109,
+    "onset_rate": 1.006,
+    "tempo_bpm": 86.1,
+    "tempo_confidence": 0.145,
+    "key": "Ab minor",
+    "key_confidence": 0.72,
+    "duration_s": 46.7
+   },
+   "tags": [
+    "study",
+    "focus"
+   ],
+   "motif": "leaf",
+   "format": "cd",
+   "palette": [
+    "#0f1c16",
+    "#2e6b4a",
+    "#cfe3c8"
+   ]
+  },
+  {
+   "id": "t16",
+   "title": "deep work drip",
+   "artist": "matcha minds",
+   "artistId": "a04",
+   "album": "deep work drip",
+   "duration": 169.41,
+   "key": "F# dorian",
+   "recipe": {
+    "seed": 1557127719,
+    "bpm": 85,
+    "root": 54,
+    "mode": "dorian",
+    "prog": [
+     0,
+     6,
+     5,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "piano",
+    "lead": "bell",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.329,
+    "drums": 0.698,
+    "hatDensity": 0.176,
+    "melDensity": 0.261,
+    "swing": 0.385,
+    "cutoff": 3070,
+    "vinyl": 0.156,
+    "wobble": 5.52,
+    "rain": 0.0,
+    "bars": 60
+   },
+   "features": {
+    "energy": 0.282,
+    "valence": 0.537,
+    "tempo": 0.561,
+    "warmth": 0.503,
+    "density": 0.199,
+    "dust": 0.378
+   },
+   "intended": {
+    "energy": 0.329,
+    "valence": 0.511,
+    "tempo": 0.58,
+    "warmth": 0.439,
+    "density": 0.192,
+    "dust": 0.352
+   },
+   "measured": {
+    "loudness": 0.1012,
+    "centroid_hz": 1550.9,
+    "flatness": 0.4173,
+    "onset_rate": 0.931,
+    "tempo_bpm": 86.1,
+    "tempo_confidence": 0.172,
+    "key": "E major",
+    "key_confidence": 0.641,
+    "duration_s": 46.2
+   },
+   "tags": [
+    "study",
+    "focus"
+   ],
+   "motif": "leaf",
+   "format": "cd",
+   "palette": [
+    "#0f1c16",
+    "#2e6b4a",
+    "#cfe3c8"
+   ]
+  },
+  {
+   "id": "t17",
+   "title": "orange soda sky",
+   "artist": "golden hour club",
+   "artistId": "a05",
+   "album": "rooftop polaroids",
+   "duration": 165.52,
+   "key": "C# major",
+   "recipe": {
+    "seed": 3824411631,
+    "bpm": 87,
+    "root": 49,
+    "mode": "major",
+    "prog": [
+     1,
+     4,
+     0,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "guitar",
+    "lead": "bell",
+    "bass": true,
+    "groove": 0,
+    "energy": 0.587,
+    "drums": 0.814,
+    "hatDensity": 0.294,
+    "melDensity": 0.36,
+    "swing": 0.295,
+    "cutoff": 1851,
+    "vinyl": 0.133,
+    "wobble": 4.78,
+    "rain": 0.0,
+    "bars": 60
+   },
+   "features": {
+    "energy": 0.459,
+    "valence": 0.717,
+    "tempo": 0.595,
+    "warmth": 0.776,
+    "density": 0.359,
+    "dust": 0.324
+   },
+   "intended": {
+    "energy": 0.587,
+    "valence": 0.777,
+    "tempo": 0.629,
+    "warmth": 0.875,
+    "density": 0.429,
+    "dust": 0.278
+   },
+   "measured": {
+    "loudness": 0.1037,
+    "centroid_hz": 1679.1,
+    "flatness": 0.4106,
+    "onset_rate": 0.93,
+    "tempo_bpm": 86.1,
+    "tempo_confidence": 0.159,
+    "key": "Ab major",
+    "key_confidence": 0.79,
+    "duration_s": 45.1
+   },
+   "tags": [
+    "sunset",
+    "happy",
+    "summer"
+   ],
+   "motif": "sun",
+   "format": "cassette",
+   "palette": [
+    "#3a1610",
+    "#d9773b",
+    "#f6d28b"
+   ]
+  },
+  {
+   "id": "t18",
+   "title": "rooftop polaroid",
+   "artist": "golden hour club",
+   "artistId": "a05",
+   "album": "rooftop polaroids",
+   "duration": 182.86,
+   "key": "G major",
+   "recipe": {
+    "seed": 1855554268,
+    "bpm": 84,
+    "root": 55,
+    "mode": "major",
+    "prog": [
+     1,
+     4,
+     0,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "guitar",
+    "lead": "bell",
+    "bass": true,
+    "groove": 0,
+    "energy": 0.48,
+    "drums": 0.766,
+    "hatDensity": 0.326,
+    "melDensity": 0.386,
+    "swing": 0.332,
+    "cutoff": 2049,
+    "vinyl": 0.151,
+    "wobble": 5.38,
+    "rain": 0.0,
+    "bars": 64
+   },
+   "features": {
+    "energy": 0.39,
+    "valence": 0.799,
+    "tempo": 0.554,
+    "warmth": 0.753,
+    "density": 0.417,
+    "dust": 0.362
+   },
+   "intended": {
+    "energy": 0.48,
+    "valence": 0.896,
+    "tempo": 0.569,
+    "warmth": 0.804,
+    "density": 0.492,
+    "dust": 0.338
+   },
+   "measured": {
+    "loudness": 0.0996,
+    "centroid_hz": 1538.5,
+    "flatness": 0.406,
+    "onset_rate": 1.049,
+    "tempo_bpm": 86.1,
+    "tempo_confidence": 0.174,
+    "key": "D major",
+    "key_confidence": 0.736,
+    "duration_s": 46.7
+   },
+   "tags": [
+    "sunset",
+    "happy",
+    "summer"
+   ],
+   "motif": "sun",
+   "format": "cassette",
+   "palette": [
+    "#3a1610",
+    "#d9773b",
+    "#f6d28b"
+   ]
+  },
+  {
+   "id": "t19",
+   "title": "bike ride home",
+   "artist": "golden hour club",
+   "artistId": "a05",
+   "album": "rooftop polaroids",
+   "duration": 185.06,
+   "key": "C major",
+   "recipe": {
+    "seed": 1185272171,
+    "bpm": 83,
+    "root": 48,
+    "mode": "major",
+    "prog": [
+     3,
+     4,
+     2,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "guitar",
+    "lead": "bell",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.558,
+    "drums": 0.801,
+    "hatDensity": 0.332,
+    "melDensity": 0.392,
+    "swing": 0.305,
+    "cutoff": 1892,
+    "vinyl": 0.175,
+    "wobble": 6.18,
+    "rain": 0.0,
+    "bars": 64
+   },
+   "features": {
+    "energy": 0.443,
+    "valence": 0.634,
+    "tempo": 0.496,
+    "warmth": 0.79,
+    "density": 0.416,
+    "dust": 0.421
+   },
+   "intended": {
+    "energy": 0.558,
+    "valence": 0.792,
+    "tempo": 0.535,
+    "warmth": 0.86,
+    "density": 0.504,
+    "dust": 0.418
+   },
+   "measured": {
+    "loudness": 0.1054,
+    "centroid_hz": 1543.2,
+    "flatness": 0.4133,
+    "onset_rate": 0.973,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.071,
+    "key": "E minor",
+    "key_confidence": 0.669,
+    "duration_s": 47.3
+   },
+   "tags": [
+    "sunset",
+    "happy",
+    "summer"
+   ],
+   "motif": "sun",
+   "format": "cassette",
+   "palette": [
+    "#3a1610",
+    "#d9773b",
+    "#f6d28b"
+   ]
+  },
+  {
+   "id": "t20",
+   "title": "sunburnt cassettes",
+   "artist": "golden hour club",
+   "artistId": "a05",
+   "album": "rooftop polaroids",
+   "duration": 176.55,
+   "key": "F# major",
+   "recipe": {
+    "seed": 2833242755,
+    "bpm": 87,
+    "root": 54,
+    "mode": "major",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "guitar",
+    "lead": "bell",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.593,
+    "drums": 0.817,
+    "hatDensity": 0.33,
+    "melDensity": 0.39,
+    "swing": 0.292,
+    "cutoff": 2021,
+    "vinyl": 0.17,
+    "wobble": 6.01,
+    "rain": 0.0,
+    "bars": 64
+   },
+   "features": {
+    "energy": 0.473,
+    "valence": 0.726,
+    "tempo": 0.598,
+    "warmth": 0.778,
+    "density": 0.403,
+    "dust": 0.369
+   },
+   "intended": {
+    "energy": 0.593,
+    "valence": 0.788,
+    "tempo": 0.634,
+    "warmth": 0.814,
+    "density": 0.501,
+    "dust": 0.401
+   },
+   "measured": {
+    "loudness": 0.1175,
+    "centroid_hz": 1436.8,
+    "flatness": 0.3499,
+    "onset_rate": 0.886,
+    "tempo_bpm": 86.1,
+    "tempo_confidence": 0.092,
+    "key": "C# major",
+    "key_confidence": 0.781,
+    "duration_s": 45.1
+   },
+   "tags": [
+    "sunset",
+    "happy",
+    "summer"
+   ],
+   "motif": "sun",
+   "format": "cassette",
+   "palette": [
+    "#3a1610",
+    "#d9773b",
+    "#f6d28b"
+   ]
+  },
+  {
+   "id": "t21",
+   "title": "grandma's radio",
+   "artist": "velvet static",
+   "artistId": "a06",
+   "album": "attic letters",
+   "duration": 179.2,
+   "key": "C# dorian",
+   "recipe": {
+    "seed": 2330271653,
+    "bpm": 75,
+    "root": 49,
+    "mode": "dorian",
+    "prog": [
+     0,
+     3,
+     6,
+     5
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "rhodes",
+    "lead": "violin",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.413,
+    "drums": 0.736,
+    "hatDensity": 0.338,
+    "melDensity": 0.396,
+    "swing": 0.355,
+    "cutoff": 2468,
+    "vinyl": 0.342,
+    "wobble": 11.72,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.345,
+    "valence": 0.417,
+    "tempo": 0.309,
+    "warmth": 0.681,
+    "density": 0.4,
+    "dust": 0.771
+   },
+   "intended": {
+    "energy": 0.413,
+    "valence": 0.481,
+    "tempo": 0.303,
+    "warmth": 0.654,
+    "density": 0.515,
+    "dust": 0.972
+   },
+   "measured": {
+    "loudness": 0.1179,
+    "centroid_hz": 1370.9,
+    "flatness": 0.3726,
+    "onset_rate": 0.785,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.15,
+    "key": "C# minor",
+    "key_confidence": 0.787,
+    "duration_s": 52.2
+   },
+   "tags": [
+    "nostalgic",
+    "vintage"
+   ],
+   "motif": "cassette",
+   "format": "vinyl",
+   "palette": [
+    "#231a1f",
+    "#806c79",
+    "#f0d9e4"
+   ]
+  },
+  {
+   "id": "t22",
+   "title": "vhs summers",
+   "artist": "velvet static",
+   "artistId": "a06",
+   "album": "attic letters",
+   "duration": 160.0,
+   "key": "C# dorian",
+   "recipe": {
+    "seed": 1793408285,
+    "bpm": 78,
+    "root": 49,
+    "mode": "dorian",
+    "prog": [
+     3,
+     4,
+     0,
+     0
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "piano",
+    "lead": "violin",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.343,
+    "drums": 0.704,
+    "hatDensity": 0.311,
+    "melDensity": 0.374,
+    "swing": 0.38,
+    "cutoff": 2589,
+    "vinyl": 0.317,
+    "wobble": 10.9,
+    "rain": 0.0,
+    "bars": 52
+   },
+   "features": {
+    "energy": 0.288,
+    "valence": 0.545,
+    "tempo": 0.361,
+    "warmth": 0.604,
+    "density": 0.367,
+    "dust": 0.783
+   },
+   "intended": {
+    "energy": 0.343,
+    "valence": 0.538,
+    "tempo": 0.38,
+    "warmth": 0.611,
+    "density": 0.462,
+    "dust": 0.89
+   },
+   "measured": {
+    "loudness": 0.1049,
+    "centroid_hz": 1639.4,
+    "flatness": 0.4774,
+    "onset_rate": 0.816,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.134,
+    "key": "E major",
+    "key_confidence": 0.794,
+    "duration_s": 50.2
+   },
+   "tags": [
+    "nostalgic",
+    "vintage"
+   ],
+   "motif": "cassette",
+   "format": "vinyl",
+   "palette": [
+    "#231a1f",
+    "#806c79",
+    "#f0d9e4"
+   ]
+  },
+  {
+   "id": "t23",
+   "title": "attic letters",
+   "artist": "velvet static",
+   "artistId": "a06",
+   "album": "attic letters",
+   "duration": 181.62,
+   "key": "C dorian",
+   "recipe": {
+    "seed": 1443089922,
+    "bpm": 74,
+    "root": 48,
+    "mode": "dorian",
+    "prog": [
+     0,
+     2,
+     5,
+     3
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "rhodes",
+    "lead": "violin",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.367,
+    "drums": 0.715,
+    "hatDensity": 0.339,
+    "melDensity": 0.398,
+    "swing": 0.372,
+    "cutoff": 2370,
+    "vinyl": 0.309,
+    "wobble": 10.63,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.302,
+    "valence": 0.414,
+    "tempo": 0.294,
+    "warmth": 0.683,
+    "density": 0.405,
+    "dust": 0.733
+   },
+   "intended": {
+    "energy": 0.367,
+    "valence": 0.477,
+    "tempo": 0.282,
+    "warmth": 0.689,
+    "density": 0.518,
+    "dust": 0.863
+   },
+   "measured": {
+    "loudness": 0.1032,
+    "centroid_hz": 1494.3,
+    "flatness": 0.4285,
+    "onset_rate": 0.813,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.126,
+    "key": "C minor",
+    "key_confidence": 0.677,
+    "duration_s": 52.9
+   },
+   "tags": [
+    "nostalgic",
+    "vintage"
+   ],
+   "motif": "cassette",
+   "format": "vinyl",
+   "palette": [
+    "#231a1f",
+    "#806c79",
+    "#f0d9e4"
+   ]
+  },
+  {
+   "id": "t24",
+   "title": "warped vinyl waltz",
+   "artist": "velvet static",
+   "artistId": "a06",
+   "album": "attic letters",
+   "duration": 157.97,
+   "key": "E minor",
+   "recipe": {
+    "seed": 1719131885,
+    "bpm": 79,
+    "root": 52,
+    "mode": "minor",
+    "prog": [
+     3,
+     4,
+     0,
+     0
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "piano",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.287,
+    "drums": 0.679,
+    "hatDensity": 0.309,
+    "melDensity": 0.372,
+    "swing": 0.4,
+    "cutoff": 2642,
+    "vinyl": 0.324,
+    "wobble": 11.13,
+    "rain": 0.0,
+    "bars": 52
+   },
+   "features": {
+    "energy": 0.258,
+    "valence": 0.365,
+    "tempo": 0.419,
+    "warmth": 0.644,
+    "density": 0.376,
+    "dust": 0.733
+   },
+   "intended": {
+    "energy": 0.287,
+    "valence": 0.398,
+    "tempo": 0.421,
+    "warmth": 0.592,
+    "density": 0.457,
+    "dust": 0.913
+   },
+   "measured": {
+    "loudness": 0.1082,
+    "centroid_hz": 1339.9,
+    "flatness": 0.3762,
+    "onset_rate": 0.907,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.069,
+    "key": "E minor",
+    "key_confidence": 0.788,
+    "duration_s": 49.6
+   },
+   "tags": [
+    "nostalgic",
+    "vintage"
+   ],
+   "motif": "cassette",
+   "format": "vinyl",
+   "palette": [
+    "#231a1f",
+    "#806c79",
+    "#f0d9e4"
+   ]
+  },
+  {
+   "id": "t25",
+   "title": "pillow fort",
+   "artist": "cloud nine collective",
+   "artistId": "a07",
+   "album": "floating on 4am",
+   "duration": 144.66,
+   "key": "D major",
+   "recipe": {
+    "seed": 922616271,
+    "bpm": 73,
+    "root": 50,
+    "mode": "major",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "pad",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.232,
+    "drums": 0.654,
+    "hatDensity": 0.139,
+    "melDensity": 0.23,
+    "swing": 0.419,
+    "cutoff": 3297,
+    "vinyl": 0.133,
+    "wobble": 4.77,
+    "rain": 0.0,
+    "bars": 44
+   },
+   "features": {
+    "energy": 0.196,
+    "valence": 0.621,
+    "tempo": 0.237,
+    "warmth": 0.53,
+    "density": 0.096,
+    "dust": 0.226
+   },
+   "intended": {
+    "energy": 0.232,
+    "valence": 0.659,
+    "tempo": 0.238,
+    "warmth": 0.358,
+    "density": 0.118,
+    "dust": 0.277
+   },
+   "measured": {
+    "loudness": 0.1052,
+    "centroid_hz": 1088.8,
+    "flatness": 0.2584,
+    "onset_rate": 0.522,
+    "tempo_bpm": 71.8,
+    "tempo_confidence": 0.119,
+    "key": "A major",
+    "key_confidence": 0.833,
+    "duration_s": 53.6
+   },
+   "tags": [
+    "dreamy",
+    "sleep"
+   ],
+   "motif": "moon",
+   "format": "cd",
+   "palette": [
+    "#141a2b",
+    "#5d6f9a",
+    "#dfe7f7"
+   ]
+  },
+  {
+   "id": "t26",
+   "title": "floating on 4am",
+   "artist": "cloud nine collective",
+   "artistId": "a07",
+   "album": "floating on 4am",
+   "duration": 160.0,
+   "key": "Eb major",
+   "recipe": {
+    "seed": 3293509972,
+    "bpm": 72,
+    "root": 51,
+    "mode": "major",
+    "prog": [
+     1,
+     4,
+     0,
+     5
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "pad",
+    "lead": "violin",
+    "bass": false,
+    "groove": 3,
+    "energy": 0.193,
+    "drums": 0.637,
+    "hatDensity": 0.115,
+    "melDensity": 0.21,
+    "swing": 0.433,
+    "cutoff": 3245,
+    "vinyl": 0.11,
+    "wobble": 4.0,
+    "rain": 0.0,
+    "bars": 48
+   },
+   "features": {
+    "energy": 0.163,
+    "valence": 0.5,
+    "tempo": 0.228,
+    "warmth": 0.506,
+    "density": 0.072,
+    "dust": 0.177
+   },
+   "intended": {
+    "energy": 0.193,
+    "valence": 0.612,
+    "tempo": 0.224,
+    "warmth": 0.377,
+    "density": 0.07,
+    "dust": 0.2
+   },
+   "measured": {
+    "loudness": 0.0943,
+    "centroid_hz": 1293.1,
+    "flatness": 0.2647,
+    "onset_rate": 0.589,
+    "tempo_bpm": 71.8,
+    "tempo_confidence": 0.206,
+    "key": "G minor",
+    "key_confidence": 0.799,
+    "duration_s": 54.3
+   },
+   "tags": [
+    "dreamy",
+    "sleep"
+   ],
+   "motif": "moon",
+   "format": "cd",
+   "palette": [
+    "#141a2b",
+    "#5d6f9a",
+    "#dfe7f7"
+   ]
+  },
+  {
+   "id": "t27",
+   "title": "moonlit laundry",
+   "artist": "cloud nine collective",
+   "artistId": "a07",
+   "album": "floating on 4am",
+   "duration": 178.29,
+   "key": "F# major",
+   "recipe": {
+    "seed": 3777650030,
+    "bpm": 70,
+    "root": 54,
+    "mode": "major",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "pad",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.218,
+    "drums": 0.648,
+    "hatDensity": 0.173,
+    "melDensity": 0.259,
+    "swing": 0.424,
+    "cutoff": 2970,
+    "vinyl": 0.106,
+    "wobble": 3.86,
+    "rain": 0.0,
+    "bars": 52
+   },
+   "features": {
+    "energy": 0.184,
+    "valence": 0.612,
+    "tempo": 0.198,
+    "warmth": 0.596,
+    "density": 0.14,
+    "dust": 0.147
+   },
+   "intended": {
+    "energy": 0.218,
+    "valence": 0.645,
+    "tempo": 0.18,
+    "warmth": 0.475,
+    "density": 0.187,
+    "dust": 0.186
+   },
+   "measured": {
+    "loudness": 0.1042,
+    "centroid_hz": 1162.5,
+    "flatness": 0.2315,
+    "onset_rate": 0.501,
+    "tempo_bpm": 71.8,
+    "tempo_confidence": 0.089,
+    "key": "C# major",
+    "key_confidence": 0.894,
+    "duration_s": 55.9
+   },
+   "tags": [
+    "dreamy",
+    "sleep"
+   ],
+   "motif": "moon",
+   "format": "cd",
+   "palette": [
+    "#141a2b",
+    "#5d6f9a",
+    "#dfe7f7"
+   ]
+  },
+  {
+   "id": "t28",
+   "title": "soft focus",
+   "artist": "cloud nine collective",
+   "artistId": "a07",
+   "album": "floating on 4am",
+   "duration": 144.66,
+   "key": "E major",
+   "recipe": {
+    "seed": 924375195,
+    "bpm": 73,
+    "root": 52,
+    "mode": "major",
+    "prog": [
+     3,
+     4,
+     2,
+     5
+    ],
+    "chordBars": 2,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "pad",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.246,
+    "drums": 0.661,
+    "hatDensity": 0.145,
+    "melDensity": 0.235,
+    "swing": 0.414,
+    "cutoff": 3055,
+    "vinyl": 0.127,
+    "wobble": 4.56,
+    "rain": 0.0,
+    "bars": 44
+   },
+   "features": {
+    "energy": 0.21,
+    "valence": 0.667,
+    "tempo": 0.254,
+    "warmth": 0.57,
+    "density": 0.114,
+    "dust": 0.207
+   },
+   "intended": {
+    "energy": 0.246,
+    "valence": 0.726,
+    "tempo": 0.262,
+    "warmth": 0.444,
+    "density": 0.13,
+    "dust": 0.256
+   },
+   "measured": {
+    "loudness": 0.1061,
+    "centroid_hz": 1194.5,
+    "flatness": 0.2505,
+    "onset_rate": 0.597,
+    "tempo_bpm": 71.8,
+    "tempo_confidence": 0.131,
+    "key": "E major",
+    "key_confidence": 0.773,
+    "duration_s": 53.6
+   },
+   "tags": [
+    "dreamy",
+    "sleep"
+   ],
+   "motif": "moon",
+   "format": "cd",
+   "palette": [
+    "#141a2b",
+    "#5d6f9a",
+    "#dfe7f7"
+   ]
+  },
+  {
+   "id": "t29",
+   "title": "main character stride",
+   "artist": "lime soda club",
+   "artistId": "a08",
+   "album": "main character",
+   "duration": 181.89,
+   "key": "F# major",
+   "recipe": {
+    "seed": 2935601583,
+    "bpm": 95,
+    "root": 54,
+    "mode": "major",
+    "prog": [
+     3,
+     4,
+     2,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "piano",
+    "lead": "bell",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.774,
+    "drums": 0.898,
+    "hatDensity": 0.494,
+    "melDensity": 0.528,
+    "swing": 0.229,
+    "cutoff": 3058,
+    "vinyl": 0.116,
+    "wobble": 4.2,
+    "rain": 0.0,
+    "bars": 72
+   },
+   "features": {
+    "energy": 0.618,
+    "valence": 0.702,
+    "tempo": 0.8,
+    "warmth": 0.531,
+    "density": 0.651,
+    "dust": 0.207
+   },
+   "intended": {
+    "energy": 0.774,
+    "valence": 0.741,
+    "tempo": 0.872,
+    "warmth": 0.443,
+    "density": 0.828,
+    "dust": 0.22
+   },
+   "measured": {
+    "loudness": 0.1295,
+    "centroid_hz": 1406.0,
+    "flatness": 0.2902,
+    "onset_rate": 1.086,
+    "tempo_bpm": 92.3,
+    "tempo_confidence": 0.102,
+    "key": "F# major",
+    "key_confidence": 0.758,
+    "duration_s": 41.4
+   },
+   "tags": [
+    "hype",
+    "workout",
+    "summer"
+   ],
+   "motif": "spark",
+   "format": "cd",
+   "palette": [
+    "#10230f",
+    "#7ac943",
+    "#effad3"
+   ]
+  },
+  {
+   "id": "t30",
+   "title": "it's giving",
+   "artist": "lime soda club",
+   "artistId": "a08",
+   "album": "main character",
+   "duration": 180.0,
+   "key": "E major",
+   "recipe": {
+    "seed": 412910839,
+    "bpm": 96,
+    "root": 52,
+    "mode": "major",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "piano",
+    "lead": "bell",
+    "bass": true,
+    "groove": 0,
+    "energy": 0.735,
+    "drums": 0.881,
+    "hatDensity": 0.472,
+    "melDensity": 0.509,
+    "swing": 0.243,
+    "cutoff": 2870,
+    "vinyl": 0.112,
+    "wobble": 4.07,
+    "rain": 0.0,
+    "bars": 72
+   },
+   "features": {
+    "energy": 0.574,
+    "valence": 0.658,
+    "tempo": 0.626,
+    "warmth": 0.568,
+    "density": 0.616,
+    "dust": 0.208
+   },
+   "intended": {
+    "energy": 0.735,
+    "valence": 0.718,
+    "tempo": 0.878,
+    "warmth": 0.51,
+    "density": 0.783,
+    "dust": 0.207
+   },
+   "measured": {
+    "loudness": 0.1122,
+    "centroid_hz": 1456.4,
+    "flatness": 0.3053,
+    "onset_rate": 1.049,
+    "tempo_bpm": 64.6,
+    "tempo_confidence": 0.084,
+    "key": "E major",
+    "key_confidence": 0.828,
+    "duration_s": 41.0
+   },
+   "tags": [
+    "hype",
+    "workout",
+    "summer"
+   ],
+   "motif": "spark",
+   "format": "cd",
+   "palette": [
+    "#10230f",
+    "#7ac943",
+    "#effad3"
+   ]
+  },
+  {
+   "id": "t31",
+   "title": "summer delulu",
+   "artist": "lime soda club",
+   "artistId": "a08",
+   "album": "main character",
+   "duration": 180.0,
+   "key": "F major",
+   "recipe": {
+    "seed": 1147935468,
+    "bpm": 96,
+    "root": 53,
+    "mode": "major",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "piano",
+    "lead": "bell",
+    "bass": true,
+    "groove": 0,
+    "energy": 0.747,
+    "drums": 0.886,
+    "hatDensity": 0.423,
+    "melDensity": 0.468,
+    "swing": 0.239,
+    "cutoff": 2973,
+    "vinyl": 0.09,
+    "wobble": 3.34,
+    "rain": 0.0,
+    "bars": 72
+   },
+   "features": {
+    "energy": 0.592,
+    "valence": 0.726,
+    "tempo": 0.852,
+    "warmth": 0.543,
+    "density": 0.556,
+    "dust": 0.145
+   },
+   "intended": {
+    "energy": 0.747,
+    "valence": 0.766,
+    "tempo": 0.882,
+    "warmth": 0.474,
+    "density": 0.686,
+    "dust": 0.134
+   },
+   "measured": {
+    "loudness": 0.1194,
+    "centroid_hz": 1457.3,
+    "flatness": 0.2845,
+    "onset_rate": 1.098,
+    "tempo_bpm": 99.4,
+    "tempo_confidence": 0.069,
+    "key": "C major",
+    "key_confidence": 0.811,
+    "duration_s": 41.0
+   },
+   "tags": [
+    "hype",
+    "workout",
+    "summer"
+   ],
+   "motif": "spark",
+   "format": "cd",
+   "palette": [
+    "#10230f",
+    "#7ac943",
+    "#effad3"
+   ]
+  },
+  {
+   "id": "t32",
+   "title": "lime green energy",
+   "artist": "lime soda club",
+   "artistId": "a08",
+   "album": "main character",
+   "duration": 142.98,
+   "key": "F# major",
+   "recipe": {
+    "seed": 1542141270,
+    "bpm": 94,
+    "root": 54,
+    "mode": "major",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "piano",
+    "lead": "flute",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.727,
+    "drums": 0.877,
+    "hatDensity": 0.464,
+    "melDensity": 0.503,
+    "swing": 0.246,
+    "cutoff": 2731,
+    "vinyl": 0.1,
+    "wobble": 3.66,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.589,
+    "valence": 0.702,
+    "tempo": 0.782,
+    "warmth": 0.607,
+    "density": 0.621,
+    "dust": 0.173
+   },
+   "intended": {
+    "energy": 0.727,
+    "valence": 0.74,
+    "tempo": 0.845,
+    "warmth": 0.56,
+    "density": 0.768,
+    "dust": 0.166
+   },
+   "measured": {
+    "loudness": 0.1269,
+    "centroid_hz": 1430.0,
+    "flatness": 0.2943,
+    "onset_rate": 1.171,
+    "tempo_bpm": 92.3,
+    "tempo_confidence": 0.113,
+    "key": "F# major",
+    "key_confidence": 0.808,
+    "duration_s": 41.9
+   },
+   "tags": [
+    "hype",
+    "workout",
+    "summer"
+   ],
+   "motif": "spark",
+   "format": "cd",
+   "palette": [
+    "#10230f",
+    "#7ac943",
+    "#effad3"
+   ]
+  },
+  {
+   "id": "t33",
+   "title": "unsent texts",
+   "artist": "paper hearts",
+   "artistId": "a09",
+   "album": "unsent",
+   "duration": 149.61,
+   "key": "C minor",
+   "recipe": {
+    "seed": 911800042,
+    "bpm": 77,
+    "root": 48,
+    "mode": "minor",
+    "prog": [
+     3,
+     4,
+     0,
+     0
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "guitar",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.231,
+    "drums": 0.654,
+    "hatDensity": 0.274,
+    "melDensity": 0.343,
+    "swing": 0.419,
+    "cutoff": 2774,
+    "vinyl": 0.198,
+    "wobble": 6.92,
+    "rain": 0.0,
+    "bars": 48
+   },
+   "features": {
+    "energy": 0.206,
+    "valence": 0.156,
+    "tempo": 0.346,
+    "warmth": 0.635,
+    "density": 0.306,
+    "dust": 0.407
+   },
+   "intended": {
+    "energy": 0.231,
+    "valence": 0.098,
+    "tempo": 0.358,
+    "warmth": 0.545,
+    "density": 0.388,
+    "dust": 0.492
+   },
+   "measured": {
+    "loudness": 0.1048,
+    "centroid_hz": 1212.2,
+    "flatness": 0.3131,
+    "onset_rate": 0.727,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.114,
+    "key": "G minor",
+    "key_confidence": 0.77,
+    "duration_s": 50.9
+   },
+   "tags": [
+    "heartbreak",
+    "sad",
+    "night"
+   ],
+   "motif": "heart",
+   "format": "cassette",
+   "palette": [
+    "#2a0a10",
+    "#7a0a1a",
+    "#c1a0ac"
+   ]
+  },
+  {
+   "id": "t34",
+   "title": "read at 2:14",
+   "artist": "paper hearts",
+   "artistId": "a09",
+   "album": "unsent",
+   "duration": 144.66,
+   "key": "D minor",
+   "recipe": {
+    "seed": 553258297,
+    "bpm": 73,
+    "root": 50,
+    "mode": "minor",
+    "prog": [
+     0,
+     2,
+     5,
+     3
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "guitar",
+    "lead": "violin",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.304,
+    "drums": 0.687,
+    "hatDensity": 0.266,
+    "melDensity": 0.337,
+    "swing": 0.393,
+    "cutoff": 2675,
+    "vinyl": 0.229,
+    "wobble": 7.95,
+    "rain": 0.0,
+    "bars": 44
+   },
+   "features": {
+    "energy": 0.27,
+    "valence": 0.183,
+    "tempo": 0.253,
+    "warmth": 0.624,
+    "density": 0.317,
+    "dust": 0.516
+   },
+   "intended": {
+    "energy": 0.304,
+    "valence": 0.142,
+    "tempo": 0.26,
+    "warmth": 0.58,
+    "density": 0.373,
+    "dust": 0.595
+   },
+   "measured": {
+    "loudness": 0.1088,
+    "centroid_hz": 1412.0,
+    "flatness": 0.374,
+    "onset_rate": 0.895,
+    "tempo_bpm": 71.8,
+    "tempo_confidence": 0.168,
+    "key": "A minor",
+    "key_confidence": 0.814,
+    "duration_s": 53.6
+   },
+   "tags": [
+    "heartbreak",
+    "sad",
+    "night"
+   ],
+   "motif": "heart",
+   "format": "cassette",
+   "palette": [
+    "#2a0a10",
+    "#7a0a1a",
+    "#c1a0ac"
+   ]
+  },
+  {
+   "id": "t35",
+   "title": "your hoodie still",
+   "artist": "paper hearts",
+   "artistId": "a09",
+   "album": "unsent",
+   "duration": 140.8,
+   "key": "C# minor",
+   "recipe": {
+    "seed": 3664804714,
+    "bpm": 75,
+    "root": 49,
+    "mode": "minor",
+    "prog": [
+     3,
+     4,
+     0,
+     0
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "guitar",
+    "lead": "violin",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.241,
+    "drums": 0.659,
+    "hatDensity": 0.21,
+    "melDensity": 0.289,
+    "swing": 0.416,
+    "cutoff": 2854,
+    "vinyl": 0.209,
+    "wobble": 7.3,
+    "rain": 0.0,
+    "bars": 44
+   },
+   "features": {
+    "energy": 0.198,
+    "valence": 0.205,
+    "tempo": 0.316,
+    "warmth": 0.581,
+    "density": 0.204,
+    "dust": 0.495
+   },
+   "intended": {
+    "energy": 0.241,
+    "valence": 0.172,
+    "tempo": 0.314,
+    "warmth": 0.516,
+    "density": 0.26,
+    "dust": 0.53
+   },
+   "measured": {
+    "loudness": 0.095,
+    "centroid_hz": 1406.3,
+    "flatness": 0.4104,
+    "onset_rate": 0.613,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.117,
+    "key": "C# minor",
+    "key_confidence": 0.842,
+    "duration_s": 52.2
+   },
+   "tags": [
+    "heartbreak",
+    "sad",
+    "night"
+   ],
+   "motif": "heart",
+   "format": "cassette",
+   "palette": [
+    "#2a0a10",
+    "#7a0a1a",
+    "#c1a0ac"
+   ]
+  },
+  {
+   "id": "t36",
+   "title": "cold coffee",
+   "artist": "paper hearts",
+   "artistId": "a09",
+   "album": "unsent",
+   "duration": 149.61,
+   "key": "F minor",
+   "recipe": {
+    "seed": 1424320323,
+    "bpm": 77,
+    "root": 53,
+    "mode": "minor",
+    "prog": [
+     0,
+     3,
+     6,
+     5
+    ],
+    "chordBars": 2,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "guitar",
+    "lead": "violin",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.378,
+    "drums": 0.72,
+    "hatDensity": 0.284,
+    "melDensity": 0.351,
+    "swing": 0.368,
+    "cutoff": 2755,
+    "vinyl": 0.235,
+    "wobble": 8.16,
+    "rain": 0.0,
+    "bars": 48
+   },
+   "features": {
+    "energy": 0.317,
+    "valence": 0.161,
+    "tempo": 0.339,
+    "warmth": 0.597,
+    "density": 0.329,
+    "dust": 0.528
+   },
+   "intended": {
+    "energy": 0.378,
+    "valence": 0.104,
+    "tempo": 0.348,
+    "warmth": 0.552,
+    "density": 0.408,
+    "dust": 0.616
+   },
+   "measured": {
+    "loudness": 0.1117,
+    "centroid_hz": 1451.8,
+    "flatness": 0.3706,
+    "onset_rate": 0.806,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.126,
+    "key": "F minor",
+    "key_confidence": 0.888,
+    "duration_s": 50.9
+   },
+   "tags": [
+    "heartbreak",
+    "sad",
+    "night"
+   ],
+   "motif": "heart",
+   "format": "cassette",
+   "palette": [
+    "#2a0a10",
+    "#7a0a1a",
+    "#c1a0ac"
+   ]
+  },
+  {
+   "id": "t37",
+   "title": "pixel rain",
+   "artist": "neon arcade",
+   "artistId": "a10",
+   "album": "high score heart",
+   "duration": 163.4,
+   "key": "C major",
+   "recipe": {
+    "seed": 2042615754,
+    "bpm": 94,
+    "root": 48,
+    "mode": "major",
+    "prog": [
+     1,
+     4,
+     0,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "pad",
+    "lead": "bell",
+    "bass": true,
+    "groove": 4,
+    "energy": 0.673,
+    "drums": 0.853,
+    "hatDensity": 0.494,
+    "melDensity": 0.528,
+    "swing": 0.265,
+    "cutoff": 3631,
+    "vinyl": 0.092,
+    "wobble": 3.4,
+    "rain": 0.0,
+    "bars": 64
+   },
+   "features": {
+    "energy": 0.546,
+    "valence": 0.532,
+    "tempo": 0.774,
+    "warmth": 0.415,
+    "density": 0.64,
+    "dust": 0.122
+   },
+   "intended": {
+    "energy": 0.673,
+    "valence": 0.623,
+    "tempo": 0.834,
+    "warmth": 0.239,
+    "density": 0.828,
+    "dust": 0.14
+   },
+   "measured": {
+    "loudness": 0.1315,
+    "centroid_hz": 1280.9,
+    "flatness": 0.2412,
+    "onset_rate": 1.004,
+    "tempo_bpm": 92.3,
+    "tempo_confidence": 0.114,
+    "key": "A minor",
+    "key_confidence": 0.717,
+    "duration_s": 41.9
+   },
+   "tags": [
+    "neon",
+    "gaming",
+    "night"
+   ],
+   "motif": "grid",
+   "format": "cd",
+   "palette": [
+    "#0d0f24",
+    "#5b3fd0",
+    "#7cf3d6"
+   ]
+  },
+  {
+   "id": "t38",
+   "title": "high score heart",
+   "artist": "neon arcade",
+   "artistId": "a10",
+   "album": "high score heart",
+   "duration": 163.4,
+   "key": "Eb major",
+   "recipe": {
+    "seed": 3299021218,
+    "bpm": 94,
+    "root": 51,
+    "mode": "major",
+    "prog": [
+     3,
+     4,
+     2,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "pad",
+    "lead": "bell",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.65,
+    "drums": 0.842,
+    "hatDensity": 0.468,
+    "melDensity": 0.506,
+    "swing": 0.273,
+    "cutoff": 3771,
+    "vinyl": 0.091,
+    "wobble": 3.35,
+    "rain": 0.0,
+    "bars": 64
+   },
+   "features": {
+    "energy": 0.534,
+    "valence": 0.599,
+    "tempo": 0.776,
+    "warmth": 0.377,
+    "density": 0.62,
+    "dust": 0.124
+   },
+   "intended": {
+    "energy": 0.65,
+    "valence": 0.588,
+    "tempo": 0.838,
+    "warmth": 0.189,
+    "density": 0.776,
+    "dust": 0.135
+   },
+   "measured": {
+    "loudness": 0.127,
+    "centroid_hz": 1299.7,
+    "flatness": 0.2507,
+    "onset_rate": 1.123,
+    "tempo_bpm": 92.3,
+    "tempo_confidence": 0.159,
+    "key": "Eb major",
+    "key_confidence": 0.723,
+    "duration_s": 41.9
+   },
+   "tags": [
+    "neon",
+    "gaming",
+    "night"
+   ],
+   "motif": "grid",
+   "format": "cd",
+   "palette": [
+    "#0d0f24",
+    "#5b3fd0",
+    "#7cf3d6"
+   ]
+  },
+  {
+   "id": "t39",
+   "title": "synth & sugar",
+   "artist": "neon arcade",
+   "artistId": "a10",
+   "album": "high score heart",
+   "duration": 165.16,
+   "key": "F dorian",
+   "recipe": {
+    "seed": 568984582,
+    "bpm": 93,
+    "root": 53,
+    "mode": "dorian",
+    "prog": [
+     0,
+     3,
+     6,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "pad",
+    "lead": "bell",
+    "bass": true,
+    "groove": 4,
+    "energy": 0.767,
+    "drums": 0.895,
+    "hatDensity": 0.472,
+    "melDensity": 0.509,
+    "swing": 0.231,
+    "cutoff": 3898,
+    "vinyl": 0.101,
+    "wobble": 3.7,
+    "rain": 0.0,
+    "bars": 64
+   },
+   "features": {
+    "energy": 0.618,
+    "valence": 0.496,
+    "tempo": 0.753,
+    "warmth": 0.341,
+    "density": 0.63,
+    "dust": 0.154
+   },
+   "intended": {
+    "energy": 0.767,
+    "valence": 0.569,
+    "tempo": 0.804,
+    "warmth": 0.143,
+    "density": 0.784,
+    "dust": 0.17
+   },
+   "measured": {
+    "loudness": 0.1293,
+    "centroid_hz": 1331.8,
+    "flatness": 0.2592,
+    "onset_rate": 1.159,
+    "tempo_bpm": 92.3,
+    "tempo_confidence": 0.176,
+    "key": "F minor",
+    "key_confidence": 0.595,
+    "duration_s": 42.3
+   },
+   "tags": [
+    "neon",
+    "gaming",
+    "night"
+   ],
+   "motif": "grid",
+   "format": "cd",
+   "palette": [
+    "#0d0f24",
+    "#5b3fd0",
+    "#7cf3d6"
+   ]
+  },
+  {
+   "id": "t40",
+   "title": "level 99 chill",
+   "artist": "neon arcade",
+   "artistId": "a10",
+   "album": "high score heart",
+   "duration": 170.67,
+   "key": "C# dorian",
+   "recipe": {
+    "seed": 3691493962,
+    "bpm": 90,
+    "root": 49,
+    "mode": "dorian",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "pad",
+    "lead": "bell",
+    "bass": true,
+    "groove": 0,
+    "energy": 0.752,
+    "drums": 0.888,
+    "hatDensity": 0.47,
+    "melDensity": 0.507,
+    "swing": 0.237,
+    "cutoff": 3591,
+    "vinyl": 0.113,
+    "wobble": 4.1,
+    "rain": 0.0,
+    "bars": 64
+   },
+   "features": {
+    "energy": 0.586,
+    "valence": 0.471,
+    "tempo": 0.692,
+    "warmth": 0.393,
+    "density": 0.611,
+    "dust": 0.201
+   },
+   "intended": {
+    "energy": 0.752,
+    "valence": 0.536,
+    "tempo": 0.714,
+    "warmth": 0.253,
+    "density": 0.779,
+    "dust": 0.21
+   },
+   "measured": {
+    "loudness": 0.114,
+    "centroid_hz": 1454.8,
+    "flatness": 0.2908,
+    "onset_rate": 1.031,
+    "tempo_bpm": 92.3,
+    "tempo_confidence": 0.085,
+    "key": "C# minor",
+    "key_confidence": 0.708,
+    "duration_s": 43.7
+   },
+   "tags": [
+    "neon",
+    "gaming",
+    "night"
+   ],
+   "motif": "grid",
+   "format": "cd",
+   "palette": [
+    "#0d0f24",
+    "#5b3fd0",
+    "#7cf3d6"
+   ]
+  },
+  {
+   "id": "t41",
+   "title": "dew point",
+   "artist": "forest floor",
+   "artistId": "a11",
+   "album": "dew point",
+   "duration": 162.08,
+   "key": "C major",
+   "recipe": {
+    "seed": 1939074335,
+    "bpm": 77,
+    "root": 48,
+    "mode": "major",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "guitar",
+    "lead": "flute",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.263,
+    "drums": 0.669,
+    "hatDensity": 0.226,
+    "melDensity": 0.303,
+    "swing": 0.408,
+    "cutoff": 2756,
+    "vinyl": 0.138,
+    "wobble": 4.94,
+    "rain": 0.0,
+    "bars": 52
+   },
+   "features": {
+    "energy": 0.221,
+    "valence": 0.705,
+    "tempo": 0.342,
+    "warmth": 0.626,
+    "density": 0.228,
+    "dust": 0.299
+   },
+   "intended": {
+    "energy": 0.263,
+    "valence": 0.775,
+    "tempo": 0.353,
+    "warmth": 0.551,
+    "density": 0.293,
+    "dust": 0.294
+   },
+   "measured": {
+    "loudness": 0.1028,
+    "centroid_hz": 1286.5,
+    "flatness": 0.3544,
+    "onset_rate": 0.629,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.139,
+    "key": "C major",
+    "key_confidence": 0.835,
+    "duration_s": 50.9
+   },
+   "tags": [
+    "morning",
+    "nature",
+    "calm"
+   ],
+   "motif": "tree",
+   "format": "vinyl",
+   "palette": [
+    "#132015",
+    "#5c8a4f",
+    "#e7efcf"
+   ]
+  },
+  {
+   "id": "t42",
+   "title": "mossy steps",
+   "artist": "forest floor",
+   "artistId": "a11",
+   "album": "dew point",
+   "duration": 179.2,
+   "key": "E major",
+   "recipe": {
+    "seed": 519823631,
+    "bpm": 75,
+    "root": 52,
+    "mode": "major",
+    "prog": [
+     0,
+     2,
+     3,
+     4
+    ],
+    "chordBars": 2,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "guitar",
+    "lead": "flute",
+    "bass": false,
+    "groove": 3,
+    "energy": 0.168,
+    "drums": 0.626,
+    "hatDensity": 0.228,
+    "melDensity": 0.304,
+    "swing": 0.441,
+    "cutoff": 2535,
+    "vinyl": 0.163,
+    "wobble": 5.76,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.134,
+    "valence": 0.548,
+    "tempo": 0.306,
+    "warmth": 0.632,
+    "density": 0.226,
+    "dust": 0.431
+   },
+   "intended": {
+    "energy": 0.168,
+    "valence": 0.679,
+    "tempo": 0.3,
+    "warmth": 0.63,
+    "density": 0.296,
+    "dust": 0.376
+   },
+   "measured": {
+    "loudness": 0.0799,
+    "centroid_hz": 1555.5,
+    "flatness": 0.4732,
+    "onset_rate": 0.594,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.122,
+    "key": "Ab minor",
+    "key_confidence": 0.752,
+    "duration_s": 52.2
+   },
+   "tags": [
+    "morning",
+    "nature",
+    "calm"
+   ],
+   "motif": "tree",
+   "format": "vinyl",
+   "palette": [
+    "#132015",
+    "#5c8a4f",
+    "#e7efcf"
+   ]
+  },
+  {
+   "id": "t43",
+   "title": "birdsong buffer",
+   "artist": "forest floor",
+   "artistId": "a11",
+   "album": "dew point",
+   "duration": 184.62,
+   "key": "C major",
+   "recipe": {
+    "seed": 786279433,
+    "bpm": 78,
+    "root": 48,
+    "mode": "major",
+    "prog": [
+     3,
+     4,
+     2,
+     5
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "sustain",
+    "keys": "guitar",
+    "lead": "flute",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.259,
+    "drums": 0.666,
+    "hatDensity": 0.202,
+    "melDensity": 0.283,
+    "swing": 0.409,
+    "cutoff": 2543,
+    "vinyl": 0.145,
+    "wobble": 5.16,
+    "rain": 0.0,
+    "bars": 60
+   },
+   "features": {
+    "energy": 0.216,
+    "valence": 0.714,
+    "tempo": 0.366,
+    "warmth": 0.673,
+    "density": 0.196,
+    "dust": 0.329
+   },
+   "intended": {
+    "energy": 0.259,
+    "valence": 0.788,
+    "tempo": 0.388,
+    "warmth": 0.627,
+    "density": 0.244,
+    "dust": 0.316
+   },
+   "measured": {
+    "loudness": 0.1004,
+    "centroid_hz": 1311.5,
+    "flatness": 0.3791,
+    "onset_rate": 0.637,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.093,
+    "key": "G major",
+    "key_confidence": 0.686,
+    "duration_s": 50.2
+   },
+   "tags": [
+    "morning",
+    "nature",
+    "calm"
+   ],
+   "motif": "tree",
+   "format": "vinyl",
+   "palette": [
+    "#132015",
+    "#5c8a4f",
+    "#e7efcf"
+   ]
+  },
+  {
+   "id": "t44",
+   "title": "sunrise stretch",
+   "artist": "forest floor",
+   "artistId": "a11",
+   "album": "dew point",
+   "duration": 174.55,
+   "key": "F major",
+   "recipe": {
+    "seed": 4184421751,
+    "bpm": 77,
+    "root": 53,
+    "mode": "major",
+    "prog": [
+     3,
+     4,
+     2,
+     5
+    ],
+    "chordBars": 2,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "guitar",
+    "lead": "flute",
+    "bass": true,
+    "groove": 3,
+    "energy": 0.225,
+    "drums": 0.651,
+    "hatDensity": 0.23,
+    "melDensity": 0.306,
+    "swing": 0.421,
+    "cutoff": 2591,
+    "vinyl": 0.139,
+    "wobble": 4.97,
+    "rain": 0.0,
+    "bars": 56
+   },
+   "features": {
+    "energy": 0.191,
+    "valence": 0.553,
+    "tempo": 0.34,
+    "warmth": 0.662,
+    "density": 0.233,
+    "dust": 0.313
+   },
+   "intended": {
+    "energy": 0.225,
+    "valence": 0.684,
+    "tempo": 0.35,
+    "warmth": 0.61,
+    "density": 0.3,
+    "dust": 0.297
+   },
+   "measured": {
+    "loudness": 0.098,
+    "centroid_hz": 1309.8,
+    "flatness": 0.3726,
+    "onset_rate": 0.629,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.116,
+    "key": "A minor",
+    "key_confidence": 0.768,
+    "duration_s": 50.9
+   },
+   "tags": [
+    "morning",
+    "nature",
+    "calm"
+   ],
+   "motif": "tree",
+   "format": "vinyl",
+   "palette": [
+    "#132015",
+    "#5c8a4f",
+    "#e7efcf"
+   ]
+  },
+  {
+   "id": "t45",
+   "title": "diner booth 3",
+   "artist": "late shift trio",
+   "artistId": "a12",
+   "album": "booth 3",
+   "duration": 177.78,
+   "key": "D dorian",
+   "recipe": {
+    "seed": 2715171191,
+    "bpm": 81,
+    "root": 50,
+    "mode": "dorian",
+    "prog": [
+     0,
+     2,
+     5,
+     3
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "stab",
+    "keys": "rhodes",
+    "lead": "violin",
+    "bass": true,
+    "groove": 0,
+    "energy": 0.409,
+    "drums": 0.734,
+    "hatDensity": 0.432,
+    "melDensity": 0.476,
+    "swing": 0.357,
+    "cutoff": 2185,
+    "vinyl": 0.183,
+    "wobble": 6.42,
+    "rain": 0.0,
+    "bars": 60
+   },
+   "features": {
+    "energy": 0.346,
+    "valence": 0.431,
+    "tempo": 0.462,
+    "warmth": 0.767,
+    "density": 0.542,
+    "dust": 0.363
+   },
+   "intended": {
+    "energy": 0.409,
+    "valence": 0.493,
+    "tempo": 0.485,
+    "warmth": 0.755,
+    "density": 0.705,
+    "dust": 0.442
+   },
+   "measured": {
+    "loudness": 0.1156,
+    "centroid_hz": 1274.4,
+    "flatness": 0.2973,
+    "onset_rate": 0.888,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.185,
+    "key": "A minor",
+    "key_confidence": 0.833,
+    "duration_s": 48.4
+   },
+   "tags": [
+    "jazzy",
+    "night",
+    "cafe"
+   ],
+   "motif": "sax",
+   "format": "vinyl",
+   "palette": [
+    "#1d1410",
+    "#9a6b3f",
+    "#e9c9a0"
+   ]
+  },
+  {
+   "id": "t46",
+   "title": "espresso & sax",
+   "artist": "late shift trio",
+   "artistId": "a12",
+   "album": "booth 3",
+   "duration": 180.0,
+   "key": "C dorian",
+   "recipe": {
+    "seed": 3545568368,
+    "bpm": 80,
+    "root": 48,
+    "mode": "dorian",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "rhodes",
+    "lead": "violin",
+    "bass": true,
+    "groove": 1,
+    "energy": 0.476,
+    "drums": 0.764,
+    "hatDensity": 0.442,
+    "melDensity": 0.484,
+    "swing": 0.333,
+    "cutoff": 2069,
+    "vinyl": 0.207,
+    "wobble": 7.24,
+    "rain": 0.0,
+    "bars": 60
+   },
+   "features": {
+    "energy": 0.38,
+    "valence": 0.447,
+    "tempo": 0.443,
+    "warmth": 0.79,
+    "density": 0.529,
+    "dust": 0.433
+   },
+   "intended": {
+    "energy": 0.476,
+    "valence": 0.518,
+    "tempo": 0.457,
+    "warmth": 0.797,
+    "density": 0.723,
+    "dust": 0.524
+   },
+   "measured": {
+    "loudness": 0.1145,
+    "centroid_hz": 1301.3,
+    "flatness": 0.3204,
+    "onset_rate": 0.694,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.128,
+    "key": "C minor",
+    "key_confidence": 0.7,
+    "duration_s": 49.0
+   },
+   "tags": [
+    "jazzy",
+    "night",
+    "cafe"
+   ],
+   "motif": "sax",
+   "format": "vinyl",
+   "palette": [
+    "#1d1410",
+    "#9a6b3f",
+    "#e9c9a0"
+   ]
+  },
+  {
+   "id": "t47",
+   "title": "closing time keys",
+   "artist": "late shift trio",
+   "artistId": "a12",
+   "album": "booth 3",
+   "duration": 142.22,
+   "key": "Eb dorian",
+   "recipe": {
+    "seed": 2637282450,
+    "bpm": 81,
+    "root": 51,
+    "mode": "dorian",
+    "prog": [
+     0,
+     2,
+     5,
+     3
+    ],
+    "chordBars": 1,
+    "ninth": false,
+    "chordStyle": "stab",
+    "keys": "rhodes",
+    "lead": "violin",
+    "bass": true,
+    "groove": 0,
+    "energy": 0.434,
+    "drums": 0.745,
+    "hatDensity": 0.42,
+    "melDensity": 0.466,
+    "swing": 0.348,
+    "cutoff": 2204,
+    "vinyl": 0.169,
+    "wobble": 5.98,
+    "rain": 0.0,
+    "bars": 48
+   },
+   "features": {
+    "energy": 0.367,
+    "valence": 0.44,
+    "tempo": 0.453,
+    "warmth": 0.747,
+    "density": 0.533,
+    "dust": 0.334
+   },
+   "intended": {
+    "energy": 0.434,
+    "valence": 0.506,
+    "tempo": 0.471,
+    "warmth": 0.748,
+    "density": 0.68,
+    "dust": 0.398
+   },
+   "measured": {
+    "loudness": 0.1156,
+    "centroid_hz": 1358.4,
+    "flatness": 0.2989,
+    "onset_rate": 0.95,
+    "tempo_bpm": 80.7,
+    "tempo_confidence": 0.173,
+    "key": "Eb minor",
+    "key_confidence": 0.708,
+    "duration_s": 48.4
+   },
+   "tags": [
+    "jazzy",
+    "night",
+    "cafe"
+   ],
+   "motif": "sax",
+   "format": "vinyl",
+   "palette": [
+    "#1d1410",
+    "#9a6b3f",
+    "#e9c9a0"
+   ]
+  },
+  {
+   "id": "t48",
+   "title": "brushes on snare",
+   "artist": "late shift trio",
+   "artistId": "a12",
+   "album": "booth 3",
+   "duration": 135.38,
+   "key": "G dorian",
+   "recipe": {
+    "seed": 778562838,
+    "bpm": 78,
+    "root": 55,
+    "mode": "dorian",
+    "prog": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "chordBars": 1,
+    "ninth": true,
+    "chordStyle": "sustain",
+    "keys": "rhodes",
+    "lead": "violin",
+    "bass": true,
+    "groove": 2,
+    "energy": 0.428,
+    "drums": 0.743,
+    "hatDensity": 0.381,
+    "melDensity": 0.433,
+    "swing": 0.35,
+    "cutoff": 2074,
+    "vinyl": 0.197,
+    "wobble": 6.89,
+    "rain": 0.0,
+    "bars": 44
+   },
+   "features": {
+    "energy": 0.351,
+    "valence": 0.509,
+    "tempo": 0.37,
+    "warmth": 0.758,
+    "density": 0.473,
+    "dust": 0.433
+   },
+   "intended": {
+    "energy": 0.428,
+    "valence": 0.484,
+    "tempo": 0.393,
+    "warmth": 0.795,
+    "density": 0.602,
+    "dust": 0.489
+   },
+   "measured": {
+    "loudness": 0.1052,
+    "centroid_hz": 1476.6,
+    "flatness": 0.3572,
+    "onset_rate": 0.896,
+    "tempo_bpm": 76.0,
+    "tempo_confidence": 0.136,
+    "key": "G major",
+    "key_confidence": 0.696,
+    "duration_s": 50.2
+   },
+   "tags": [
+    "jazzy",
+    "night",
+    "cafe"
+   ],
+   "motif": "sax",
+   "format": "vinyl",
+   "palette": [
+    "#1d1410",
+    "#9a6b3f",
+    "#e9c9a0"
+   ]
+  }
+ ]
+}

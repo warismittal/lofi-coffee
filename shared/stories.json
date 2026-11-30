@@ -1,0 +1,272 @@
+{
+ "show": "lofi coffee radio",
+ "host": "your barista",
+ "settings": [
+  {
+   "id": "konbini", "name": "the 2am konbini",
+   "keywords": ["tokyo", "japan", "konbini", "city", "neon", "2am", "3am", "late", "midnight", "insomnia", "streets", "shibuya"],
+   "vector": [0.42, 0.34, 0.46, 0.24, 0.52, 0.38],
+   "place": ["a twenty-four hour konbini on a side street in Kōenji", "the bright little convenience store at the bottom of your building"],
+   "short": "the konbini",
+   "time": ["two thirteen in the morning", "a quarter past two", "the hour the last train already left"],
+   "weather": ["the road outside is still wet from rain nobody saw", "it's warm for November and the air smells like asphalt", "a fine mist is hanging under the streetlights"],
+   "details": ["the door chime plays its four little notes every time someone walks in", "a man in a suit is reading the same magazine he read yesterday", "the fridge hums in a key you could almost sing", "you pick up an onigiri, put it back, pick it up again", "the cashier is studying for something, highlighter in hand", "a delivery bike idles outside with its blinker still going"],
+   "memories": ["the first night you moved to a city where nobody knew your name", "a walk home with a friend where neither of you wanted to say goodnight"],
+   "close": ["The door chime plays its four notes one last time as you step back into the mist.", "You walk home with a warm can of coffee in each pocket, one for your hands and one for later."],
+   "titles": ["two thirteen at the konbini", "neon and onigiri", "after the last train"]
+  },
+  {
+   "id": "rain-cafe", "name": "the rainy café",
+   "keywords": ["rain", "rainy", "raining", "drizzle", "storm", "monsoon", "umbrella", "gray", "grey", "cloudy", "sunday", "cafe", "café"],
+   "vector": [0.26, 0.36, 0.32, 0.62, 0.30, 0.66],
+   "place": ["a corner café with fogged-up windows", "the window seat of a café that's been open since your parents were young"],
+   "short": "the café",
+   "time": ["a gray Sunday afternoon", "half past four, already almost dark", "the slow middle of a rainy day"],
+   "weather": ["rain is running down the glass in crooked little rivers", "the rain can't decide whether to stop", "the gutters are singing and the street has gone silver"],
+   "details": ["your cup leaves a perfect ring on the wooden table", "someone's umbrella is dripping a small lake by the door", "the barista is humming along to something only she can hear", "a dog under the next table is fast asleep", "the windows have fogged so much the street is just colours now", "the milk steamer hisses like a kettle that has opinions"],
+   "memories": ["running through rain like this when you were small, shoes completely ruined, laughing anyway", "a letter you meant to write and never did"],
+   "close": ["The rain eases to a whisper, and you finally finish that cup.", "You stay one more song, because the rain is still going and nobody is waiting."],
+   "titles": ["fogged windows", "gray sunday, warm cup", "rain on the café glass"]
+  },
+  {
+   "id": "library", "name": "the night-shift library",
+   "keywords": ["study", "studying", "focus", "exam", "exams", "finals", "library", "assignment", "homework", "deadline", "coding", "work", "reading", "notes"],
+   "vector": [0.30, 0.54, 0.48, 0.50, 0.20, 0.30],
+   "place": ["the top floor of the library, the quiet one", "a long wooden table in a library that never really closes"],
+   "short": "the library",
+   "time": ["eleven at night, three days before the exam", "the third hour of a long study session", "that stretch of evening where the coffee stops working"],
+   "weather": ["the windows are black mirrors and you can see yourself thinking", "the radiators knock now and then like they're checking on you", "outside, the campus lamps have gone soft and orange"],
+   "details": ["your highlighter is on its last few strokes", "someone two tables over sighs at the exact same moment you do", "a page turns somewhere, slow and certain", "your notes have started to look like handwriting from a stranger", "the clock on the wall is a minute fast, and everyone knows it", "you finally understand the thing you've read four times"],
+   "memories": ["the teacher who told you that you were better at this than you thought", "the first time something difficult suddenly clicked"],
+   "close": ["You close the laptop. Not finished, but further than you were.", "The lights flicker their ten-minute warning, and for once you're ready."],
+   "titles": ["three days before the exam", "highlighter haze", "the quiet floor"]
+  },
+  {
+   "id": "rooftop", "name": "the rooftop at golden hour",
+   "keywords": ["sunset", "summer", "golden", "rooftop", "happy", "sunny", "evening", "friends", "warm", "orange", "polaroid"],
+   "vector": [0.52, 0.80, 0.56, 0.84, 0.48, 0.34],
+   "place": ["a rooftop with mismatched chairs and a string of half-working fairy lights", "the flat roof above a friend's apartment, reached through a window"],
+   "short": "the rooftop",
+   "time": ["the last hour of a long summer day", "seven in the evening, when everything turns orange", "golden hour, or whatever's left of it"],
+   "weather": ["the sky is doing that thing where it's five colours at once", "the heat is finally breaking and there's a breeze from somewhere", "the sun is low enough that every shadow is ten feet long"],
+   "details": ["somebody brought a speaker that only connects on the third try", "there's a bottle of orange soda sweating on the ledge", "a polaroid develops slowly in someone's hand", "the city below is switching its lights on one window at a time", "a kite is stuck in the TV antenna across the street", "you're laughing at something that won't be funny tomorrow, and that's fine"],
+   "memories": ["the summer you learned to ride a bike without hands", "an evening exactly like this one, years ago, with different people"],
+   "close": ["The fairy lights finally all come on at once, right as the sun goes.", "Somebody says 'same time tomorrow?' and nobody says no."],
+   "titles": ["orange soda sky", "the rooftop at seven", "polaroids and fairy lights"]
+  },
+  {
+   "id": "attic", "name": "grandma's attic",
+   "keywords": ["nostalgic", "nostalgia", "vintage", "old", "grandma", "grandmother", "memories", "attic", "letters", "retro", "childhood", "home"],
+   "vector": [0.32, 0.48, 0.36, 0.68, 0.42, 0.88],
+   "place": ["your grandmother's attic, among the boxes nobody labels", "the attic room at the top of a house that creaks when it's happy"],
+   "short": "the attic",
+   "time": ["a slow Saturday morning", "an afternoon with nowhere else to be", "the hour dust becomes visible in the light"],
+   "weather": ["sun comes through the small round window in one long beam", "rain ticks on the roof directly above your head", "it's warm up here, warmer than the rest of the house"],
+   "details": ["a shoebox of letters, tied with string that's gone soft", "an old radio that still finds one station if you're patient", "a sweater that smells exactly like a person", "photos of people you recognise only by their smiles", "a cassette labelled in handwriting: 'for the car, side B'", "a music box that plays four notes and then remembers the rest"],
+   "memories": ["the sound of someone calling you down for lunch", "falling asleep on a long car ride with the radio low"],
+   "close": ["You take one letter with you, and put the rest back exactly as you found them.", "The music box winds down mid-melody, the way it always did."],
+   "titles": ["side B, for the car", "letters in the attic", "the radio that finds one station"]
+  },
+  {
+   "id": "night-train", "name": "the night train",
+   "keywords": ["train", "travel", "journey", "commute", "drive", "driving", "road", "window", "bus", "trip", "highway", "leaving"],
+   "vector": [0.40, 0.44, 0.50, 0.42, 0.40, 0.40],
+   "place": ["a window seat on the last train out of the city", "an overnight train somewhere between two places you've never been"],
+   "short": "the train",
+   "time": ["somewhere after midnight", "the long middle of the journey", "the hour when everyone else on the carriage is asleep"],
+   "weather": ["the window shows mostly your own reflection and, now and then, a lit-up town", "rain streaks sideways across the glass", "fields go by under a moon that keeps up with you"],
+   "details": ["the rails click in a rhythm you start to count without meaning to", "a level crossing bell rings, falls behind, and is gone", "someone's headphones leak the tiniest bit of a song", "the ticket inspector says 'thank you' in a voice like a lullaby", "a station flashes past too fast to read its name", "the carriage lights dim for the night"],
+   "memories": ["the first time you went somewhere completely on your own", "waving at trains as a kid, sure that someone would wave back"],
+   "close": ["The train slows. You don't know this station, but it feels like the right one.", "Dawn starts to show at the edge of the window, pale and patient."],
+   "titles": ["the last train out", "window seat, after midnight", "stations too fast to read"]
+  },
+  {
+   "id": "seaside", "name": "the seaside in the off-season",
+   "keywords": ["beach", "sea", "ocean", "waves", "coast", "seaside", "shore", "goa", "island", "boat", "sand"],
+   "vector": [0.32, 0.62, 0.40, 0.52, 0.28, 0.36],
+   "place": ["an empty boardwalk in a seaside town out of season", "a bench above the beach, salt drying on your sleeves"],
+   "short": "the shore",
+   "time": ["early evening in late September", "the hour after the day-trippers leave", "a cold, clear morning by the water"],
+   "weather": ["the wind keeps rearranging your hair and you've stopped fighting it", "the tide is going out slowly, like it's in no hurry either", "the sky and the sea are the same blue-gray and the horizon has disappeared"],
+   "details": ["a gull is walking, not flying, as if it's thinking something over", "the ice-cream kiosk is shuttered with a hand-painted 'see you in spring'", "someone is writing a name in the sand with a stick", "a lighthouse blinks its slow code", "a dog runs at the waves and then runs away from them, over and over", "your footprints fill with water behind you"],
+   "memories": ["building a sandcastle you were sure would last forever", "a promise someone made you on a beach like this"],
+   "close": ["The lighthouse keeps blinking as you walk back up the hill.", "You leave a small stone on the bench, for no reason except that it felt right."],
+   "titles": ["see you in spring", "the off-season", "salt on your sleeves"]
+  },
+  {
+   "id": "cabin", "name": "the forest cabin",
+   "keywords": ["forest", "nature", "morning", "trees", "cabin", "mountain", "mountains", "hills", "birds", "garden", "green", "walk", "hike", "camping"],
+   "vector": [0.24, 0.72, 0.34, 0.62, 0.24, 0.30],
+   "place": ["a wooden cabin at the edge of a pine forest", "the porch of a cabin where the phone signal gives up"],
+   "short": "the cabin",
+   "time": ["just after sunrise", "the first slow hour of the morning", "early, before the kettle has even boiled"],
+   "weather": ["mist is lifting off the trees like they're breathing out", "dew is on everything, even the spiderwebs", "the air is cold enough to see your breath and sweet enough to want more of it"],
+   "details": ["a woodpecker is working on something very important", "the kettle starts to tick as it heats", "moss has grown over the step in a perfect green cushion", "a deer looks at you, decides you're fine, and keeps eating", "pine needles cover the path so your steps make no sound", "the light comes through in long slanted beams, like a cathedral made of trees"],
+   "memories": ["a morning walk with someone who knew the names of every bird", "the first time you saw so many stars it was almost frightening"],
+   "close": ["The mist is gone now. The day has properly started, and it's a kind one.", "You leave the cabin door open a crack, so the forest can keep talking."],
+   "titles": ["dew point", "mist off the pines", "before the kettle boils"]
+  },
+  {
+   "id": "hostel", "name": "the hostel at 3am",
+   "keywords": ["hostel", "college", "dorm", "campus", "roommate", "university", "uni", "semester", "assignment", "lab", "submission", "friends", "exam", "exams", "night", "deadline", "3am", "tomorrow"],
+   "vector": [0.40, 0.50, 0.46, 0.46, 0.40, 0.40],
+   "place": ["a college hostel room with a desk lamp and a kettle that isn't technically allowed", "the corridor of a hostel where every door has a different song behind it"],
+   "short": "the hostel",
+   "time": ["three in the morning, the night before a submission", "the deep, quiet end of a long semester night", "the hour the mess hall chai is a distant memory"],
+   "weather": ["the ceiling fan is turning at exactly the speed of your thoughts", "it's the cold season and everyone is wearing their blanket like a cape", "a moth keeps visiting the desk lamp, then leaving, then coming back"],
+   "details": ["someone down the corridor is practising guitar, the same four chords, getting better", "instant noodles are softening in a steel tumbler", "your phone lights up with a meme from the group chat at the worst possible time", "the watchman's whistle drifts up from the gate", "the lab report is somehow both nearly done and nowhere near done", "your roommate mumbles something in his sleep that sounds like an answer"],
+   "memories": ["the first night here, when nobody knew anybody and everyone pretended not to be nervous", "a friend who knocked at 2am just to share half a packet of biscuits"],
+   "close": ["You hit submit with four minutes to spare, and the guitar down the hall finally gets the chorus right.", "The sky outside the window is going from black to blue, and you decide that counts as a win."],
+   "titles": ["the night before submission", "four chords down the corridor", "chai, noodles and a deadline"]
+  },
+  {
+   "id": "unsent", "name": "the unsent message",
+   "keywords": ["heartbreak", "breakup", "sad", "miss", "missing", "lonely", "alone", "ex", "love", "crush", "unsent", "texts", "cry", "crying"],
+   "vector": [0.28, 0.16, 0.32, 0.56, 0.32, 0.56],
+   "place": ["your bedroom, lights off, phone on", "the floor next to your bed, back against the wardrobe"],
+   "short": "your room",
+   "time": ["two fourteen, the time it said 'read'", "late, too late to call anyone", "the long blue hour after midnight"],
+   "weather": ["the streetlight outside throws one orange stripe across the wall", "it's raining softly, which feels a little on the nose", "the window is open and the night is very still"],
+   "details": ["a message sits in the text box, typed and deleted four times", "their hoodie is still on the chair and you haven't decided about it yet", "a cup of coffee has gone cold beside you, untouched", "you scroll back to a photo, then put the phone face down", "the song you both liked comes on shuffle and you let it play", "you notice you're breathing slower than you were an hour ago"],
+   "memories": ["the first time they laughed at one of your jokes and you felt ten feet tall", "a night that felt like the beginning of something"],
+   "close": ["You don't send it. You don't delete it either. You just let it be, for tonight.", "You put the phone on charge, across the room, and that feels like a small brave thing."],
+   "titles": ["read at 2:14", "unsent", "their hoodie, still on the chair"]
+  },
+  {
+   "id": "arcade", "name": "the neon arcade",
+   "keywords": ["neon", "arcade", "gaming", "game", "games", "pixel", "retro", "synth", "cyber", "night", "hype", "energy"],
+   "vector": [0.70, 0.56, 0.74, 0.22, 0.78, 0.22],
+   "place": ["an arcade that never closes, carpet patterned with tiny planets", "the back corner of an arcade where the old cabinets live"],
+   "short": "the arcade",
+   "time": ["way past midnight", "the hour the high scores start to feel personal", "Friday night, or maybe Saturday already"],
+   "weather": ["outside it's cold and wet, but in here it's always the same bright weather", "the neon sign out front is buzzing in the rain", "the air smells like popcorn and warm electronics"],
+   "details": ["a claw machine is guarding a plush whale it will never give up", "the high-score board still has initials from 1998 on it", "two strangers are playing co-op without a single word", "the token machine clanks out a handful of coins", "a racing game is in attract mode, driving itself through a sunset", "the dance machine flashes 'PERFECT' at nobody"],
+   "memories": ["saving every coin for a whole week just for one more round", "the first time you beat a level you thought was impossible"],
+   "close": ["You type your initials into the high-score table. Third place. It's enough.", "The claw machine finally lets go of the whale, right after you've walked away."],
+   "titles": ["high score heart", "insert coin", "the cabinet in the corner"]
+  },
+  {
+   "id": "diner", "name": "booth 3 at the late diner",
+   "keywords": ["jazz", "jazzy", "diner", "bar", "saxophone", "sax", "late", "shift", "night", "city", "booth"],
+   "vector": [0.46, 0.50, 0.46, 0.72, 0.64, 0.46],
+   "place": ["booth three of an all-night diner, red vinyl seats and chrome everything", "a corner diner where the night shift comes in to be off-duty"],
+   "short": "the diner",
+   "time": ["the end of a long shift", "one in the morning, between the late crowd and the early one", "the hour the jukebox gets chosen by whoever's still awake"],
+   "weather": ["the window is beaded with condensation and the neon 'OPEN' sign reflects backwards", "a light rain is making the street shine like it was polished", "steam is rising from a grate outside like the city is thinking"],
+   "details": ["the waitress refills your coffee without asking, which is love, in a way", "a trio in the next booth are tapping out a rhythm on the table", "pie under a glass dome turns slowly on a stand", "the cook is singing along to the radio, badly, beautifully", "a newspaper crossword sits half-finished, someone's pen still on it", "the bell over the door rings and a gust of cold air comes in"],
+   "memories": ["a midnight conversation that changed your mind about something big", "the first time you stayed up all night on purpose"],
+   "close": ["You leave a tip that's bigger than the bill, and the waitress pretends not to notice.", "The early crowd starts arriving, and booth three goes back to being just a booth."],
+   "titles": ["booth three", "closing time keys", "the night shift's coffee"]
+  },
+  {
+   "id": "kitchen", "name": "the slow morning kitchen",
+   "keywords": ["morning", "coffee", "breakfast", "slow", "cozy", "sunday", "kitchen", "chai", "tea", "weekend", "lazy", "wake"],
+   "vector": [0.34, 0.62, 0.40, 0.82, 0.38, 0.48],
+   "place": ["your kitchen, before anyone else is up", "a small kitchen with a window that catches the first light"],
+   "short": "the kitchen",
+   "time": ["seven in the morning on a day off", "the first quiet hour of the weekend", "early, with nowhere to be until much later"],
+   "weather": ["sunlight is lying across the counter in one warm stripe", "it's cold out, and the window has a little frost in the corners", "a soft gray morning, the kind that tells you to take your time"],
+   "details": ["the coffee is blooming in the filter, slow and dark", "oat milk swirls into the cup and makes a shape like a cloud", "toast pops up and startles nobody", "a plant on the windowsill has grown a new leaf overnight", "the steam on the window draws a small clear circle where the sun hits", "you hum something without noticing which song it is"],
+   "memories": ["someone making you breakfast when you were too young to say thank you properly", "the smell of a house where somebody is cooking for everyone"],
+   "close": ["The cup is empty now, and the day is ready for you whenever you're ready for it.", "You rinse the cup and leave it upside down by the sink. A small, finished thing."],
+   "titles": ["oat milk mornings", "second cup", "before anyone else is up"]
+  },
+  {
+   "id": "clouds", "name": "4am, floating",
+   "keywords": ["sleep", "sleepy", "dream", "dreamy", "dreams", "4am", "bed", "night", "stars", "moon", "float", "floating", "calm", "relax", "chill"],
+   "vector": [0.16, 0.62, 0.24, 0.44, 0.14, 0.24],
+   "place": ["the inside of a very soft, very slow dream", "your bed, the blanket pulled right up, eyes half closed"],
+   "short": "the dream",
+   "time": ["four in the morning", "the hour when even the city sleeps", "that thin moment between awake and asleep"],
+   "weather": ["moonlight is pooled on the floor like spilled milk", "outside it's so quiet you can hear the fridge in the next room", "a single cloud is crossing the moon very, very slowly"],
+   "details": ["the laundry on the line outside is moving just slightly in the dark", "your breathing has found its own rhythm and doesn't need you anymore", "a far-off train passes, softer than a whisper", "the pillow is cool on one side and you turn it over", "the ceiling looks a little like a map of somewhere you'd like to go", "everything that was loud today has gone quiet"],
+   "memories": ["being carried to bed after falling asleep somewhere you weren't supposed to", "a night sky seen from the back seat of a car"],
+   "close": ["And somewhere in the middle of that last song, you stopped listening, because you were already asleep.", "The moon slides behind the cloud. Goodnight."],
+   "titles": ["floating on 4am", "moonlit laundry", "pillow fort"]
+  }
+ ],
+ "open": [
+  "It's {time}. You're in {place}, and {weather}.",
+  "Picture {place}. It's {time}, and {weather}.",
+  "Here's where we are: {place}, {time}. {weather}.",
+  "Close your eyes for a second. {place}. {time}. {weather}."
+ ],
+ "notice": [
+  "Look around: {detail}.",
+  "You notice small things first. {detail}. And then, {detail}.",
+  "Nothing much is happening, which is exactly the point. {detail}.",
+  "{detail}. You didn't expect to find that comforting, but you do."
+ ],
+ "remember": [
+  "For some reason it makes you think of {memory}.",
+  "Out of nowhere you remember {memory}. Funny, what comes back when it's quiet.",
+  "It reminds you of {memory}. You let the thought stay a while.",
+  "There's a memory hiding in here somewhere: {memory}."
+ ],
+ "turn": [
+  "{detail}. Nothing changes, exactly. But something settles.",
+  "Still in {short}. {detail}. You realise you've stopped checking the time.",
+  "Back in {short}, {detail}. Whatever you walked in carrying feels a little lighter now.",
+  "{detail}. And just like that, it's later than you thought, and that's fine."
+ ],
+ "intro": [
+  "Here's {title}, by {artist}. It's {feel}, with {inst}.",
+  "This next one is {artist}, with {title}. {inst_cap}. {bpm} beats a minute, in {key}.",
+  "{artist} recorded this one {format}. It's called {title}, and it's {feel}.",
+  "Let's let {title} take it from here. That's {artist}. {feel_cap}.",
+  "This is {title}. {artist} built it out of {inst}, and it's {feel}."
+ ],
+ "back": [
+  "That was {prev_title}, by {prev_artist}.",
+  "{prev_artist}, there, with {prev_title}.",
+  "You just heard {prev_title}. {prev_artist}.",
+  "{prev_title} — {prev_artist}. Lovely."
+ ],
+ "closing": [
+  "Whatever you came here carrying, you can set it down for a while.",
+  "Thanks for spending a little of your day with me.",
+  "That's our story. The music keeps going if you do.",
+  "I'll keep the cups warm for next time."
+ ],
+ "signoff": [
+  "This has been {show}. I'm {host}. Take care of yourself.",
+  "You've been listening to {show}. Same time, same cup, whenever you like.",
+  "This was {show}, brewed just for you. See you soon."
+ ],
+ "feel": {
+  "energy": ["unhurried", "restless"],
+  "valence": ["bittersweet", "sunny"],
+  "tempo": ["slow", "quick on its feet"],
+  "warmth": ["cool and blue", "warm"],
+  "density": ["spacious", "busy"],
+  "dust": ["clean", "dusty"]
+ },
+ "instruments": {
+  "guitar": ["a nylon-string guitar that sounds like it's being played on the edge of a bed", "a guitar picked so softly you can hear the fingertips"],
+  "violin": ["a violin that comes in late and says the thing nobody else would", "a single violin, bowed slow, like a long breath out"],
+  "rhodes": ["Rhodes keys with that warm, wobbly shimmer", "electric piano keys that sound like they've been left in the sun"],
+  "piano": ["an old upright piano, a little out of tune in the best way", "piano chords placed down carefully, like cups on a saucer"],
+  "pad": ["synth pads as soft as fog", "slow chords that hang in the air like steam"],
+  "flute": ["a breathy little flute floating over everything", "a flute that sounds like someone whistling on their way home"],
+  "bell": ["tiny glass bells, like a phone lighting up in a dark room", "music-box bells that twinkle above the beat"]
+ },
+ "formats": {
+  "cassette": ["straight to cassette, so you'll hear the tape hiss, and that's the point", "on an old four-track cassette recorder"],
+  "cd": ["and burned it onto a shiny CD", "clean and close, pressed onto CD"],
+  "vinyl": ["and cut it to vinyl, crackle and all", "for a record, so it comes with that warm vinyl crackle"]
+ },
+ "artists": {
+  "a01": {"setting": "kitchen", "bio": ["Sleepy barista is one person and a Rhodes keyboard in the back room of a café that opens at six.", "Every track starts the same way: the first coffee of the morning, and whatever the steam sounds like that day."]},
+  "a02": {"setting": "rain-cafe", "bio": ["Rain on tin records on the porch of a house with a corrugated metal roof, so the rain is always in the mix.", "There's a piano inside, an old violin borrowed from a neighbour, and a rule: only record when it's actually raining."]},
+  "a03": {"setting": "konbini", "bio": ["Tokyo 2am makes music on the walk home from night shifts, humming melodies into a phone.", "The songs are built later, at a kitchen table, out of bells and city hum and whatever the konbini fridge was singing."]},
+  "a04": {"setting": "library", "bio": ["Matcha minds started as two students making background music for their own exam season.", "The rule is simple: nothing that pulls your attention away. Every note has to help you think."]},
+  "a05": {"setting": "rooftop", "bio": ["Golden hour club only records between six and eight in the evening, on a rooftop, with a guitar and a borrowed speaker.", "If a song isn't finished by the time the sun goes down, it waits until tomorrow."]},
+  "a06": {"setting": "attic", "bio": ["Velvet static found a crate of old records and a violin in an attic and decided that was a band.", "Everything goes through a warped turntable before it's done, so every song sounds like a memory of itself."]},
+  "a07": {"setting": "clouds", "bio": ["Cloud nine collective make music for the hour you can't sleep, and then for the hour you finally do.", "Soft synth pads, a violin played almost too quietly to hear, and absolutely nothing sudden."]},
+  "a08": {"setting": "arcade", "bio": ["Lime soda club are three friends, one drum machine, and an unreasonable amount of summer energy.", "They write songs for walking fast, running for buses, and being the main character for four minutes."]},
+  "a09": {"setting": "unsent", "bio": ["Paper hearts writes on a guitar at two in the morning, about messages that never got sent.", "There's a violin on almost every song, because some feelings need something that sounds like crying, gently."]},
+  "a10": {"setting": "arcade", "bio": ["Neon arcade grew up in the back corner of an arcade, learning melody from the attract-mode music of old cabinets.", "The bells are chiptunes slowed way down, and the pads are what the neon sign sounds like in the rain."]},
+  "a11": {"setting": "cabin", "bio": ["Forest floor records outdoors, at sunrise, in a cabin with no signal and very good birds.", "A nylon guitar, a wooden flute, and the rule that if a bird sings on the take, the bird stays in."]},
+  "a12": {"setting": "diner", "bio": ["Late shift trio met working nights at the same diner and started jamming in booth three after closing.", "Rhodes, a violin player who learned on the subway, and brushes on a snare drum borrowed from the cook."]}
+ }
+}

@@ -1,0 +1,1261 @@
+{
+ "version": 1,
+ "note": "Shared by api/engine/nlp.py and web/src/brain/nlp.ts. Values are pushes on the taste dims (energy, valence, tempo, warmth, density, dust) from a neutral 0.5.",
+ "phrases": {
+  "in my feels": {
+   "valence": -0.35,
+   "energy": -0.1,
+   "tags": [
+    "sad"
+   ]
+  },
+  "lock in": {
+   "density": -0.3,
+   "energy": -0.05,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "locked in": {
+   "density": -0.3,
+   "energy": -0.05,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "main character": {
+   "valence": 0.3,
+   "warmth": 0.2,
+   "energy": 0.15,
+   "tags": [
+    "happy"
+   ]
+  },
+  "romanticizing my life": {
+   "valence": 0.3,
+   "warmth": 0.25,
+   "tags": [
+    "happy",
+    "cozy"
+   ]
+  },
+  "golden hour": {
+   "valence": 0.3,
+   "warmth": 0.35,
+   "tags": [
+    "sunset"
+   ]
+  },
+  "late night": {
+   "energy": -0.15,
+   "warmth": -0.15,
+   "tempo": -0.1,
+   "context": "late_night",
+   "tags": [
+    "night"
+   ]
+  },
+  "rainy day": {
+   "valence": -0.15,
+   "energy": -0.2,
+   "dust": 0.25,
+   "ambience": "rain",
+   "tags": [
+    "rainy"
+   ]
+  },
+  "coffee shop": {
+   "warmth": 0.3,
+   "density": 0.1,
+   "ambience": "cafe",
+   "tags": [
+    "cafe"
+   ]
+  },
+  "study session": {
+   "density": -0.3,
+   "energy": -0.1,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "walk to class": {
+   "energy": 0.2,
+   "tempo": 0.2,
+   "valence": 0.15,
+   "tags": [
+    "happy"
+   ]
+  },
+  "road trip": {
+   "energy": 0.3,
+   "valence": 0.3,
+   "tempo": 0.2,
+   "tags": [
+    "summer"
+   ]
+  },
+  "it's giving": {
+   "valence": 0.1
+  },
+  "slay": {
+   "energy": 0.25,
+   "valence": 0.25
+  },
+  "no thoughts": {
+   "density": -0.25,
+   "energy": -0.2,
+   "tags": [
+    "dreamy"
+   ]
+  },
+  "head empty": {
+   "density": -0.25,
+   "energy": -0.2,
+   "tags": [
+    "dreamy"
+   ]
+  },
+  "touch grass": {
+   "warmth": 0.2,
+   "valence": 0.2,
+   "ambience": "birds",
+   "tags": [
+    "nature"
+   ]
+  },
+  "sunday reset": {
+   "valence": 0.2,
+   "energy": -0.15,
+   "warmth": 0.2,
+   "tags": [
+    "cozy"
+   ]
+  }
+ },
+ "words": {
+  "rainy": {
+   "valence": -0.15,
+   "energy": -0.2,
+   "dust": 0.25,
+   "ambience": "rain",
+   "tags": [
+    "rainy"
+   ]
+  },
+  "rain": {
+   "valence": -0.1,
+   "energy": -0.15,
+   "dust": 0.2,
+   "ambience": "rain",
+   "tags": [
+    "rainy"
+   ]
+  },
+  "storm": {
+   "valence": -0.2,
+   "energy": 0.05,
+   "dust": 0.25,
+   "ambience": "rain",
+   "tags": [
+    "rainy"
+   ]
+  },
+  "cozy": {
+   "warmth": 0.35,
+   "energy": -0.15,
+   "tags": [
+    "cozy"
+   ]
+  },
+  "comfy": {
+   "warmth": 0.3,
+   "energy": -0.15,
+   "tags": [
+    "cozy"
+   ]
+  },
+  "warm": {
+   "warmth": 0.35
+  },
+  "cold": {
+   "warmth": -0.3,
+   "valence": -0.1
+  },
+  "winter": {
+   "warmth": 0.2,
+   "energy": -0.15,
+   "ambience": "fire",
+   "tags": [
+    "cozy"
+   ]
+  },
+  "fireplace": {
+   "warmth": 0.4,
+   "energy": -0.2,
+   "ambience": "fire",
+   "tags": [
+    "cozy"
+   ]
+  },
+  "sad": {
+   "valence": -0.4,
+   "energy": -0.1,
+   "tags": [
+    "sad"
+   ]
+  },
+  "crying": {
+   "valence": -0.45,
+   "energy": -0.15,
+   "tags": [
+    "sad"
+   ]
+  },
+  "heartbreak": {
+   "valence": -0.45,
+   "tags": [
+    "heartbreak"
+   ]
+  },
+  "heartbroken": {
+   "valence": -0.45,
+   "tags": [
+    "heartbreak"
+   ]
+  },
+  "breakup": {
+   "valence": -0.4,
+   "tags": [
+    "heartbreak"
+   ]
+  },
+  "lonely": {
+   "valence": -0.35,
+   "density": -0.15,
+   "tags": [
+    "sad"
+   ]
+  },
+  "melancholy": {
+   "valence": -0.3,
+   "tempo": -0.1,
+   "tags": [
+    "sad"
+   ]
+  },
+  "moody": {
+   "valence": -0.25,
+   "warmth": -0.1
+  },
+  "hopeful": {
+   "valence": 0.25,
+   "warmth": 0.1
+  },
+  "happy": {
+   "valence": 0.4,
+   "energy": 0.1,
+   "tags": [
+    "happy"
+   ]
+  },
+  "joy": {
+   "valence": 0.4,
+   "tags": [
+    "happy"
+   ]
+  },
+  "sunny": {
+   "valence": 0.35,
+   "warmth": 0.3,
+   "tags": [
+    "summer"
+   ]
+  },
+  "summer": {
+   "valence": 0.3,
+   "warmth": 0.25,
+   "energy": 0.15,
+   "tags": [
+    "summer"
+   ]
+  },
+  "sunset": {
+   "valence": 0.25,
+   "warmth": 0.35,
+   "tags": [
+    "sunset"
+   ]
+  },
+  "sunrise": {
+   "valence": 0.3,
+   "warmth": 0.2,
+   "energy": 0.05,
+   "tags": [
+    "morning"
+   ]
+  },
+  "morning": {
+   "valence": 0.2,
+   "warmth": 0.15,
+   "context": "morning",
+   "tags": [
+    "morning"
+   ]
+  },
+  "afternoon": {
+   "context": "afternoon"
+  },
+  "evening": {
+   "warmth": 0.1,
+   "context": "evening"
+  },
+  "night": {
+   "energy": -0.15,
+   "warmth": -0.15,
+   "context": "late_night",
+   "tags": [
+    "night"
+   ]
+  },
+  "midnight": {
+   "energy": -0.15,
+   "warmth": -0.2,
+   "context": "late_night",
+   "tags": [
+    "night"
+   ]
+  },
+  "2am": {
+   "energy": -0.2,
+   "warmth": -0.2,
+   "valence": -0.1,
+   "context": "late_night",
+   "tags": [
+    "night"
+   ]
+  },
+  "3am": {
+   "energy": -0.25,
+   "warmth": -0.2,
+   "valence": -0.1,
+   "context": "late_night",
+   "tags": [
+    "night"
+   ]
+  },
+  "chill": {
+   "energy": -0.3,
+   "tempo": -0.1
+  },
+  "calm": {
+   "energy": -0.3,
+   "density": -0.15
+  },
+  "relax": {
+   "energy": -0.3,
+   "tempo": -0.15
+  },
+  "relaxing": {
+   "energy": -0.3,
+   "tempo": -0.15
+  },
+  "peaceful": {
+   "energy": -0.3,
+   "density": -0.2,
+   "valence": 0.15
+  },
+  "sleep": {
+   "energy": -0.45,
+   "tempo": -0.35,
+   "density": -0.3,
+   "mode": "sleep",
+   "tags": [
+    "sleep"
+   ]
+  },
+  "sleepy": {
+   "energy": -0.4,
+   "tempo": -0.3,
+   "density": -0.25,
+   "mode": "sleep",
+   "tags": [
+    "sleep"
+   ]
+  },
+  "tired": {
+   "energy": -0.35,
+   "tempo": -0.2
+  },
+  "dreamy": {
+   "density": -0.25,
+   "energy": -0.2,
+   "warmth": -0.05,
+   "tags": [
+    "dreamy"
+   ]
+  },
+  "floaty": {
+   "density": -0.25,
+   "energy": -0.25,
+   "tags": [
+    "dreamy"
+   ]
+  },
+  "focus": {
+   "density": -0.3,
+   "energy": -0.05,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "study": {
+   "density": -0.3,
+   "energy": -0.1,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "studying": {
+   "density": -0.3,
+   "energy": -0.1,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "homework": {
+   "density": -0.25,
+   "energy": -0.05,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "coding": {
+   "density": -0.2,
+   "energy": 0.05,
+   "tempo": 0.05,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "code": {
+   "density": -0.2,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "grind": {
+   "energy": 0.15,
+   "density": -0.1,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "work": {
+   "density": -0.2,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "exam": {
+   "density": -0.3,
+   "energy": 0.05,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "reading": {
+   "density": -0.3,
+   "energy": -0.2,
+   "warmth": 0.15,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "gym": {
+   "energy": 0.5,
+   "tempo": 0.4,
+   "density": 0.3,
+   "mode": "hype",
+   "tags": [
+    "workout"
+   ]
+  },
+  "workout": {
+   "energy": 0.5,
+   "tempo": 0.4,
+   "density": 0.3,
+   "mode": "hype",
+   "tags": [
+    "workout"
+   ]
+  },
+  "run": {
+   "energy": 0.45,
+   "tempo": 0.45,
+   "mode": "hype",
+   "tags": [
+    "workout"
+   ]
+  },
+  "running": {
+   "energy": 0.45,
+   "tempo": 0.45,
+   "mode": "hype",
+   "tags": [
+    "workout"
+   ]
+  },
+  "hype": {
+   "energy": 0.45,
+   "tempo": 0.3,
+   "density": 0.25,
+   "mode": "hype",
+   "tags": [
+    "hype"
+   ]
+  },
+  "energetic": {
+   "energy": 0.45,
+   "tempo": 0.25
+  },
+  "upbeat": {
+   "energy": 0.3,
+   "tempo": 0.3,
+   "valence": 0.25
+  },
+  "party": {
+   "energy": 0.45,
+   "valence": 0.35,
+   "density": 0.3,
+   "tags": [
+    "hype"
+   ]
+  },
+  "dance": {
+   "energy": 0.4,
+   "tempo": 0.35,
+   "valence": 0.25,
+   "tags": [
+    "hype"
+   ]
+  },
+  "fast": {
+   "tempo": 0.45,
+   "energy": 0.2
+  },
+  "faster": {
+   "tempo": 0.4,
+   "energy": 0.15
+  },
+  "slow": {
+   "tempo": -0.45,
+   "energy": -0.15
+  },
+  "slower": {
+   "tempo": -0.4,
+   "energy": -0.1
+  },
+  "busy": {
+   "density": 0.4
+  },
+  "sparse": {
+   "density": -0.4
+  },
+  "minimal": {
+   "density": -0.4,
+   "dust": -0.1
+  },
+  "jazzy": {
+   "warmth": 0.25,
+   "density": 0.2,
+   "tags": [
+    "jazzy"
+   ]
+  },
+  "jazz": {
+   "warmth": 0.25,
+   "density": 0.2,
+   "tags": [
+    "jazzy"
+   ]
+  },
+  "piano": {
+   "warmth": 0.1,
+   "density": -0.05
+  },
+  "nostalgic": {
+   "dust": 0.4,
+   "warmth": 0.15,
+   "valence": -0.05,
+   "tags": [
+    "nostalgic"
+   ]
+  },
+  "nostalgia": {
+   "dust": 0.4,
+   "warmth": 0.15,
+   "tags": [
+    "nostalgic"
+   ]
+  },
+  "vintage": {
+   "dust": 0.45,
+   "warmth": 0.15,
+   "tags": [
+    "vintage"
+   ]
+  },
+  "retro": {
+   "dust": 0.35,
+   "tags": [
+    "vintage"
+   ]
+  },
+  "cassette": {
+   "dust": 0.45,
+   "tags": [
+    "vintage"
+   ]
+  },
+  "vinyl": {
+   "dust": 0.45,
+   "ambience": "vinyl",
+   "tags": [
+    "vintage"
+   ]
+  },
+  "dusty": {
+   "dust": 0.45
+  },
+  "crackly": {
+   "dust": 0.45,
+   "ambience": "vinyl"
+  },
+  "clean": {
+   "dust": -0.35
+  },
+  "crisp": {
+   "dust": -0.3,
+   "warmth": -0.1
+  },
+  "neon": {
+   "warmth": -0.3,
+   "density": 0.2,
+   "energy": 0.1,
+   "tags": [
+    "neon"
+   ]
+  },
+  "city": {
+   "warmth": -0.2,
+   "density": 0.15,
+   "tags": [
+    "city"
+   ]
+  },
+  "tokyo": {
+   "warmth": -0.2,
+   "density": 0.15,
+   "tags": [
+    "city",
+    "night"
+   ]
+  },
+  "gaming": {
+   "energy": 0.3,
+   "warmth": -0.25,
+   "density": 0.25,
+   "tags": [
+    "gaming"
+   ]
+  },
+  "anime": {
+   "valence": 0.15,
+   "warmth": -0.05,
+   "tags": [
+    "city"
+   ]
+  },
+  "nature": {
+   "warmth": 0.2,
+   "valence": 0.2,
+   "density": -0.15,
+   "ambience": "birds",
+   "tags": [
+    "nature"
+   ]
+  },
+  "forest": {
+   "warmth": 0.15,
+   "valence": 0.15,
+   "density": -0.15,
+   "ambience": "birds",
+   "tags": [
+    "nature"
+   ]
+  },
+  "beach": {
+   "valence": 0.3,
+   "warmth": 0.25,
+   "tags": [
+    "summer"
+   ]
+  },
+  "ocean": {
+   "density": -0.2,
+   "valence": 0.1,
+   "tags": [
+    "dreamy"
+   ]
+  },
+  "cafe": {
+   "warmth": 0.3,
+   "density": 0.1,
+   "ambience": "cafe",
+   "tags": [
+    "cafe"
+   ]
+  },
+  "coffee": {
+   "warmth": 0.3,
+   "energy": 0.05,
+   "ambience": "cafe",
+   "tags": [
+    "cafe"
+   ]
+  },
+  "latte": {
+   "warmth": 0.3,
+   "valence": 0.1,
+   "tags": [
+    "cafe"
+   ]
+  },
+  "matcha": {
+   "density": -0.2,
+   "valence": 0.1,
+   "tags": [
+    "focus"
+   ]
+  },
+  "espresso": {
+   "energy": 0.25,
+   "tempo": 0.15,
+   "warmth": 0.2
+  },
+  "romantic": {
+   "valence": 0.2,
+   "warmth": 0.3,
+   "tempo": -0.1
+  },
+  "love": {
+   "valence": 0.25,
+   "warmth": 0.3
+  },
+  "cute": {
+   "valence": 0.3,
+   "warmth": 0.15
+  },
+  "aesthetic": {
+   "dust": 0.15,
+   "warmth": 0.1
+  },
+  "vibey": {
+   "warmth": 0.1,
+   "dust": 0.1
+  },
+  "vibes": {
+   "warmth": 0.05
+  },
+  "delulu": {
+   "valence": 0.25,
+   "density": -0.1,
+   "tags": [
+    "dreamy"
+   ]
+  },
+  "unhinged": {
+   "energy": 0.35,
+   "density": 0.3
+  },
+  "feral": {
+   "energy": 0.4,
+   "density": 0.3
+  },
+  "rizz": {
+   "valence": 0.25,
+   "warmth": 0.2,
+   "energy": 0.1
+  },
+  "sigma": {
+   "energy": 0.25,
+   "density": -0.1,
+   "mode": "focus"
+  },
+  "anxious": {
+   "energy": -0.2,
+   "density": -0.25,
+   "valence": 0.1
+  },
+  "stressed": {
+   "energy": -0.2,
+   "density": -0.25,
+   "warmth": 0.2
+  },
+  "angry": {
+   "energy": 0.4,
+   "valence": -0.2,
+   "density": 0.2
+  },
+  "bored": {
+   "energy": 0.15,
+   "valence": 0.1
+  },
+  "dark": {
+   "valence": -0.25,
+   "warmth": -0.2
+  },
+  "bright": {
+   "valence": 0.3,
+   "warmth": -0.05
+  },
+  "soft": {
+   "energy": -0.25,
+   "density": -0.15
+  },
+  "loud": {
+   "energy": 0.4,
+   "density": 0.2
+  },
+  "quiet": {
+   "energy": -0.3,
+   "density": -0.2
+  },
+  "cinematic": {
+   "density": 0.1,
+   "energy": 0.1,
+   "valence": 0.05
+  },
+  "bittersweet": {
+   "valence": -0.1,
+   "warmth": 0.2
+  },
+  "sunday": {
+   "valence": 0.1,
+   "energy": -0.15,
+   "warmth": 0.1,
+   "tags": [
+    "cozy"
+   ]
+  },
+  "weekend": {
+   "valence": 0.2,
+   "energy": -0.05,
+   "warmth": 0.1
+  },
+  "exams": {
+   "density": -0.3,
+   "energy": 0.05,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "finals": {
+   "density": -0.3,
+   "energy": 0.05,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "focused": {
+   "density": -0.3,
+   "energy": -0.05,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "commute": {
+   "energy": 0.1,
+   "tempo": 0.1,
+   "tags": [
+    "city"
+   ]
+  },
+  "drive": {
+   "energy": 0.2,
+   "tempo": 0.15,
+   "tags": [
+    "night"
+   ]
+  },
+  "chai": {
+   "warmth": 0.35,
+   "energy": -0.05,
+   "tags": [
+    "cozy"
+   ]
+  },
+  "monsoon": {
+   "valence": -0.05,
+   "energy": -0.15,
+   "dust": 0.2,
+   "warmth": 0.1,
+   "ambience": "rain",
+   "tags": [
+    "rainy"
+   ]
+  }
+ },
+ "emoji": {
+  "🌧": {
+   "valence": -0.15,
+   "energy": -0.2,
+   "dust": 0.25,
+   "ambience": "rain",
+   "tags": [
+    "rainy"
+   ]
+  },
+  "☔": {
+   "valence": -0.15,
+   "energy": -0.2,
+   "dust": 0.2,
+   "ambience": "rain",
+   "tags": [
+    "rainy"
+   ]
+  },
+  "😭": {
+   "valence": -0.4,
+   "tags": [
+    "sad"
+   ]
+  },
+  "😢": {
+   "valence": -0.35,
+   "tags": [
+    "sad"
+   ]
+  },
+  "💔": {
+   "valence": -0.45,
+   "tags": [
+    "heartbreak"
+   ]
+  },
+  "☕": {
+   "warmth": 0.3,
+   "ambience": "cafe",
+   "tags": [
+    "cafe"
+   ]
+  },
+  "🔥": {
+   "energy": 0.4,
+   "tempo": 0.2,
+   "tags": [
+    "hype"
+   ]
+  },
+  "✨": {
+   "valence": 0.25,
+   "density": -0.05
+  },
+  "🌙": {
+   "energy": -0.2,
+   "warmth": -0.15,
+   "context": "late_night",
+   "tags": [
+    "night"
+   ]
+  },
+  "💤": {
+   "energy": -0.45,
+   "tempo": -0.35,
+   "mode": "sleep",
+   "tags": [
+    "sleep"
+   ]
+  },
+  "😴": {
+   "energy": -0.45,
+   "tempo": -0.35,
+   "mode": "sleep",
+   "tags": [
+    "sleep"
+   ]
+  },
+  "📚": {
+   "density": -0.3,
+   "mode": "focus",
+   "tags": [
+    "study"
+   ]
+  },
+  "💻": {
+   "density": -0.2,
+   "mode": "focus",
+   "tags": [
+    "focus"
+   ]
+  },
+  "🌅": {
+   "valence": 0.3,
+   "warmth": 0.35,
+   "tags": [
+    "sunset"
+   ]
+  },
+  "☀": {
+   "valence": 0.35,
+   "warmth": 0.3,
+   "tags": [
+    "summer"
+   ]
+  },
+  "🌸": {
+   "valence": 0.25,
+   "warmth": 0.1,
+   "tags": [
+    "dreamy"
+   ]
+  },
+  "🍂": {
+   "warmth": 0.3,
+   "dust": 0.2,
+   "valence": -0.05,
+   "tags": [
+    "nostalgic"
+   ]
+  },
+  "❄": {
+   "warmth": 0.15,
+   "energy": -0.15,
+   "ambience": "fire",
+   "tags": [
+    "cozy"
+   ]
+  },
+  "🎮": {
+   "energy": 0.3,
+   "warmth": -0.25,
+   "tags": [
+    "gaming"
+   ]
+  },
+  "🏋": {
+   "energy": 0.5,
+   "tempo": 0.4,
+   "mode": "hype",
+   "tags": [
+    "workout"
+   ]
+  },
+  "🥹": {
+   "valence": 0.1,
+   "warmth": 0.25
+  },
+  "🖤": {
+   "valence": -0.2,
+   "warmth": -0.1
+  },
+  "💚": {
+   "valence": 0.2,
+   "warmth": 0.1
+  },
+  "🌿": {
+   "density": -0.2,
+   "valence": 0.15,
+   "ambience": "birds",
+   "tags": [
+    "nature"
+   ]
+  }
+ },
+ "negators": [
+  "not",
+  "no",
+  "dont",
+  "don't",
+  "without",
+  "never",
+  "isnt",
+  "isn't",
+  "less",
+  "nothing",
+  "zero",
+  "avoid",
+  "minus"
+ ],
+ "intensifiers": {
+  "very": 1.5,
+  "super": 1.6,
+  "so": 1.4,
+  "really": 1.4,
+  "extremely": 1.8,
+  "highkey": 1.5,
+  "mega": 1.6,
+  "ultra": 1.7,
+  "hella": 1.6,
+  "too": 1.3,
+  "more": 1.3,
+  "extra": 1.5,
+  "deeply": 1.5
+ },
+ "softeners": {
+  "kinda": 0.55,
+  "lowkey": 0.5,
+  "slightly": 0.5,
+  "somewhat": 0.6,
+  "little": 0.55,
+  "bit": 0.55,
+  "lil": 0.55,
+  "mildly": 0.5,
+  "semi": 0.6,
+  "sorta": 0.55
+ },
+ "contrast": [
+  "but",
+  "though",
+  "yet",
+  "however"
+ ],
+ "ambience_words": {
+  "rain": "rain",
+  "cafe": "cafe",
+  "fire": "fire",
+  "vinyl": "vinyl",
+  "birds": "birds",
+  "wind": "wind"
+ },
+ "intents": {
+  "play_vibe": [
+   "play something",
+   "put on",
+   "give me",
+   "i want",
+   "i need",
+   "vibe",
+   "mood",
+   "feel like",
+   "music for",
+   "songs for",
+   "playlist for"
+  ],
+  "adjust": [
+   "more",
+   "less",
+   "faster",
+   "slower",
+   "happier",
+   "sadder",
+   "chiller",
+   "calmer",
+   "warmer",
+   "dustier",
+   "cleaner",
+   "busier",
+   "softer",
+   "turn it up",
+   "tone it down"
+  ],
+  "similar": [
+   "more like this",
+   "something like this",
+   "songs like this",
+   "play something like this",
+   "similar",
+   "same vibe",
+   "sounds like this",
+   "more of this",
+   "like this one"
+  ],
+  "skip": [
+   "skip",
+   "next",
+   "next song",
+   "not this",
+   "nah",
+   "change it"
+  ],
+  "like": [
+   "love this",
+   "i like this",
+   "save this",
+   "add to liked",
+   "banger",
+   "this slaps",
+   "fire song",
+   "heart this"
+  ],
+  "dislike": [
+   "hate this",
+   "dont like",
+   "don't like",
+   "not for me",
+   "never play",
+   "this is mid",
+   "ick"
+  ],
+  "explain": [
+   "why",
+   "why this",
+   "why did you",
+   "how did you pick",
+   "explain",
+   "reason"
+  ],
+  "focus": [
+   "focus session",
+   "pomodoro",
+   "timer",
+   "study timer",
+   "start focus",
+   "focus mode",
+   "lock in for"
+  ],
+  "ambience": [
+   "add rain",
+   "add fire",
+   "rain sounds",
+   "cafe sounds",
+   "fireplace",
+   "vinyl crackle",
+   "ambient",
+   "ambience",
+   "birds"
+  ],
+  "stats": [
+   "my stats",
+   "wrapped",
+   "my taste",
+   "what do i like",
+   "my vibe",
+   "my brew report",
+   "insights"
+  ],
+  "help": [
+   "help",
+   "what can you do",
+   "commands",
+   "how does this work"
+  ]
+ }
+}
