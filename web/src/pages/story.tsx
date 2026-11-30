@@ -285,10 +285,30 @@ export function Home() {
         </div>
       </section>
 
+      {/* read it to me */}
+      <section className="band deep read-teaser">
+        <div className="wide tease-grid">
+          <div className="col-l">
+            <ChapterMark no="vi." label="read it to me" />
+            <h2 className="display">your document, <i>performed</i></h2>
+            <p className="muted">upload a story, a script or your notes. a narrator and a different voice for every character read it with feeling — whispers, laughs, questions, shouts — over a soundtrack picked from its mood.</p>
+            <div className="row wrap">
+              <a className="btn primary" href="#read">open the reading room</a>
+            </div>
+          </div>
+          <div className="tease-lines" aria-hidden>
+            <p><em className="who sp-1">Maya</em> “Arjun?” <sup>🤫</sup></p>
+            <p><em className="who sp-2">Arjun</em> “Right here. Don't move.” <sup>🤫</sup></p>
+            <p className="nar">Suddenly a horn screamed through the dark… <sup>😨</sup></p>
+            <p><em className="who sp-1">Maya</em> “THE TRAIN!” <sup>📣</sup></p>
+          </div>
+        </div>
+      </section>
+
       {/* the band */}
       <section className="band ink">
         <div className="wide">
-          <ChapterMark no="vi." label="the band" />
+          <ChapterMark no="vii." label="the band" />
           <h2 className="display">who's playing <i>in the back room</i></h2>
           <p className="muted">every song is written live by a little synthesised band: bowed violin, nylon guitar, an old upright, flute and brushed drums. tap one to hear it{s.current ? ' — the lit ones are on the song playing now' : ''}.</p>
           <TheBand />
@@ -298,7 +318,7 @@ export function Home() {
       {/* liner notes */}
       <section className="band paper">
         <div className="wide">
-          <ChapterMark no="vii." label="liner notes" />
+          <ChapterMark no="viii." label="liner notes" />
           <h2 className="display">the artists, <i>in their own rooms</i></h2>
           <div className="artist-wall">
             {artists.map((a) => <ArtistSpine key={a.id} a={a} />)}

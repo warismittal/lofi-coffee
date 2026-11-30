@@ -17,6 +17,8 @@ Underneath, a **contextual-bandit brain** learns from every play, skip and like 
 
 **Headliners** — a 3D carousel of real artists who built lofi (Nujabes, J Dilla, Lofi Girl, Idealism, Kupla, Tomppabeats, potsu, Jinsang). Their recordings are copyrighted, so they're never streamed here: each track links out to Spotify and YouTube, and "an episode inspired by…" writes a story in their spirit with lofi coffee's own songs.
 
+**Read it to me** — upload a document (.docx, .pdf, .txt, .md, .html) or paste text, and it's performed aloud: a narrator plus a different voice for every character (found from “quoted dialogue” and attributions like *Maya whispered*, or `NAME: line` scripts), each line read with an emotion — happy, sad, excited, angry, tense, whispered, shouted, asking, hesitant, tender — that bends pitch, pace and volume, over a lofi soundtrack picked from the document's mood. Speech uses your device's voices (on a Mac: System Settings → Accessibility → Spoken Content to add more); each cast member also gets their own timbre, so characters stay distinct even with one voice. The script engine is mirrored in `web/src/brain/reader.ts` and `api/engine/reader.py` (`POST /api/read/script`, `POST /api/read/file`). PDFs open in the browser with pdf.js (loaded on demand) or on the server with pypdf.
+
 **Your real songs** — drop mp3 / m4a / wav / ogg / flac files on the site (they're kept in the browser's IndexedDB), or put them in `api/music/` and the backend serves them; either way the browser decodes them, the DSP ears measure them, and they play on the deck like everything else. Name files `Artist - Title.mp3` for proper credits. `api/music/` is git-ignored.
 
 **Palettes** — until you pick one, the site follows the hour:
@@ -80,7 +82,7 @@ Everything (code, styles, logo) is inlined into one HTML file that runs offline 
 ### Tests
 
 ```bash
-cd api && pip install -r requirements-dev.txt && pytest -q    # 25 tests: engine, stories, music folder + API
+cd api && pip install -r requirements-dev.txt && pytest -q    # 28 tests: engine, stories, reader, music folder + API
 cd web && npm run typecheck
 ```
 

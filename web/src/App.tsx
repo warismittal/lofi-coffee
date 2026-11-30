@@ -5,6 +5,7 @@ import { Focus, ReportPage, TasteMap } from './pages/more'
 import { EarsPage, VibePage, VisionPage } from './pages/senses'
 import { ArtistPage, Colophon, EpisodePage, Home, Library, Liked, PlaylistPage, Radio, Search } from './pages/story'
 import { NowBrewing } from './ui/now'
+import { ReaderPage } from './pages/reader'
 import { PowerOn } from './ui/stage'
 import { Contents, Masthead, MARK, Onboarding, PlayerDeck, Rail, Toasts } from './ui/shell'
 
@@ -29,6 +30,7 @@ function Page({ route }: { route: string }) {
     case 'episode': return <EpisodePage />
     case 'search': return <Search />
     case 'library': return <Library />
+    case 'read': return <ReaderPage />
     case 'liked': return <Liked />
     case 'vibe': return <Wrapped><VibePage /></Wrapped>
     case 'vision': return <Wrapped><VisionPage /></Wrapped>

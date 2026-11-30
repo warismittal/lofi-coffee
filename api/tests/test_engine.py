@@ -189,3 +189,32 @@ def test_reports_and_map():
 
 def test_context_of_hours():
     assert [context_of(h) for h in (7, 13, 19, 2)] == ["morning", "afternoon", "evening", "late_night"]
+
+
+def test_reader_casts_and_feels():
+    from engine import reader
+    story = ('The platform was empty when Maya arrived.\n\n"Did I miss it?" she asked.\n\n'
+             'Arjun looked up and smiled. "You\'re lucky."\n\n"Arjun?" Maya whispered. "Are you there?"\n\n'
+             '"THE TRAIN!" Maya shouted.')
+    s = reader.build_script(story, "t")
+    who = [(l["speaker"], l["emotion"]) for l in s["lines"] if l["kind"] == "dialogue"]
+    assert who[0] == ("maya", "question")
+    assert who[1][0] == "arjun"
+    assert ("maya", "whisper") in who and who[-1] == ("maya", "shout")
+    assert {c["id"] for c in s["cast"]} == {"narrator", "maya", "arjun"}
+    whisper = next(l for l in s["lines"] if l["emotion"] == "whisper")
+    assert whisper["prosody"]["volume"] < 0.7
+
+
+def test_reader_script_format_and_docx():
+    import io
+    import zipfile
+    from engine import reader
+    s = reader.build_script("HOST: Welcome back!\nGUEST: Thanks for having me.\nHOST: So what happened?", "pod")
+    assert [l["speaker"] for l in s["lines"]] == ["host", "guest", "host"]
+    assert s["lines"][2]["emotion"] == "question"
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+                   '<w:p><w:r><w:t>Hello there.</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Second </w:t></w:r><w:r><w:t>para.</w:t></w:r></w:p></w:body></w:document>')
+    assert reader.extract_text("a.docx", buf.getvalue()) == "Hello there.\n\nSecond para."

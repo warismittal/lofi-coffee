@@ -8,3 +8,4 @@ pillow>=10.2
 pyjwt>=2.8
 # optional: selfie mode (face + smile detection)
 opencv-python-headless>=4.9
+pypdf>=4.0

@@ -115,3 +115,14 @@ def test_music_folder(tmp_path, monkeypatch):
     assert c.get("/api/music/Someone%20-%20A%20Song.wav").status_code == 200
     assert c.get("/api/music/notes.txt").status_code == 404
     assert c.get("/api/music/..%2Fsecret.key").status_code == 404
+
+
+def test_read_endpoints():
+    from fastapi.testclient import TestClient
+    from app import main
+    c = TestClient(main.app)
+    r = c.post("/api/read/script", json={"text": '"Hello?" Maya whispered.', "title": "x"}).json()
+    assert r["lines"][0]["speaker"] == "maya" and r["lines"][0]["emotion"] == "whisper"
+    r = c.post("/api/read/file", files={"file": ("note.txt", b"Just a note.", "text/plain")}).json()
+    assert r == {"title": "note", "text": "Just a note."}
+    assert c.post("/api/read/file", files={"file": ("old.doc", b"x", "application/msword")}).status_code == 415

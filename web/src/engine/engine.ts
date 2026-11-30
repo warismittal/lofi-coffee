@@ -8,6 +8,7 @@ import { contextOf, nowHour, similarity } from '../brain/space'
 import { BrainState, ChatResult, DIMS, MapData, Order, Playlist, Rec, Report, Thought, Track, VibeResult, VisionResult, Why } from '../brain/types'
 import { analyzeImage } from '../brain/vision'
 import { compose, Episode, episodeSeed, plan } from '../brain/stories'
+import { buildScript, Script } from '../brain/reader'
 
 export interface RecRequest {
   n?: number; vibe?: Pick<VibeResult, 'target' | 'weights'> | null; vibeWeight?: number
@@ -35,6 +36,10 @@ export interface Engine {
   map(): Promise<MapData>
   explain(trackId: string): Promise<Why>
   story(req: StoryRequest): Promise<Episode>
+  /** Turn a document's text into a performance script (cast, emotions, prosody). */
+  readScript(text: string, title: string): Promise<Script>
+  /** Server-side text extraction for files the browser can't open (e.g. a pdf offline). */
+  readFile?(file: File): Promise<{ title: string; text: string }>
   library(): Library
   saveLibrary(lib: Partial<Library>): Promise<void>
 }
@@ -127,6 +132,7 @@ export class DeviceEngine implements Engine {
   async report() { return brewReport(this.br, this.tracks(), this.ctx()) }
   async map() { return tasteMap(this.tracks(), this.br.peaks(this.ctx())) }
   async explain(id: string) { return this.br.explain(this.track(id), this.ctx(), false, DIMS.map((k) => this.tracks().reduce((s, t) => s + t.features[k], 0) / this.tracks().length)) }
+  async readScript(text: string, title: string) { return buildScript(text, title) }
   async story(req: StoryRequest) {
     const ctx = this.ctx()
     const p = plan(req.kind, req.prompt || '', req.artistId || null, ctx, this.br.peaks(ctx), parseVibe, CATALOG)
@@ -220,6 +226,13 @@ export class ServerEngine implements Engine {
   async report() { return this.api<Report>(`/api/me/report?hour=${this.hour()}`) }
   async map() { return this.api<MapData>(`/api/map?hour=${this.hour()}`) }
   async explain(id: string) { return this.api<Why>(`/api/explain/${id}?hour=${this.hour()}`) }
+  async readScript(text: string, title: string) {
+    try { return await this.api<Script>('/api/read/script', { method: 'POST', body: JSON.stringify({ text, title }) }) } catch { return buildScript(text, title) }
+  }
+  async readFile(file: File) {
+    const fd = new FormData(); fd.append('file', file)
+    return this.api<{ title: string; text: string }>('/api/read/file', { method: 'POST', body: fd })
+  }
   async story(req: StoryRequest) { return this.api<Episode>('/api/story', { method: 'POST', body: JSON.stringify({ kind: req.kind, prompt: req.prompt || '', artist_id: req.artistId || null, hour: this.hour(), n: req.n ?? 4 }) }) }
   library() { return this.lib }
   async saveLibrary(lib: Partial<Library>) {

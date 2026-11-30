@@ -3,6 +3,7 @@ import type { AmbienceLayer } from '../audio/player'
 import type { BrainState, Playlist, Rec, Thought, Track, VibeResult, Why } from '../brain/types'
 import type { Episode } from '../brain/stories'
 import type { Theme } from '../ui/themes'
+import type { Script } from '../brain/reader'
 
 export type { Theme }
 export type Panel = 'brain' | 'queue' | 'chat'
@@ -59,6 +60,20 @@ export interface State {
   voice: boolean
   storyBusy: boolean
   contentsOpen: boolean
+  // the reader: a document performed aloud
+  read: ReadState
+}
+
+export interface ReadState {
+  script: Script | null
+  line: number                       // the line being read (-1 = not started)
+  playing: boolean
+  busy: string | null                // "reading your pdf…"
+  voices: Record<string, string>     // cast id → voice name ('' = automatic)
+  expressiveness: number             // 0 flat … 1.5 dramatic
+  speed: number                      // 0.7 … 1.4
+  music: boolean                     // lofi bed under the reading
+  error: string | null
 }
 
 const initial: State = {
@@ -73,6 +88,7 @@ const initial: State = {
   paletteOverride: null,
   episode: null, reading: null, tonight: null, episodes: [], seg: -1, sent: 0, onAir: false, talking: false, paused: false,
   caption: '', voice: true, storyBusy: false, contentsOpen: false,
+  read: { script: null, line: -1, playing: false, busy: null, voices: {}, expressiveness: 1, speed: 1, music: true, error: null },
 }
 
 let state: State = initial

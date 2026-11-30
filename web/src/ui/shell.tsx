@@ -19,6 +19,7 @@ export const CHAPTERS: { id: string; title: string; dek: string; tag?: string }[
   { id: 'home', title: 'tonight', dek: 'the episode, the story, the shelf' },
   { id: 'radio', title: 'the radio', dek: 'every story and liner note, or ask for your own' },
   { id: 'library', title: 'the mixtape shelf', dek: 'your tapes, your likes, your uploads' },
+  { id: 'read', title: 'read it to me', dek: 'your document, performed by a cast of voices', tag: 'voice' },
   { id: 'vibe', title: 'write a mood', dek: 'words in, playlist out', tag: 'nlp' },
   { id: 'vision', title: 'show me a photo', dek: 'colour and light become music', tag: 'cv' },
   { id: 'ears', title: 'play it a song', dek: 'it measures tempo, key and texture', tag: 'dsp' },
@@ -35,7 +36,7 @@ const HOME_SECTIONS = [
   { id: 'headliners', label: 'artists' },
   { id: 'records', label: 'your records' },
 ]
-const EXPLORE = CHAPTERS.filter((c) => ['vibe', 'vision', 'ears', 'focus', 'map', 'report'].includes(c.id))
+const EXPLORE = CHAPTERS.filter((c) => ['read', 'vibe', 'vision', 'ears', 'focus', 'map', 'report'].includes(c.id))
 
 /** Jump to a front-page section, from anywhere. */
 export function jumpTo(id: string) {
@@ -63,7 +64,7 @@ export function MoodSwitch({ big }: { big?: boolean }) {
 }
 
 export function Masthead() {
-  const { panel, onAir, ep, talking, route } = useStore((s) => ({ panel: s.panel, onAir: s.onAir, ep: s.episode, talking: s.talking, route: s.route }))
+  const { panel, onAir, ep, talking, route, reading, readTitle } = useStore((s) => ({ panel: s.panel, onAir: s.onAir, ep: s.episode, talking: s.talking, route: s.route, reading: s.read.playing, readTitle: s.read.script?.title }))
   const [spy, setSpy] = useState<string | null>(null)
   const [explore, setExplore] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -95,6 +96,7 @@ export function Masthead() {
       <a href="#home" className={route === 'home' && !spy ? 'on' : ''} onClick={(e) => { e.preventDefault(); A.go('home') }}>tonight</a>
       <a href="#radio" className={is('radio') ? 'on' : ''}>radio</a>
       {HOME_SECTIONS.map((h) => <a key={h.id} href={`#${h.id}`} className={spy === h.id ? 'on' : ''} onClick={(e) => { e.preventDefault(); jumpTo(h.id) }}>{h.label}</a>)}
+      <a href="#read" className={is('read') ? 'on' : ''}>read to me</a>
       <a href="#library" className={is('library') ? 'on' : ''}>mixtapes</a>
     </>
   )
@@ -105,6 +107,7 @@ export function Masthead() {
         <span className="word"><b>lofi coffee</b><small>radio · stories · mixtapes</small></span>
       </a>
       {onAir && ep && <a className="onair-pill" href="#episode"><i />{talking ? 'on air · talking' : 'on air'}<span>{ep.title}</span></a>}
+      {reading && !onAir && <a className="onair-pill" href="#read"><i />reading aloud<span>{readTitle}</span></a>}
       <nav className="nav" aria-label="main">
         {links}
         <div className="explore" ref={exploreRef}>
@@ -126,7 +129,7 @@ export function Masthead() {
       <button className={'icon-btn' + (panel === 'chat' ? ' on' : '')} aria-label="ask the barista" onClick={() => A.openPanel('chat')}><LuMessageCircle /></button>
       <button className={'icon-btn' + (panel === 'brain' ? ' on' : '')} aria-label="open the brain" onClick={() => A.openPanel('brain')}><LuBrain /></button>
       <button className="contents-btn" onClick={() => A.openContents(true)} aria-haspopup="dialog"><LuBookOpen /><span>contents</span></button>
-      <nav className="nav-strip" aria-label="sections">{links}{EXPLORE.map((c) => <a key={c.id} href={`#${c.id}`} className={route === c.id ? 'on' : ''}>{c.title}</a>)}</nav>
+      <nav className="nav-strip" aria-label="sections">{links}{EXPLORE.filter((c) => c.id !== 'read').map((c) => <a key={c.id} href={`#${c.id}`} className={route === c.id ? 'on' : ''}>{c.title}</a>)}</nav>
     </header>
   )
 }

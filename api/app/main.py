@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app import store  # noqa: E402
-from engine import catalog, dsp, insights, music, nlp, stories, synth, vision  # noqa: E402
+from engine import catalog, dsp, insights, music, nlp, reader, stories, synth, vision  # noqa: E402
 from engine.brain import Brain, feats  # noqa: E402
 from engine.space import DIMS, context_of, similarity  # noqa: E402
 
@@ -309,6 +309,37 @@ def music_file(name: str):
     if path.parent != MUSIC_DIR.resolve() or not path.is_file() or path.suffix.lower() not in AUDIO_EXT:
         raise HTTPException(404, "no such song in your music folder")
     return FileResponse(path, media_type=AUDIO_EXT[path.suffix.lower()])
+
+
+
+# ------------------------------------------------------------------ read it to me --
+class ReadIn(BaseModel):
+    text: str = Field(..., max_length=400_000)
+    title: str = "untitled"
+
+
+@app.post("/api/read/script")
+def read_script(body: ReadIn):
+    """A document's text → a performance script: cast, emotion and prosody per line."""
+    if not body.text.strip():
+        raise HTTPException(400, "there's no text to read")
+    return reader.build_script(body.text[:120_000], body.title[:120])
+
+
+@app.post("/api/read/file")
+async def read_file(file: UploadFile = File(...)):
+    """Pull the text out of an uploaded .txt / .md / .html / .docx / .pdf."""
+    data = await file.read()
+    if len(data) > 25 * 1024 * 1024:
+        raise HTTPException(413, "that file is over 25 MB")
+    try:
+        text = reader.extract_text(file.filename or "document.txt", data)
+    except (ValueError, KeyError) as e:
+        raise HTTPException(415, str(e)) from e
+    except Exception as e:  # zip/xml/pdf parse errors
+        raise HTTPException(422, f"couldn't read that document: {e}") from e
+    title = Path(file.filename or "document").stem.replace("_", " ").replace("-", " ").strip() or "untitled"
+    return {"title": title, "text": text}
 
 
 @app.get("/api/me/report")
