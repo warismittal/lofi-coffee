@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>lofi coffee</title>
+  <defs><radialGradient id="ls-bg" cx="50%" cy="36%" r="66%"><stop offset="0" stop-color="#7B466A"/><stop offset=".6" stop-color="#3A2148"/><stop offset="1" stop-color="#0C0420"/></radialGradient></defs>
+  <circle cx="256" cy="256" r="256" fill="url(#ls-bg)"/>
+  <path d="M370 236 c70 -6 76 96 2 102" fill="none" stroke="#F4E2E3" stroke-width="34" stroke-linecap="round"/>
+  <path d="M128 196 L384 196 L370 330 C362 384 312 404 256 404 C200 404 150 384 142 330 Z" fill="#F7E9E6"/>
+  <ellipse cx="256" cy="196" rx="128" ry="24" fill="#F4E2E3"/><ellipse cx="256" cy="197" rx="110" ry="15" fill="#5D3C64"/>
+  <ellipse cx="214" cy="272" rx="13" ry="17" fill="#2A1438"/>
+  <path d="M276 276 q20 -20 40 0" fill="none" stroke="#2A1438" stroke-width="12" stroke-linecap="round"/>
+  <path d="M226 310 q30 28 60 0" fill="none" stroke="#2A1438" stroke-width="12" stroke-linecap="round"/>
+  <path d="M110 268 C 100 52, 412 52, 402 268" fill="none" stroke="#D391B0" stroke-width="30" stroke-linecap="round"/>
+  <rect x="78" y="226" width="70" height="116" rx="30" fill="#D391B0"/><rect x="364" y="226" width="70" height="116" rx="30" fill="#D391B0"/>
+</svg>

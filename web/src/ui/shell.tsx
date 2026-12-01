@@ -14,21 +14,6 @@ import { Cassette, Disc, formatOf } from './media'
 
 export const MARK = './mark-256.png'
 
-export const CHAPTERS: { id: string; title: string; dek: string; tag?: string }[] = [
-  { id: 'home', title: 'tonight', dek: 'the episode, the story, the shelf' },
-  { id: 'radio', title: 'the radio', dek: 'every story and liner note, or ask for your own' },
-  { id: 'library', title: 'the mixtape shelf', dek: 'your tapes, your likes, your uploads' },
-  { id: 'read', title: 'read it to me', dek: 'your document, performed by a cast of voices', tag: 'voice' },
-  { id: 'vibe', title: 'write a mood', dek: 'words in, playlist out', tag: 'nlp' },
-  { id: 'vision', title: 'show me a photo', dek: 'colour and light become music', tag: 'cv' },
-  { id: 'ears', title: 'play it a song', dek: 'it measures tempo, key and texture', tag: 'dsp' },
-  { id: 'focus', title: 'focus brew', dek: 'a timer, a quiet queue, a little rain' },
-  { id: 'map', title: 'the taste map', dek: 'every song, in two dimensions' },
-  { id: 'report', title: 'your brew report', dek: 'how you listen, told back to you' },
-]
-const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii']
-export const roman = (i: number) => ROMAN[i] || String(i + 1)
-
 // ------------------------------------------------------------ the nav ---
 export const ROOMS_NAV = [
   { id: 'songs', label: 'songs', icon: <LuMusic2 />, match: (r: string) => r === 'songs' || r === 'search' || r.startsWith('artist-') },
