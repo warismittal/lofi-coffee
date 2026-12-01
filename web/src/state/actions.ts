@@ -3,7 +3,6 @@ import { AmbienceLayer, player } from '../audio/player'
 import { DIMS, Dim, Playlist, Rec, Track, VibeResult, Vec } from '../brain/types'
 import { Engine, pickEngine, StoryRequest } from '../engine/engine'
 import type { Episode } from '../brain/stories'
-import { LEGACY, THEMES } from '../ui/themes'
 import * as vault from './vault'
 import * as radio from './radio'
 import { coverURL } from '../ui/cover'
@@ -30,12 +29,7 @@ export function toast(text: string) {
 
 // ------------------------------------------------------------------ boot --
 export async function init() {
-  // until you pick a palette, it follows the hour: coffee house by day, opening night after five
-  const h = new Date().getHours()
-  const auto: Theme = h >= 5 && h < 17 ? 'creme' : 'crimson'
-  const saved = safe.get('lofi.theme')
-  const theme = (saved && THEMES.some((t) => t.id === saved) ? saved : (saved && LEGACY[saved]) || auto) as Theme
-  applyTheme(theme, false)
+  applyTheme('plum', false)
   let episodes: Episode[] = []
   try { episodes = JSON.parse(safe.get('lofi.episodes.v1') || '[]') } catch { /* noop */ }
   const voice = safe.get('lofi.voice') !== '0'
@@ -47,7 +41,7 @@ export async function init() {
   try { history = JSON.parse(safe.get('lofi.history') || '[]') } catch { /* noop */ }
   setState({
     ready: true, engineKind: engine.kind, engineLabel: engine.label, tracks: engine.tracks(), brain,
-    likes: lib.likes, playlists: lib.playlists, history, theme, showOnboarding: !onboarded, route: routeFromHash(),
+    likes: lib.likes, playlists: lib.playlists, history, theme: 'plum' as Theme, showOnboarding: false, route: routeFromHash(),
     episodes, voice, reading: episodes[0] || null,
   })
   window.addEventListener('hashchange', () => setState({ route: routeFromHash() }))
@@ -91,7 +85,9 @@ export async function importMusicFolder() {
   if (n) toast(`${n} song${n === 1 ? '' : 's'} from your music folder are on the shelf`)
 }
 
-export function routeFromHash() { return (location.hash || '#home').slice(1) || 'home' }
+/** Old links keep working: rooms that moved or merged redirect to their new home. */
+const MOVED: Record<string, string> = { library: 'playlists', search: 'songs', vibe: 'radio', focus: 'radio', vision: 'home', ears: 'playlists', map: 'home', report: 'home', headliners: 'home', records: 'playlists' }
+export function routeFromHash() { const r = (location.hash || '#home').slice(1) || 'home'; return MOVED[r] || r }
 export function go(route: string) {
   if (location.hash.slice(1) !== route) location.hash = route
   setState({ route, nowOpen: false, contentsOpen: false })

@@ -6,7 +6,7 @@ import { ACCEPT } from '../brain/docs'
 import { EMOTION_FACE, EMOTION_LABEL, Emotion, Line, SAMPLE_STORY, SAMPLE_TITLE } from '../brain/reader'
 import * as P from '../state/performer'
 import { useStore } from '../state/store'
-import { Colophon } from './story'
+import { Footer } from './main'
 
 const fmtMin = (m: number) => (m < 1 ? `${Math.max(1, Math.round(m * 60))} s` : `${Math.round(m)} min`)
 
@@ -17,15 +17,14 @@ export function ReaderPage() {
     <div className="issue">
       <section className="band ink chapter-head reader-head">
         <div className="col">
-          <p className="chapter-mark"><span>read</span>read it to me</p>
-          <h1 className="display">your words, <i>performed</i></h1>
-          <p className="dek">upload a story, a script, a podcast transcript or your notes. the reader finds the narrator and every character, gives each one a voice, reads each line with feeling — and scores it with a lofi soundtrack that matches the mood.</p>
+          <h1 className="display">read <i>to me</i></h1>
+          <p className="dek">upload a story, a script or your notes. a narrator and a different voice for each character read it with feeling, over soft music that fits the mood.</p>
           <DocDrop />
           {r.error && <p className="read-error" role="alert">{r.error}</p>}
         </div>
       </section>
       {r.script && <Stage />}
-      <Colophon />
+      <Footer />
     </div>
   )
 }
@@ -101,7 +100,7 @@ function Stage() {
                 <i className="dot" aria-hidden />
                 <div className="cr-name"><b>{c.name}</b><small>{c.lines} line{c.lines === 1 ? '' : 's'}</small></div>
                 <select value={r.voices[c.id] || ''} onChange={(e) => P.setVoiceFor(c.id, e.target.value)} aria-label={`voice for ${c.name}`} disabled={!voices.length}>
-                  <option value="">{voices.length ? `auto · ${auto[c.id] || '—'}` : 'no voices here'}</option>
+                  <option value="">{voices.length ? `auto · ${auto[c.id] || '—'}` : 'browser default voice'}</option>
                   {voices.map((v) => <option key={v.voiceURI} value={v.name}>{v.name} · {v.lang}</option>)}
                 </select>
                 <button className="icon-btn" aria-label={`hear ${c.name}`} title="hear this voice" onClick={() => P.audition(c.id)}><LuVolume2 /></button>
@@ -122,7 +121,14 @@ function Stage() {
             <p><b>{s.mood.summary || 'calm and even'}</b> — so the soundtrack is <i>{s.mood.title}</i>.</p>
             <div className="emo-chips">{emotions.map(([e, n]) => <span key={e} className="chip">{EMOTION_FACE[e as Emotion]} {EMOTION_LABEL[e as Emotion]} <b>{n}</b></span>)}</div>
           </div>
-          {!voices.length && <p className="faint small">no speech voices on this device, so the words light up in time instead. on a Mac, add voices in System Settings → Accessibility → Spoken Content.</p>}
+          <p className={'speech-status s-' + (P.hasSpeech() ? r.voiceStatus : 'none')} role="status">
+            <i />{!P.hasSpeech() ? 'this browser has no speech engine — try Chrome, Safari or Edge'
+              : r.voiceStatus === 'ok' ? `speech is working · ${voices.length || 'default'} voice${voices.length === 1 ? '' : 's'}`
+              : r.voiceStatus === 'blocked' ? 'speech was blocked — press play again'
+              : r.voiceStatus === 'silent' ? 'waiting for your browser to start speaking…'
+              : `speech ready · ${voices.length ? `${voices.length} voices` : 'browser default voice'}`}
+            {r.voiceError && <small> (last error: {r.voiceError})</small>}
+          </p>
           <button className="btn ghost sm" onClick={P.clear}><LuX />close this document</button>
         </aside>
 
@@ -143,6 +149,8 @@ function Stage() {
               <span className="mono">{fmtMin(left)} left</span>
             </div>
           </div>
+          {r.voiceStatus === 'silent' && r.playing && <p className="voice-warn" role="status">no sound yet? check your volume and that this tab isn’t muted. on a Mac, make sure a voice is installed: System Settings → Accessibility → Spoken Content → System voice. then press pause and play again.</p>}
+          {r.voiceStatus === 'blocked' && <p className="voice-warn" role="status">the browser blocked speech until you interact — press play once more.</p>}
           <article className="script" aria-label={`script of ${s.title}`}>
             {paras.map((ls, pi) => (
               <p key={pi} className={'sp-para' + (ls.every((l) => l.kind === 'dialogue') ? ' talk-para' : '')}>

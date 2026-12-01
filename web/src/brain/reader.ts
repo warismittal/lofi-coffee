@@ -44,8 +44,13 @@ export const PROSODY: Record<Emotion, Prosody> = {
 }
 
 const SAY = 'said|says|asked|asks|replied|replies|answered|whispered|whispers|murmured|muttered|mumbled|breathed|shouted|shouts|yelled|yells|screamed|cried|called|snapped|growled|hissed|laughed|laughs|giggled|sighed|sighs|sobbed|exclaimed|added|continued|began|insisted|pleaded|begged|admitted|joked|teased|warned|whimpered|stammered|stuttered|groaned|grumbled|roared|announced|declared|repeated|agreed|interrupted|demanded|wondered|gasped|smiled|grinned'
-const ATTR_AFTER = new RegExp(`^[\\s,]*(?:(${SAY})\\s+([A-Z][\\w'’-]+|he|she|they|i|we)|([A-Z][\\w'’-]+|he|she|they|i|we)\\s+(${SAY}))\\b`, 'i')
-const ATTR_BEFORE = new RegExp(`(?:([A-Z][\\w'’-]+|he|she|they|i|we)\\s+(${SAY})|(${SAY})\\s+([A-Z][\\w'’-]+))[^.!?"“”]{0,30}[,:]?\\s*$`, 'i')
+const ROLE = '(?:[Hh]er|[Hh]is|[Tt]heir|[Tt]he|[Mm]y|[Oo]ur|[Yy]our)\\s+(?:old\\s+|young\\s+|little\\s+)?(?:grandfather|grandmother|grandpa|grandma|mother|father|mom|mum|dad|brother|sister|uncle|aunt|friend|teacher|boy|girl|man|woman|stranger|captain|doctor|driver|waiter|barista|boss|neighbour|neighbor|child|baby|kid|guard|soldier|king|queen|prince|princess|wizard|witch|robot|voice|professor|nurse|officer|host|guest)'
+const WHO = `${ROLE}|[A-Z][\\w'’-]+|[Hh]e|[Ss]he|[Tt]hey|I|[Ww]e`
+const ATTR_AFTER = new RegExp(`^[\\s,]*(?:(${SAY})\\s+(${WHO})|(${WHO})\\s+(${SAY}))\\b`) // case matters: names are capitalised
+const ATTR_BEFORE = new RegExp(`(?:(${WHO})\\s+(${SAY})|(${SAY})\\s+(${ROLE}|[A-Z][\\w'’-]+))[^.!?"“”]{0,30}[,:]?\\s*$`)
+const ROLE_RE = new RegExp(`\\b${ROLE}\\b`, 'gi')
+/** "her grandfather" → "Grandfather" */
+const roleName = (r: string) => { const w = r.trim().split(/\s+/).pop()!.toLowerCase(); return w.charAt(0).toUpperCase() + w.slice(1) }
 const SCRIPT_LINE = /^([A-Z][A-Za-z .'’-]{0,24}|[A-Z0-9 ]{2,24})\s*:\s+(.+)$/
 
 const STOP = new Set(('the a an and but or then suddenly for oh it its it\'s i i\'m im you you\'re he she they we did are right don\'t come maybe somewhere while when what why how yes no okay ok hey well so if in on at as after before this that there here his her their my our your mr mrs ms dr '
@@ -58,7 +63,7 @@ const LEX: Partial<Record<Emotion, string[]>> = {
   sad: ['sad', 'sadly', 'tears', 'tear', 'cried', 'cry', 'crying', 'sobbed', 'sob', 'alone', 'lonely', 'lost', 'miss', 'missed', 'sorry', 'grief', 'died', 'dead', 'death', 'empty', 'goodbye', 'farewell', 'faded', 'fade', 'broken', 'hurt', 'pain', 'regret', 'sigh', 'sighed', 'gone', 'never', 'rejected', 'failed', 'fail', 'heavy', 'grey', 'gray', 'cold'],
   angry: ['angry', 'anger', 'furious', 'rage', 'hate', 'hated', 'damn', 'slammed', 'snapped', 'growled', 'shut', 'idiot', 'stupid', 'enough', 'how dare', 'fault', 'liar', 'unfair', 'glared', 'clenched'],
   fear: ['afraid', 'scared', 'fear', 'terrified', 'trembling', 'trembled', 'shaking', 'dark', 'darkness', 'suddenly', 'danger', 'dangerous', 'run', 'hide', 'quiet', 'shadow', 'shadows', 'pounding', 'nervous', 'panic', 'flickered', 'creaked', 'scream', 'screamed', 'help'],
-  excited: ['wow', 'amazing', 'incredible', 'finally', 'yes', 'come on', 'hurry', 'quick', 'now', 'ran', 'race', 'rushed', 'can\'t wait', 'look', 'roaring'],
+  excited: ['wow', 'amazing', 'incredible', 'finally', 'yes', 'come on', 'hurry', 'quick', 'right now', 'ran', 'race', 'rushed', 'can\'t wait', 'look', 'roaring'],
   tender: ['gently', 'softly', 'tenderly', 'darling', 'dear', 'sweetheart', 'hug', 'hugged', 'held', 'hand', 'kiss', 'kissed', 'promise', 'always', 'together', 'home'],
 }
 const VERB_EMO: [RegExp, Emotion][] = [
@@ -71,6 +76,11 @@ const VERB_EMO: [RegExp, Emotion][] = [
   [/asked|wonder|enquir|inquir/i, 'question'],
   [/softly|gently|tender/i, 'tender'],
   [/quietly/i, 'tender'],
+  [/nervous|anxious|fearful|shakily|uneasily/i, 'fear'],
+  [/sadly|sorrowful|miserabl|bitterly/i, 'sad'],
+  [/angrily|furious|coldly|sharply|groan|grumbl/i, 'angry'],
+  [/happily|cheerful|brightly|warmly/i, 'joy'],
+  [/excitedly|eagerly/i, 'excited'],
 ]
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x))
@@ -101,7 +111,17 @@ function chunks(p: string): { text: string; quoted: boolean }[] {
     last = m.index + m[0].length
   }
   if (last < p.length) out.push({ text: p.slice(last), quoted: false })
-  return out.filter((c) => c.text.trim())
+  // a short quoted phrase with no end punctuation in the middle of a sentence is a title or a term
+  // (“The Cognitive Revolution”), not someone speaking — keep it in the narration
+  const merged: { text: string; quoted: boolean }[] = []
+  for (const c of out.filter((x) => x.text.trim())) {
+    const prev = merged[merged.length - 1]
+    const titleLike = c.quoted && prev && !prev.quoted && words(c.text) <= 6 && !/[.!?,;:…—-]$/.test(c.text.trim()) && !/[:,]\s*$/.test(prev.text) && !ATTR_BEFORE.test(prev.text)
+    if (titleLike) prev.text += `“${c.text}”`
+    else if (prev && !prev.quoted && !c.quoted) prev.text += c.text
+    else merged.push({ ...c })
+  }
+  return merged
 }
 
 /** Sentences, keeping ellipses and initials together; very long sentences are split at commas. */
@@ -125,6 +145,7 @@ export function sentences(text: string): string[] {
 /** Capitalised words that behave like names. */
 function namesIn(text: string, known: Set<string>): string[] {
   const out: string[] = []
+  for (const m of text.match(ROLE_RE) || []) out.push(roleName(m))
   const toks = text.match(/[A-Za-z][\w'’-]*|[.!?]/g) || []
   let start = true
   for (let k = 0; k < toks.length; k++) {
@@ -207,6 +228,7 @@ export function buildScript(raw: string, title = 'untitled'): Script {
       if (lastNamed && lastNamed !== lastSpeaker) return member(lastNamed)
       return others[0] || (lastNamed ? member(lastNamed) : null)
     }
+    if (new RegExp(`^${ROLE}$`, 'i').test(who)) return member(roleName(who))
     return STOP.has(who.toLowerCase()) ? null : member(who.charAt(0).toUpperCase() + who.slice(1).replace(/['’]s$/, ''))
   }
   const push = (text: string, speaker: string, kind: Line['kind'], para: number, verb: string, endOfPara: boolean) => {

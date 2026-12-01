@@ -74,10 +74,12 @@ export interface ReadState {
   speed: number                      // 0.7 … 1.4
   music: boolean                     // lofi bed under the reading
   error: string | null
+  voiceStatus: 'unknown' | 'ok' | 'silent' | 'blocked'
+  voiceError: string | null
 }
 
 const initial: State = {
-  ready: false, engineKind: null, engineLabel: '', theme: 'velvet', route: 'home', tracks: [],
+  ready: false, engineKind: null, engineLabel: '', theme: 'plum', route: 'home', tracks: [],
   current: null, queue: [], qi: 0, queueSource: '', playing: false, position: 0, volume: 0.8, shuffle: false, repeat: 'off',
   recs: [], recsAt: 0, why: {}, exploring: {}, brain: null, lastThought: null, likes: [], playlists: [], history: [],
   steering: { vibe: null, weight: 0 }, panel: null, nowOpen: false,
@@ -88,7 +90,7 @@ const initial: State = {
   paletteOverride: null,
   episode: null, reading: null, tonight: null, episodes: [], seg: -1, sent: 0, onAir: false, talking: false, paused: false,
   caption: '', voice: true, storyBusy: false, contentsOpen: false,
-  read: { script: null, line: -1, playing: false, busy: null, voices: {}, expressiveness: 1, speed: 1, music: true, error: null },
+  read: { script: null, line: -1, playing: false, busy: null, voices: {}, expressiveness: 1, speed: 1, music: true, error: null, voiceStatus: 'unknown', voiceError: null },
 }
 
 let state: State = initial

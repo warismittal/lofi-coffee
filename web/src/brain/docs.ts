@@ -20,7 +20,16 @@ export async function extractText(file: File): Promise<DocText> {
   if (e === 'pdf') { const r = await pdfText(await file.arrayBuffer()); return { title, text: r.text, kind: 'pdf', pages: r.pages } }
   if (e === 'html' || e === 'htm') return { title, text: htmlText(await file.text()), kind: 'html' }
   if (e === 'doc' || e === 'pages' || e === 'odt' || e === 'rtf') throw new Error(`.${e} files can't be read here — save it as .docx, .pdf or .txt first`)
-  return { title, text: await file.text(), kind: e || 'txt' }
+  return { title, text: decodeText(new Uint8Array(await file.arrayBuffer())), kind: e || 'txt' }
+}
+
+/** Text files in the wild: UTF-8, UTF-16 (Windows Notepad), or old Windows-1252. */
+export function decodeText(b: Uint8Array): string {
+  if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b.subarray(2))
+  if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(b.subarray(2))
+  const utf8 = new TextDecoder('utf-8').decode(b)
+  const bad = (utf8.match(/\uFFFD/g) || []).length
+  return bad > Math.max(2, utf8.length * 0.002) ? new TextDecoder('windows-1252').decode(b) : utf8.replace(/^\uFEFF/, '')
 }
 
 // ----------------------------------------------------------------- html --
@@ -97,47 +106,53 @@ export async function docxText(buf: ArrayBuffer): Promise<string> {
 }
 
 // ------------------------------------------------------------------ pdf --
-const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/'
+// pdf.js is bundled (no CDN), and runs on the main thread through its "fake worker",
+// so it works offline, inside sandboxed pages and with strict content policies.
+interface PdfItem { str?: string; transform?: number[]; hasEOL?: boolean }
 interface PdfJs {
-  GlobalWorkerOptions: { workerSrc: string }
-  getDocument(src: { data: Uint8Array }): { promise: Promise<{ numPages: number; getPage(n: number): Promise<{ getTextContent(): Promise<{ items: { str: string; transform: number[]; hasEOL?: boolean }[] }> }> }> }
+  getDocument(src: { data: Uint8Array; isEvalSupported?: boolean; useSystemFonts?: boolean; disableFontFace?: boolean }): {
+    promise: Promise<{ numPages: number; getPage(n: number): Promise<{ getTextContent(): Promise<{ items: PdfItem[] }> }>; destroy?: () => Promise<void> }>
+  }
 }
-function loadScript(src: string): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src; s.async = true
-    s.onload = () => resolve(); s.onerror = () => reject(new Error('couldn’t load the pdf reader — check your connection, or use .docx / .txt'))
-    document.head.appendChild(s)
-  })
+let pdfLib: Promise<PdfJs> | null = null
+function pdfjs(): Promise<PdfJs> {
+  pdfLib ||= (async () => {
+    const worker = await import('pdfjs-dist/legacy/build/pdf.worker.mjs')
+    ;(globalThis as unknown as { pdfjsWorker: unknown }).pdfjsWorker = worker
+    return (await import('pdfjs-dist/legacy/build/pdf.mjs')) as unknown as PdfJs
+  })()
+  return pdfLib
 }
-async function pdfjs(): Promise<PdfJs> {
-  const w = window as unknown as { pdfjsLib?: PdfJs }
-  if (!w.pdfjsLib) await loadScript(PDFJS + 'pdf.min.js')
-  if (!w.pdfjsLib) throw new Error('the pdf reader didn’t start')
-  w.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'
-  return w.pdfjsLib
-}
+
 export async function pdfText(buf: ArrayBuffer): Promise<{ text: string; pages: number }> {
   const lib = await pdfjs()
-  const doc = await lib.getDocument({ data: new Uint8Array(buf) }).promise
+  let doc
+  try {
+    doc = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, disableFontFace: true }).promise
+  } catch (e) {
+    const msg = String((e as Error)?.message || e)
+    throw new Error(/password/i.test(msg) ? 'this pdf is password-protected — remove the password and try again' : 'that pdf couldn’t be opened — it may be damaged')
+  }
   const pages: string[] = []
-  for (let n = 1; n <= Math.min(doc.numPages, 300); n++) {
-    const page = await doc.getPage(n)
-    const { items } = await page.getTextContent()
+  for (let n = 1; n <= Math.min(doc.numPages, 400); n++) {
+    const { items } = await (await doc.getPage(n)).getTextContent()
     let out = '', lastY: number | null = null, lastH = 12
     for (const it of items) {
+      if (typeof it.str !== 'string' || !it.transform) continue
       const y = it.transform[5], h = Math.abs(it.transform[3]) || lastH
-      if (lastY != null) {
+      if (lastY != null && it.str) {
         const gap = lastY - y
-        if (gap > h * 1.6) out += '\n\n'          // a paragraph break
-        else if (gap > h * 0.5) out += /-$/.test(out) ? '' : ' ' // a new line in the same paragraph
+        if (gap > h * 1.7) out = out.trimEnd() + '\n\n'                    // paragraph break
+        else if (gap > h * 0.5) out = /-$/.test(out) ? out.slice(0, -1) : out.trimEnd() + ' ' // same paragraph, next line
       }
-      out = out.replace(/-$/, (m) => (lastY != null && lastY - y > h * 0.5 ? '' : m))
       out += it.str
       if (it.hasEOL) out += ' '
-      lastY = y; lastH = h
+      if (it.str) { lastY = y; lastH = h }
     }
     pages.push(out.trim())
   }
-  return { text: pages.join('\n\n').replace(/[ \t]+/g, ' '), pages: doc.numPages }
+  try { await doc.destroy?.() } catch { /* noop */ }
+  // drop running headers/footers that repeat on most pages (page numbers, titles)
+  const text = pages.join('\n\n').split('\n\n').filter((p) => !/^\s*(page\s*)?\d{1,4}(\s*(of|\/)\s*\d{1,4})?\s*$/i.test(p)).join('\n\n')
+  return { text: text.replace(/[ \t]+/g, ' '), pages: doc.numPages }
 }

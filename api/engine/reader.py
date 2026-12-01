@@ -27,9 +27,19 @@ SAY = ("said|says|asked|asks|replied|replies|answered|whispered|whispers|murmure
        "yelled|yells|screamed|cried|called|snapped|growled|hissed|laughed|laughs|giggled|sighed|sighs|sobbed|exclaimed|added|"
        "continued|began|insisted|pleaded|begged|admitted|joked|teased|warned|whimpered|stammered|stuttered|groaned|grumbled|"
        "roared|announced|declared|repeated|agreed|interrupted|demanded|wondered|gasped|smiled|grinned")
-WHO = r"[A-Z][\w'’-]+|he|she|they|i|we"
-ATTR_AFTER = re.compile(rf"^[\s,]*(?:({SAY})\s+({WHO})|({WHO})\s+({SAY}))\b", re.I)
-ATTR_BEFORE = re.compile(rf"(?:({WHO})\s+({SAY})|({SAY})\s+([A-Z][\w'’-]+))[^.!?\"“”]{{0,30}}[,:]?\s*$", re.I)
+ROLE = r"(?:[Hh]er|[Hh]is|[Tt]heir|[Tt]he|[Mm]y|[Oo]ur|[Yy]our)\s+(?:old\s+|young\s+|little\s+)?(?:grandfather|grandmother|grandpa|grandma|mother|father|mom|mum|dad|brother|sister|uncle|aunt|friend|teacher|boy|girl|man|woman|stranger|captain|doctor|driver|waiter|barista|boss|neighbour|neighbor|child|baby|kid|guard|soldier|king|queen|prince|princess|wizard|witch|robot|voice|professor|nurse|officer|host|guest)"
+WHO = rf"{ROLE}|[A-Z][\w'’-]+|[Hh]e|[Ss]he|[Tt]hey|I|[Ww]e"
+ATTR_AFTER = re.compile(rf"^[\s,]*(?:({SAY})\s+({WHO})|({WHO})\s+({SAY}))\b")  # case matters: names are capitalised
+ATTR_BEFORE = re.compile(rf"(?:({WHO})\s+({SAY})|({SAY})\s+({ROLE}|[A-Z][\w'’-]+))[^.!?\"“”]{{0,30}}[,:]?\s*$")
+ROLE_RE = re.compile(rf"\b{ROLE}\b")
+
+
+def role_name(r: str) -> str:
+    """'her grandfather' → 'Grandfather'"""
+    w = r.split()[-1].lower()
+    return w[0].upper() + w[1:]
+
+
 SCRIPT_LINE = re.compile(r"^([A-Z][A-Za-z .'’-]{0,24}|[A-Z0-9 ]{2,24})\s*:\s+(.+)$")
 STOP = set((
     "the a an and but or then suddenly for oh it its it's i i'm im you you're he she they we did are right don't come maybe somewhere "
@@ -44,7 +54,7 @@ LEX = {
     "sad": "sad sadly tears tear cried cry crying sobbed sob alone lonely lost miss missed sorry grief died dead death empty goodbye farewell faded fade broken hurt pain regret sigh sighed gone never rejected failed fail heavy grey gray cold",
     "angry": "angry anger furious rage hate hated damn slammed snapped growled shut idiot stupid enough how_dare fault liar unfair glared clenched",
     "fear": "afraid scared fear terrified trembling trembled shaking dark darkness suddenly danger dangerous run hide quiet shadow shadows pounding nervous panic flickered creaked scream screamed help",
-    "excited": "wow amazing incredible finally yes come_on hurry quick now ran race rushed can't_wait look roaring",
+    "excited": "wow amazing incredible finally yes come_on hurry quick right_now ran race rushed can't_wait look roaring",
     "tender": "gently softly tenderly darling dear sweetheart hug hugged held hand kiss kissed promise always together home",
 }
 LEX = {k: [w.replace('_', ' ') for w in v.split()] for k, v in LEX.items()}  # '_' joins phrases like 'come on'
@@ -57,6 +67,11 @@ VERB_EMO = [
     (re.compile(r"gasp|stammer|stutter|trembl", re.I), "fear"),
     (re.compile(r"asked|wonder|enquir|inquir", re.I), "question"),
     (re.compile(r"softly|gently|tender|quietly", re.I), "tender"),
+    (re.compile(r"nervous|anxious|fearful|shakily|uneasily", re.I), "fear"),
+    (re.compile(r"sadly|sorrowful|miserabl|bitterly", re.I), "sad"),
+    (re.compile(r"angrily|furious|coldly|sharply|groan|grumbl", re.I), "angry"),
+    (re.compile(r"happily|cheerful|brightly|warmly", re.I), "joy"),
+    (re.compile(r"excitedly|eagerly", re.I), "excited"),
 ]
 
 
@@ -88,7 +103,20 @@ def chunks(p: str):
         last = m.end()
     if last < len(p):
         out.append((p[last:], False))
-    return [c for c in out if c[0].strip()]
+    # a short quoted phrase with no end punctuation mid-sentence is a title or a term, not speech
+    merged: list[list] = []
+    for text, quoted in (c for c in out if c[0].strip()):
+        prev = merged[-1] if merged else None
+        title_like = (quoted and prev is not None and not prev[1] and nwords(text) <= 6
+                      and not re.search(r"[.!?,;:…—-]$", text.strip()) and not re.search(r"[:,]\s*$", prev[0])
+                      and not ATTR_BEFORE.search(prev[0]))
+        if title_like:
+            prev[0] += f"“{text}”"
+        elif prev is not None and not prev[1] and not quoted:
+            prev[0] += text
+        else:
+            merged.append([text, quoted])
+    return [(t, q) for t, q in merged]
 
 
 def sentences(text: str) -> list[str]:
@@ -113,7 +141,7 @@ def sentences(text: str) -> list[str]:
 
 
 def names_in(text: str, known: set) -> list[str]:
-    out, start = [], True
+    out, start = [role_name(m.group(0)) for m in ROLE_RE.finditer(text)], True
     toks = re.findall(r"[A-Za-z][\w'’-]*|[.!?]", text)
     for k, w in enumerate(toks):
         if w in ".!?":
@@ -208,6 +236,8 @@ def build_script(raw: str, title: str = "untitled") -> dict:
             if st["named"] and st["named"] != st["last"]:
                 return member(st["named"])
             return others[0] if others else (member(st["named"]) if st["named"] else None)
+        if re.fullmatch(ROLE, who, re.I):
+            return member(role_name(who))
         if who.lower() in STOP:
             return None
         return member(who[0].upper() + re.sub(r"['’]s$", "", who[1:]))

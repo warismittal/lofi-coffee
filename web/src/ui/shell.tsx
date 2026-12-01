@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  LuBookOpen, LuBrain, LuHeart, LuListMusic, LuMaximize2, LuMessageCircle, LuMic, LuMicOff, LuPause, LuPlay,
+  LuBookOpen, LuBookOpenText, LuBrain, LuHeart, LuListMusic, LuMusic2, LuRadio, LuMaximize2, LuMessageCircle, LuMic, LuMicOff, LuPause, LuPlay,
   LuRepeat, LuRepeat1, LuSearch, LuSend, LuShuffle, LuSkipBack, LuSkipForward, LuSparkles, LuVolume2, LuVolumeX, LuX,
 } from 'react-icons/lu'
 import { player } from '../audio/player'
@@ -11,7 +11,6 @@ import { byId, getState, setState, useStore } from '../state/store'
 import { Contrib, Cover, fmt, Radar, WhyText } from './common'
 import { coverURL } from './cover'
 import { Cassette, Disc, formatOf } from './media'
-import { THEMES } from './themes'
 
 export const MARK = './mark-256.png'
 
@@ -30,174 +29,72 @@ export const CHAPTERS: { id: string; title: string; dek: string; tag?: string }[
 const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii']
 export const roman = (i: number) => ROMAN[i] || String(i + 1)
 
-// ------------------------------------------------------------ masthead ---
-/** Sections of the front page you can jump to from the nav. */
-const HOME_SECTIONS = [
-  { id: 'headliners', label: 'artists' },
-  { id: 'records', label: 'your records' },
+// ------------------------------------------------------------ the nav ---
+export const ROOMS_NAV = [
+  { id: 'songs', label: 'songs', icon: <LuMusic2 />, match: (r: string) => r === 'songs' || r === 'search' || r.startsWith('artist-') },
+  { id: 'playlists', label: 'playlists', icon: <LuListMusic />, match: (r: string) => r === 'playlists' || r === 'library' || r === 'liked' || r.startsWith('playlist-') },
+  { id: 'radio', label: 'radio', icon: <LuRadio />, match: (r: string) => r === 'radio' },
+  { id: 'podcast', label: 'podcast', icon: <LuMic />, match: (r: string) => r === 'podcast' || r === 'episode' },
+  { id: 'read', label: 'read', icon: <LuBookOpenText />, match: (r: string) => r === 'read' },
 ]
-const EXPLORE = CHAPTERS.filter((c) => ['read', 'vibe', 'vision', 'ears', 'focus', 'map', 'report'].includes(c.id))
 
-/** Jump to a front-page section, from anywhere. */
-export function jumpTo(id: string) {
-  const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  if (getState().route !== 'home') { A.go('home'); window.setTimeout(scroll, 120) } else scroll()
-}
-
-/** Pink (opening night) or brown (coffee house): the two headline looks, one tap apart. */
-export function MoodSwitch({ big }: { big?: boolean }) {
-  const theme = useStore((s) => s.theme)
-  const opts = [
-    { id: 'crimson' as const, label: 'pink', sw: ['#2C0107', '#C42759', '#D8D6D7'] },
-    { id: 'creme' as const, label: 'brown', sw: ['#291C0E', '#6E473B', '#F4E6D2'] },
-  ]
-  return (
-    <div className={'mood-switch' + (big ? ' big' : '')} role="radiogroup" aria-label="colour mood">
-      {opts.map((o) => (
-        <button key={o.id} role="radio" aria-checked={theme === o.id} className={theme === o.id ? 'on' : ''} onClick={() => A.applyTheme(o.id)}>
-          <span className="sw">{o.sw.map((c) => <i key={c} style={{ background: c }} />)}</span>
-          <span>{o.label}</span>
-        </button>
-      ))}
-    </div>
-  )
-}
-
+/** The top bar: hides while you scroll down, slides back the moment you scroll up. */
 export function Masthead() {
   const { panel, onAir, ep, talking, route, reading, readTitle } = useStore((s) => ({ panel: s.panel, onAir: s.onAir, ep: s.episode, talking: s.talking, route: s.route, reading: s.read.playing, readTitle: s.read.script?.title }))
-  const [spy, setSpy] = useState<string | null>(null)
-  const [explore, setExplore] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const exploreRef = useRef<HTMLDivElement>(null)
-  // scroll-spy for the front page sections
   useEffect(() => {
+    let last = window.scrollY, raf = 0
     const on = () => {
-      setScrolled(window.scrollY > 8)
-      if (getState().route !== 'home') { setSpy(null); return }
-      let cur: string | null = null
-      for (const h of HOME_SECTIONS) { const el = document.getElementById(h.id); if (el && el.getBoundingClientRect().top < 140) cur = h.id }
-      setSpy(cur)
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY, d = y - last
+        setScrolled(y > 10)
+        if (y < 80) setHidden(false)
+        else if (d > 8) setHidden(true)
+        else if (d < -8) setHidden(false)
+        if (Math.abs(d) > 8) last = y
+      })
     }
-    on()
     window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [route])
-  useEffect(() => {
-    if (!explore) return
-    const close = (e: MouseEvent) => { if (!exploreRef.current?.contains(e.target as Node)) setExplore(false) }
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setExplore(false)
-    window.addEventListener('pointerdown', close); window.addEventListener('keydown', key)
-    return () => { window.removeEventListener('pointerdown', close); window.removeEventListener('keydown', key) }
-  }, [explore])
-  const is = (r: string) => route === r || (r === 'library' && (route === 'liked' || route.startsWith('playlist-'))) || (r === 'radio' && route === 'episode')
-  const exploring = EXPLORE.some((c) => c.id === route)
-  const links = (
-    <>
-      <a href="#home" className={route === 'home' && !spy ? 'on' : ''} onClick={(e) => { e.preventDefault(); A.go('home') }}>tonight</a>
-      <a href="#radio" className={is('radio') ? 'on' : ''}>radio</a>
-      {HOME_SECTIONS.map((h) => <a key={h.id} href={`#${h.id}`} className={spy === h.id ? 'on' : ''} onClick={(e) => { e.preventDefault(); jumpTo(h.id) }}>{h.label}</a>)}
-      <a href="#read" className={is('read') ? 'on' : ''}>read to me</a>
-      <a href="#library" className={is('library') ? 'on' : ''}>mixtapes</a>
-    </>
-  )
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
+  }, [])
+  useEffect(() => setHidden(false), [route])
   return (
-    <header className={'masthead' + (scrolled ? ' scrolled' : '')}>
-      <a className="brand" href="#home" aria-label="lofi coffee, home" onClick={(e) => { e.preventDefault(); A.go('home') }}>
-        <span className="mark"><img src={MARK} alt="" /></span>
-        <span className="word"><b>lofi coffee</b><small>radio · stories · mixtapes</small></span>
-      </a>
-      {onAir && ep && <a className="onair-pill" href="#episode"><i />{talking ? 'on air · talking' : 'on air'}<span>{ep.title}</span></a>}
-      {reading && !onAir && <a className="onair-pill" href="#read"><i />reading aloud<span>{readTitle}</span></a>}
-      <nav className="nav" aria-label="main">
-        {links}
-        <div className="explore" ref={exploreRef}>
-          <button className={exploring || explore ? 'on' : ''} aria-expanded={explore} aria-haspopup="menu" onClick={() => setExplore((x) => !x)}>explore <span className="caret">▾</span></button>
-          {explore && (
-            <div className="explore-menu" role="menu">
-              {EXPLORE.map((c) => (
-                <a key={c.id} role="menuitem" href={`#${c.id}`} className={route === c.id ? 'on' : ''} onClick={() => setExplore(false)}>
-                  <b>{c.title}{c.tag && <em>{c.tag}</em>}</b><small>{c.dek}</small>
-                </a>
-              ))}
-            </div>
-          )}
+    <header className={'topbar' + (scrolled ? ' scrolled' : '') + (hidden && !panel ? ' hide' : '')}>
+      <div className="topbar-in">
+        <a className="brand" href="#home" aria-label="lofi coffee, home" onClick={(e) => { e.preventDefault(); A.go('home') }}>
+          <span className="mark"><img src={MARK} alt="" /></span>
+          <b>lofi coffee</b>
+        </a>
+        <nav className="nav" aria-label="main">
+          {ROOMS_NAV.map((r) => <a key={r.id} href={`#${r.id}`} className={r.match(route) ? 'on' : ''} aria-current={r.match(route) ? 'page' : undefined}>{r.label}</a>)}
+        </nav>
+        <div className="top-actions">
+          {onAir && ep && <a className="live-pill" href="#episode" title={ep.title}><i />{talking ? 'on air · talking' : 'on air'}</a>}
+          {reading && !onAir && <a className="live-pill" href="#read" title={readTitle}><i />reading</a>}
+          <button className="icon-btn" aria-label="search songs" onClick={() => A.go('songs')}><LuSearch /></button>
+          <button className={'icon-btn' + (panel === 'brain' ? ' on' : '')} aria-label="open the brain" title="the brain — why these songs" onClick={() => A.openPanel('brain')}><LuBrain /></button>
         </div>
-      </nav>
-      <span className="spacer" />
-      <MoodSwitch />
-      <button className="icon-btn" aria-label="search" onClick={() => A.go('search')}><LuSearch /></button>
-      <button className={'icon-btn' + (panel === 'chat' ? ' on' : '')} aria-label="ask the barista" onClick={() => A.openPanel('chat')}><LuMessageCircle /></button>
-      <button className={'icon-btn' + (panel === 'brain' ? ' on' : '')} aria-label="open the brain" onClick={() => A.openPanel('brain')}><LuBrain /></button>
-      <button className="contents-btn" onClick={() => A.openContents(true)} aria-haspopup="dialog"><LuBookOpen /><span>contents</span></button>
-      <nav className="nav-strip" aria-label="sections">{links}{EXPLORE.filter((c) => c.id !== 'read').map((c) => <a key={c.id} href={`#${c.id}`} className={route === c.id ? 'on' : ''}>{c.title}</a>)}</nav>
+      </div>
     </header>
   )
 }
 
-export function ThemePicker({ compact }: { compact?: boolean }) {
-  const theme = useStore((s) => s.theme)
+/** On phones: the five rooms as a tab bar under the player. */
+export function TabBar() {
+  const route = useStore((s) => s.route)
   return (
-    <div className={'theme-picker' + (compact ? ' compact' : '')} role="radiogroup" aria-label="palette">
-      {THEMES.map((t) => (
-        <button key={t.id} role="radio" aria-checked={theme === t.id} className={theme === t.id ? 'on' : ''} onClick={() => A.applyTheme(t.id)} title={`${t.name} · ${t.mood}`}>
-          <span className="chips">{t.chips.map((c) => <span key={c.hex} className="pchip"><i style={{ background: c.hex }} /><small>PANTONE®<br />{c.code}<br />{c.name}</small></span>)}</span>
-          {!compact && <b>{t.name}</b>}
-        </button>
+    <nav className="tabbar" aria-label="rooms">
+      {ROOMS_NAV.map((r) => (
+        <a key={r.id} href={`#${r.id}`} className={r.match(route) ? 'on' : ''} aria-current={r.match(route) ? 'page' : undefined}>
+          {r.icon}<span>{r.label}</span>
+        </a>
       ))}
-    </div>
+    </nav>
   )
 }
 
-export function Contents() {
-  const { open, route, engineLabel } = useStore((s) => ({ open: s.contentsOpen, route: s.route, engineLabel: s.engineLabel }))
-  useEffect(() => {
-    if (!open) return
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && A.openContents(false)
-    window.addEventListener('keydown', k)
-    return () => window.removeEventListener('keydown', k)
-  }, [open])
-  if (!open) return null
-  return (
-    <div className="contents" role="dialog" aria-modal="true" aria-label="contents">
-      <div className="contents-inner">
-        <div className="contents-head">
-          <p className="kicker">in this issue</p>
-          <button className="icon-btn" aria-label="close contents" onClick={() => A.openContents(false)}><LuX /></button>
-        </div>
-        <ol className="toc">
-          {CHAPTERS.map((c, i) => (
-            <li key={c.id} className={route === c.id ? 'on' : ''}>
-              <a href={`#${c.id}`} onClick={() => A.openContents(false)}>
-                <span className="no">{roman(i)}.</span>
-                <span className="tt">{c.title}{c.tag && <em>{c.tag}</em>}</span>
-                <span className="dk">{c.dek}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <div className="contents-foot">
-          <div><p className="kicker">the palette</p><ThemePicker /></div>
-          <small className="mono faint">{engineLabel} · <a href="#liked" onClick={() => A.openContents(false)}>liked songs</a> · <a href="#search" onClick={() => A.openContents(false)}>search</a></small>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-export function NextChapter({ route }: { route: string }) {
-  const i = CHAPTERS.findIndex((c) => c.id === route)
-  if (i < 0) return null
-  const n = CHAPTERS[(i + 1) % CHAPTERS.length]
-  return (
-    <a className="next-chapter" href={`#${n.id}`}>
-      <small>next · chapter {roman((i + 1) % CHAPTERS.length)}</small>
-      <b>{n.title}</b>
-      <span>{n.dek} →</span>
-    </a>
-  )
-}
-
-// ---------------------------------------------------------------- deck ---
 export function PlayerDeck() {
   const s = useStore((st) => ({
     current: st.current, playing: st.playing, position: st.position, volume: st.volume, shuffle: st.shuffle, repeat: st.repeat, panel: st.panel,
